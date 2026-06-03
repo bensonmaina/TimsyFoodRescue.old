@@ -48,27 +48,36 @@ require __DIR__ . '/layout.php';
 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
   <?php
   $cards = [
-    ['New food donations',$counts['food_new'],'utensils','bg-blue-500',url('admin/donations.php')],
-    ['Homes to verify',$counts['homes_pending'],'shield-alert','bg-orange-500',url('admin/rescue-homes.php')],
-    ['Verified homes',$counts['homes_verified'],'badge-check','bg-emerald-500',url('admin/rescue-homes.php')],
-    ['Cash raised (KES)',number_format($counts['cash_total']),'wallet','bg-indigo-500',url('admin/cash-donations.php')],
+    ['New food donations',$counts['food_new'],'utensils','from-blue-500 to-blue-600','bg-blue-50',url('admin/donations.php')],
+    ['Homes to verify',$counts['homes_pending'],'shield-alert','from-orange-500 to-orange-600','bg-orange-50',url('admin/rescue-homes.php')],
+    ['Verified homes',$counts['homes_verified'],'badge-check','from-emerald-500 to-emerald-600','bg-emerald-50',url('admin/rescue-homes.php')],
+    ['Cash raised (KES)',number_format($counts['cash_total']),'wallet','from-indigo-500 to-indigo-600','bg-indigo-50',url('admin/cash-donations.php')],
   ];
   foreach ($cards as $c): ?>
-  <a href="<?= $c[4] ?>" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:shadow-md transition">
-    <div class="flex items-center justify-between">
-      <span class="grid place-items-center w-11 h-11 rounded-xl text-white <?= $c[3] ?>"><i data-lucide="<?= $c[2] ?>" class="w-5 h-5"></i></span>
+  <a href="<?= $c[6] ?>" class="group relative overflow-hidden bg-gradient-to-br <?= $c[4] ?> rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br <?= $c[3] ?> opacity-15 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:opacity-25 transition-opacity"></div>
+    <div class="absolute bottom-0 left-0 w-20 h-20 bg-gradient-to-br <?= $c[3] ?> opacity-10 rounded-full translate-y-1/2 -translate-x-1/2 group-hover:opacity-15 transition-opacity"></div>
+    <div class="relative">
+      <div class="flex items-center justify-between mb-4">
+        <span class="grid place-items-center w-12 h-12 rounded-xl bg-gradient-to-br <?= $c[3] ?> text-white shadow-lg shadow-slate-200/50"><i data-lucide="<?= $c[2] ?>" class="w-6 h-6"></i></span>
+        <span class="text-xs font-medium text-slate-600 bg-white/70 px-2 py-1 rounded-full">View details</span>
+      </div>
+      <p class="text-3xl font-extrabold text-slate-900 group-hover:text-slate-800 transition-colors"><?= e($c[1]) ?></p>
+      <p class="text-sm text-slate-600 mt-1 font-medium"><?= e($c[0]) ?></p>
     </div>
-    <p class="mt-4 text-3xl font-extrabold text-slate-900"><?= e($c[1]) ?></p>
-    <p class="text-sm text-slate-500"><?= e($c[0]) ?></p>
   </a>
   <?php endforeach; ?>
 </div>
 
 <div class="mt-6 grid gap-6 lg:grid-cols-3">
   <!-- Line chart: Donation trends -->
-  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-    <div class="px-5 py-4 border-b border-slate-100">
-      <h2 class="font-bold text-slate-900">Donation trends (7 days)</h2>
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-lg transition-shadow">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+      <div>
+        <h2 class="font-bold text-slate-900">Donation trends</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Last 7 days</p>
+      </div>
+      <span class="grid place-items-center w-8 h-8 rounded-lg bg-orange-100 text-orange-600"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
     </div>
     <div class="p-5">
       <canvas id="trendChart" height="200"></canvas>
@@ -76,9 +85,13 @@ require __DIR__ . '/layout.php';
   </div>
 
   <!-- Donut chart: Donation methods -->
-  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-    <div class="px-5 py-4 border-b border-slate-100">
-      <h2 class="font-bold text-slate-900">Donation methods</h2>
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-lg transition-shadow">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+      <div>
+        <h2 class="font-bold text-slate-900">Donation methods</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Payment breakdown</p>
+      </div>
+      <span class="grid place-items-center w-8 h-8 rounded-lg bg-sky-100 text-sky-600"><i data-lucide="pie-chart" class="w-4 h-4"></i></span>
     </div>
     <div class="p-5">
       <canvas id="methodChart" height="200"></canvas>
@@ -86,9 +99,13 @@ require __DIR__ . '/layout.php';
   </div>
 
   <!-- Bar chart: Food by county -->
-  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-    <div class="px-5 py-4 border-b border-slate-100">
-      <h2 class="font-bold text-slate-900">Food donations by county</h2>
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-lg transition-shadow">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+      <div>
+        <h2 class="font-bold text-slate-900">Food by county</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Top 10 locations</p>
+      </div>
+      <span class="grid place-items-center w-8 h-8 rounded-lg bg-blue-100 text-blue-600"><i data-lucide="bar-chart-3" class="w-4 h-4"></i></span>
     </div>
     <div class="p-5">
       <canvas id="countyChart" height="200"></canvas>
@@ -98,18 +115,24 @@ require __DIR__ . '/layout.php';
 
 <div class="mt-6 grid gap-6 lg:grid-cols-2">
   <!-- Recent food -->
-  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-      <h2 class="font-bold text-slate-900">Recent food donations</h2>
-      <a href="<?= url('admin/donations.php') ?>" class="text-sm text-emerald-600 font-medium">View all</a>
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-lg transition-shadow">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+      <div>
+        <h2 class="font-bold text-slate-900">Recent food donations</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Latest submissions</p>
+      </div>
+      <a href="<?= url('admin/donations.php') ?>" class="text-sm font-medium text-orange-600 hover:text-orange-700 flex items-center gap-1">View all <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
     </div>
     <div class="divide-y divide-slate-100">
-      <?php if(!$recentFood): ?><p class="p-5 text-slate-500 text-sm">No donations yet.</p><?php endif; ?>
+      <?php if(!$recentFood): ?><p class="p-6 text-slate-500 text-sm text-center">No donations yet.</p><?php endif; ?>
       <?php foreach ($recentFood as $f): ?>
-      <div class="px-5 py-4 flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <p class="font-semibold text-slate-800 truncate"><?= e($f['food_type']) ?> <span class="text-slate-400 font-normal">· <?= e($f['quantity']) ?></span></p>
-          <p class="text-sm text-slate-500 truncate"><?= e($f['donor_name']) ?> · <?= e($f['location']) ?>, <?= e($f['county']) ?></p>
+      <div class="px-6 py-4 flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <span class="grid place-items-center w-8 h-8 rounded-lg bg-blue-100 text-blue-600 shrink-0"><i data-lucide="utensils" class="w-4 h-4"></i></span>
+            <p class="font-semibold text-slate-800 truncate"><?= e($f['food_type']) ?></p>
+          </div>
+          <p class="text-sm text-slate-500 mt-1 truncate"><?= e($f['donor_name']) ?> · <?= e($f['location']) ?>, <?= e($f['county']) ?></p>
         </div>
         <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full <?= status_badge($f['status']) ?>"><?= e($f['status']) ?></span>
       </div>
@@ -118,20 +141,26 @@ require __DIR__ . '/layout.php';
   </div>
 
   <!-- Pending homes -->
-  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-      <h2 class="font-bold text-slate-900">Homes awaiting verification</h2>
-      <a href="<?= url('admin/rescue-homes.php') ?>" class="text-sm text-emerald-600 font-medium">View all</a>
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-lg transition-shadow">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+      <div>
+        <h2 class="font-bold text-slate-900">Homes awaiting verification</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Need your attention</p>
+      </div>
+      <a href="<?= url('admin/rescue-homes.php') ?>" class="text-sm font-medium text-orange-600 hover:text-orange-700 flex items-center gap-1">View all <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
     </div>
     <div class="divide-y divide-slate-100">
-      <?php if(!$pendingHomes): ?><p class="p-5 text-slate-500 text-sm">Nothing pending. Great job!</p><?php endif; ?>
+      <?php if(!$pendingHomes): ?><p class="p-6 text-slate-500 text-sm text-center">Nothing pending. Great job!</p><?php endif; ?>
       <?php foreach ($pendingHomes as $h): ?>
-      <div class="px-5 py-4 flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <p class="font-semibold text-slate-800 truncate"><?= e($h['home_name']) ?></p>
-          <p class="text-sm text-slate-500 truncate"><?= e($h['contact_person']) ?> · <?= e($h['county']) ?></p>
+      <div class="px-6 py-4 flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <span class="grid place-items-center w-8 h-8 rounded-lg bg-orange-100 text-orange-600 shrink-0"><i data-lucide="home" class="w-4 h-4"></i></span>
+            <p class="font-semibold text-slate-800 truncate"><?= e($h['home_name']) ?></p>
+          </div>
+          <p class="text-sm text-slate-500 mt-1 truncate"><?= e($h['contact_person']) ?> · <?= e($h['county']) ?></p>
         </div>
-        <a href="<?= whatsapp_link($h['whatsapp'] ?: $h['phone'], 'Hello ' . $h['contact_person'] . ', this is Timsy Food Rescue regarding your home registration.') ?>" target="_blank" class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-[#25D366]"><i data-lucide="message-circle" class="w-4 h-4"></i> Chat</a>
+        <a href="<?= whatsapp_link($h['whatsapp'] ?: $h['phone'], 'Hello ' . $h['contact_person'] . ', this is Timsy Food Rescue regarding your home registration.') ?>" target="_blank" class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-[#25D366] bg-[#25D366]/10 px-3 py-1.5 rounded-lg hover:bg-[#25D366]/20 transition"><i data-lucide="message-circle" class="w-4 h-4"></i> Chat</a>
       </div>
       <?php endforeach; ?>
     </div>

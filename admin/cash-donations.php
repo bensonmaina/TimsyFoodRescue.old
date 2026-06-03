@@ -45,10 +45,13 @@ require __DIR__ . '/layout.php';
   <?php endforeach; ?>
 </div>
 
-<div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-  <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-    <h2 class="font-bold text-slate-900">Cash Donations</h2>
-    <button onclick="exportToCSV()" class="inline-flex items-center gap-2 text-sm font-medium text-orange-600 hover:text-orange-700">
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-lg transition-shadow">
+  <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+    <div>
+      <h2 class="font-bold text-slate-900">Cash Donations</h2>
+      <p class="text-xs text-slate-500 mt-0.5">Track all monetary contributions</p>
+    </div>
+    <button onclick="exportToCSV()" class="inline-flex items-center gap-2 text-sm font-medium text-orange-600 hover:text-orange-700 bg-orange-50 px-3 py-2 rounded-lg hover:bg-orange-100 transition">
       <i data-lucide="download" class="w-4 h-4"></i> Export CSV
     </button>
   </div>
@@ -56,32 +59,53 @@ require __DIR__ . '/layout.php';
     <table class="w-full text-sm" id="cashDonationsTable">
       <thead class="bg-slate-50 text-slate-500 text-left">
         <tr>
-          <th class="px-5 py-3 font-semibold">Donor</th>
-          <th class="px-5 py-3 font-semibold">Amount</th>
-          <th class="px-5 py-3 font-semibold">Method</th>
-          <th class="px-5 py-3 font-semibold">Reference</th>
-          <th class="px-5 py-3 font-semibold">Date</th>
-          <th class="px-5 py-3 font-semibold">Status</th>
+          <th class="px-6 py-3 font-semibold">Donor</th>
+          <th class="px-6 py-3 font-semibold">Amount</th>
+          <th class="px-6 py-3 font-semibold">Method</th>
+          <th class="px-6 py-3 font-semibold">Reference</th>
+          <th class="px-6 py-3 font-semibold">Date</th>
+          <th class="px-6 py-3 font-semibold">Status</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-100">
-        <?php if(!$rows): ?><tr><td colspan="6" class="px-5 py-10 text-center text-slate-400">No cash donations found.</td></tr><?php endif; ?>
+        <?php if(!$rows): ?><tr><td colspan="6" class="px-6 py-12 text-center text-slate-400">No cash donations found.</td></tr><?php endif; ?>
         <?php foreach ($rows as $r): ?>
-        <tr class="hover:bg-slate-50/60">
-          <td class="px-5 py-4">
-            <p class="font-semibold text-slate-800"><?= e($r['donor_name']) ?></p>
-            <p class="text-slate-500"><?= e($r['phone'] ?: $r['email'] ?: '—') ?></p>
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="px-6 py-4">
+            <div class="flex items-center gap-3">
+              <span class="grid place-items-center w-9 h-9 rounded-lg bg-orange-100 text-orange-600 shrink-0"><i data-lucide="wallet" class="w-4 h-4"></i></span>
+              <div>
+                <p class="font-semibold text-slate-800"><?= e($r['donor_name']) ?></p>
+                <p class="text-slate-500 text-xs"><?= e($r['phone'] ?: $r['email'] ?: '—') ?></p>
+              </div>
+            </div>
           </td>
-          <td class="px-5 py-4 font-bold text-slate-900"><?= $r['method']==='paypal' ? e(PAYPAL_CURRENCY) : 'KES' ?> <?= number_format($r['amount'], 2) ?></td>
-          <td class="px-5 py-4"><span class="capitalize text-slate-600"><?= e($r['method']) ?></span></td>
-          <td class="px-5 py-4 text-slate-500 font-mono text-xs"><?= e($r['reference'] ?: '—') ?></td>
-          <td class="px-5 py-4 text-slate-500"><?= date('j M Y, H:i', strtotime($r['created_at'])) ?></td>
-          <td class="px-5 py-4">
-            <form method="post" class="inline"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><input type="hidden" name="filter" value="<?= e($method) ?>">
-              <select name="status" onchange="this.form.submit()" class="rounded-lg border border-slate-200 text-xs px-2 py-1.5 bg-white">
-                <?php foreach (['pending','completed','failed'] as $s): ?><option value="<?= $s ?>" <?= $r['status']===$s?'selected':'' ?>><?= ucfirst($s) ?></option><?php endforeach; ?>
-              </select>
-            </form>
+          <td class="px-6 py-4 font-bold text-slate-900"><?= $r['method']==='paypal' ? e(PAYPAL_CURRENCY) : 'KES' ?> <?= number_format($r['amount'], 2) ?></td>
+          <td class="px-6 py-4">
+            <span class="inline-flex items-center gap-1.5 capitalize text-slate-600">
+              <?php if($r['method'] === 'mpesa'): ?><i data-lucide="smartphone" class="w-4 h-4 text-orange-500"></i><?php elseif($r['method'] === 'paypal'): ?><i data-lucide="globe" class="w-4 h-4 text-sky-500"></i><?php else: ?><i data-lucide="banknote" class="w-4 h-4 text-slate-400"></i><?php endif; ?>
+              <?= e($r['method']) ?>
+            </span>
+          </td>
+          <td class="px-6 py-4 text-slate-500 font-mono text-xs"><?= e($r['reference'] ?: '—') ?></td>
+          <td class="px-6 py-4 text-slate-500"><?= date('j M Y, H:i', strtotime($r['created_at'])) ?></td>
+          <td class="px-6 py-4">
+            <div class="flex items-center justify-end gap-2">
+              <?php if($r['phone']): ?>
+              <a href="tel:<?= e($r['phone']) ?>" class="inline-flex items-center text-slate-500 hover:text-slate-800 bg-slate-100 px-2.5 py-1.5 rounded-lg hover:bg-slate-200 transition" title="Call"><i data-lucide="phone" class="w-4 h-4"></i></a>
+              <?php endif; ?>
+              <?php if($r['email']): ?>
+              <a href="mailto:<?= e($r['email']) ?>" class="inline-flex items-center text-slate-500 hover:text-slate-800 bg-slate-100 px-2.5 py-1.5 rounded-lg hover:bg-slate-200 transition" title="Email"><i data-lucide="mail" class="w-4 h-4"></i></a>
+              <?php endif; ?>
+              <form method="post" class="inline">
+                <?= csrf_field() ?>
+                <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+                <input type="hidden" name="filter" value="<?= e($method) ?>">
+                <select name="status" onchange="this.form.submit()" class="rounded-lg border border-slate-200 text-xs px-2 py-1.5 bg-white hover:border-slate-300 transition">
+                  <?php foreach (['pending','completed','failed'] as $s): ?><option value="<?= $s ?>" <?= $r['status']===$s?'selected':'' ?>><?= ucfirst($s) ?></option><?php endforeach; ?>
+                </select>
+              </form>
+            </div>
           </td>
         </tr>
         <?php endforeach; ?>

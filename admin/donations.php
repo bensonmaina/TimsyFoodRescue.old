@@ -35,10 +35,13 @@ require __DIR__ . '/layout.php';
   <?php endforeach; ?>
 </div>
 
-<div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-  <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-    <h2 class="font-bold text-slate-900">Food Donations</h2>
-    <button onclick="exportToCSV()" class="inline-flex items-center gap-2 text-sm font-medium text-orange-600 hover:text-orange-700">
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-lg transition-shadow">
+  <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+    <div>
+      <h2 class="font-bold text-slate-900">Food Donations</h2>
+      <p class="text-xs text-slate-500 mt-0.5">Manage all food donation requests</p>
+    </div>
+    <button onclick="exportToCSV()" class="inline-flex items-center gap-2 text-sm font-medium text-orange-600 hover:text-orange-700 bg-orange-50 px-3 py-2 rounded-lg hover:bg-orange-100 transition">
       <i data-lucide="download" class="w-4 h-4"></i> Export CSV
     </button>
   </div>
@@ -46,40 +49,49 @@ require __DIR__ . '/layout.php';
     <table class="w-full text-sm" id="donationsTable">
       <thead class="bg-slate-50 text-slate-500 text-left">
         <tr>
-          <th class="px-5 py-3 font-semibold">Donor</th>
-          <th class="px-5 py-3 font-semibold">Food</th>
-          <th class="px-5 py-3 font-semibold">Location</th>
-          <th class="px-5 py-3 font-semibold">Pickup</th>
-          <th class="px-5 py-3 font-semibold">Status</th>
-          <th class="px-5 py-3 font-semibold text-right">Actions</th>
+          <th class="px-6 py-3 font-semibold">Donor</th>
+          <th class="px-6 py-3 font-semibold">Food</th>
+          <th class="px-6 py-3 font-semibold">Location</th>
+          <th class="px-6 py-3 font-semibold">Pickup</th>
+          <th class="px-6 py-3 font-semibold">Status</th>
+          <th class="px-6 py-3 font-semibold text-right">Actions</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-100">
         <?php if(!$rows): ?>
-          <tr><td colspan="6" class="px-5 py-10 text-center text-slate-400">No food donations found.</td></tr>
+          <tr><td colspan="6" class="px-6 py-12 text-center text-slate-400">No food donations found.</td></tr>
         <?php endif; ?>
         <?php foreach ($rows as $r): ?>
-        <tr class="hover:bg-slate-50/60">
-          <td class="px-5 py-4">
-            <p class="font-semibold text-slate-800"><?= e($r['donor_name']) ?></p>
-            <p class="text-slate-500"><?= e($r['phone']) ?></p>
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="px-6 py-4">
+            <div class="flex items-center gap-3">
+              <span class="grid place-items-center w-9 h-9 rounded-lg bg-blue-100 text-blue-600 shrink-0"><i data-lucide="user" class="w-4 h-4"></i></span>
+              <div>
+                <p class="font-semibold text-slate-800"><?= e($r['donor_name']) ?></p>
+                <p class="text-slate-500 text-xs"><?= e($r['phone']) ?></p>
+              </div>
+            </div>
           </td>
-          <td class="px-5 py-4">
+          <td class="px-6 py-4">
             <p class="font-medium text-slate-800"><?= e($r['food_type']) ?></p>
-            <p class="text-slate-500"><?= e($r['quantity']) ?></p>
+            <p class="text-slate-500 text-xs"><?= e($r['quantity']) ?></p>
           </td>
-          <td class="px-5 py-4 text-slate-600"><?= e($r['location']) ?><br><span class="text-slate-400"><?= e($r['county']) ?></span></td>
-          <td class="px-5 py-4 text-slate-600"><?= e($r['pickup_time'] ?: '—') ?></td>
-          <td class="px-5 py-4"><span class="text-xs font-semibold px-2.5 py-1 rounded-full <?= status_badge($r['status']) ?>"><?= e($r['status']) ?></span></td>
-          <td class="px-5 py-4">
+          <td class="px-6 py-4">
+            <p class="text-slate-700"><?= e($r['location']) ?></p>
+            <p class="text-slate-400 text-xs"><?= e($r['county']) ?></p>
+          </td>
+          <td class="px-6 py-4 text-slate-600"><?= e($r['pickup_time'] ?: '—') ?></td>
+          <td class="px-6 py-4"><span class="text-xs font-semibold px-2.5 py-1 rounded-full <?= status_badge($r['status']) ?>"><?= e($r['status']) ?></span></td>
+          <td class="px-6 py-4">
             <div class="flex items-center justify-end gap-2">
-              <a href="<?= whatsapp_link($r['phone'], 'Hello ' . $r['donor_name'] . ', thank you for your food donation to Timsy Food Rescue. We would like to arrange pickup.') ?>" target="_blank" class="inline-flex items-center gap-1 text-[#25D366] font-semibold"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
-              <a href="tel:<?= e($r['phone']) ?>" class="inline-flex items-center text-slate-500 hover:text-slate-800"><i data-lucide="phone" class="w-4 h-4"></i></a>
+              <a href="<?= whatsapp_link($r['phone'], 'Hello ' . $r['donor_name'] . ', thank you for your food donation to Timsy Food Rescue. We would like to arrange pickup.') ?>" target="_blank" class="inline-flex items-center gap-1 text-[#25D366] bg-[#25D366]/10 px-2.5 py-1.5 rounded-lg hover:bg-[#25D366]/20 transition font-semibold text-xs" title="WhatsApp"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+              <a href="tel:<?= e($r['phone']) ?>" class="inline-flex items-center text-slate-500 hover:text-slate-800 bg-slate-100 px-2.5 py-1.5 rounded-lg hover:bg-slate-200 transition" title="Call"><i data-lucide="phone" class="w-4 h-4"></i></a>
+              <button onclick="navigator.clipboard.writeText('<?= e($r['phone']) ?>')" class="inline-flex items-center text-slate-500 hover:text-slate-800 bg-slate-100 px-2.5 py-1.5 rounded-lg hover:bg-slate-200 transition" title="Copy phone"><i data-lucide="copy" class="w-4 h-4"></i></button>
               <form method="post" class="inline">
                 <?= csrf_field() ?>
                 <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
                 <input type="hidden" name="filter" value="<?= e($filter) ?>">
-                <select name="status" onchange="this.form.submit()" class="rounded-lg border border-slate-200 text-xs px-2 py-1.5 bg-white">
+                <select name="status" onchange="this.form.submit()" class="rounded-lg border border-slate-200 text-xs px-2 py-1.5 bg-white hover:border-slate-300 transition">
                   <?php foreach (['new','contacted','collected','cancelled'] as $s): ?>
                     <option value="<?= $s ?>" <?= $r['status']===$s?'selected':'' ?>><?= ucfirst($s) ?></option>
                   <?php endforeach; ?>

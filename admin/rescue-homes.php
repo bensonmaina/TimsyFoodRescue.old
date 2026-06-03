@@ -58,45 +58,87 @@ require __DIR__ . '/layout.php';
       <a href="<?= url('admin/rescue-homes.php' . ($key ? '?status=' . $key : '')) ?>" class="px-4 py-2 rounded-xl text-sm font-medium border transition <?= $is ? 'bg-orange-500 text-white border-orange-500' : 'bg-white text-slate-600 border-slate-200 hover:border-orange-400' ?>"><?= $label ?></a>
     <?php endforeach; ?>
   </div>
-  <a href="<?= url('admin/rescue-homes.php') ?>?export=csv<?= $filter ? '&status=' . urlencode($filter) : '' ?>" class="inline-flex items-center gap-2 text-sm font-medium text-orange-600 hover:text-orange-700">
+  <a href="<?= url('admin/rescue-homes.php') ?>?export=csv<?= $filter ? '&status=' . urlencode($filter) : '' ?>" class="inline-flex items-center gap-2 text-sm font-medium text-orange-600 hover:text-orange-700 bg-orange-50 px-3 py-2 rounded-lg hover:bg-orange-100 transition">
     <i data-lucide="download" class="w-4 h-4"></i> Export CSV
   </a>
 </div>
 
-<div class="grid gap-4 md:grid-cols-2">
-  <?php if(!$rows): ?><p class="text-slate-400">No rescue homes found.</p><?php endif; ?>
-  <?php foreach ($rows as $h): ?>
-  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
-    <div class="flex items-start justify-between gap-3">
-      <div>
-        <h3 class="font-bold text-slate-900 text-lg"><?= e($h['home_name']) ?></h3>
-        <p class="text-sm text-slate-500"><?= e($h['location']) ?>, <?= e($h['county']) ?></p>
-      </div>
-      <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full <?= status_badge($h['status']) ?>"><?= e($h['status']) ?></span>
-    </div>
-    <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-      <div><dt class="text-slate-400">Contact</dt><dd class="font-medium text-slate-700"><?= e($h['contact_person']) ?></dd></div>
-      <div><dt class="text-slate-400">Phone</dt><dd class="font-medium text-slate-700"><?= e($h['phone']) ?></dd></div>
-      <div><dt class="text-slate-400">Children</dt><dd class="font-medium text-slate-700"><?= (int)$h['children_count'] ?></dd></div>
-      <div><dt class="text-slate-400">Reg. No.</dt><dd class="font-medium text-slate-700"><?= e($h['registration_no'] ?: '—') ?></dd></div>
-    </dl>
-    <?php if ($h['description']): ?><p class="mt-3 text-sm text-slate-600 bg-slate-50 rounded-lg p-3"><?= e($h['description']) ?></p><?php endif; ?>
-    <div class="mt-4 flex flex-wrap items-center gap-2">
-      <a href="<?= whatsapp_link($h['whatsapp'] ?: $h['phone'], 'Hello ' . $h['contact_person'] . ', this is Timsy Food Rescue. We are reviewing your home registration for verification.') ?>" target="_blank" class="inline-flex items-center gap-1.5 bg-[#25D366] text-white text-sm font-semibold px-3 py-2 rounded-lg"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp</a>
-      <?php if ($h['email']): ?><a href="mailto:<?= e($h['email']) ?>" class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 text-sm font-semibold px-3 py-2 rounded-lg"><i data-lucide="mail" class="w-4 h-4"></i> Email</a><?php endif; ?>
-      <div class="flex-1"></div>
-      <?php if ($h['status'] !== 'verified'): ?>
-      <form method="post" class="inline"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$h['id'] ?>"><input type="hidden" name="filter" value="<?= e($filter) ?>"><input type="hidden" name="status" value="verified">
-        <button class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-3 py-2 rounded-lg"><i data-lucide="check" class="w-4 h-4"></i> Verify</button>
-      </form>
-      <?php endif; ?>
-      <?php if ($h['status'] !== 'rejected'): ?>
-      <form method="post" class="inline"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$h['id'] ?>"><input type="hidden" name="filter" value="<?= e($filter) ?>"><input type="hidden" name="status" value="rejected">
-        <button class="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-sm font-semibold px-3 py-2 rounded-lg"><i data-lucide="x" class="w-4 h-4"></i> Reject</button>
-      </form>
-      <?php endif; ?>
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-lg transition-shadow">
+  <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+    <div>
+      <h2 class="font-bold text-slate-900">Rescue Homes</h2>
+      <p class="text-xs text-slate-500 mt-0.5">Manage and verify children's homes</p>
     </div>
   </div>
-  <?php endforeach; ?>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-slate-50 text-slate-500 text-left">
+        <tr>
+          <th class="px-6 py-3 font-semibold">Home Name</th>
+          <th class="px-6 py-3 font-semibold">Contact</th>
+          <th class="px-6 py-3 font-semibold">Phone</th>
+          <th class="px-6 py-3 font-semibold">Location</th>
+          <th class="px-6 py-3 font-semibold">Children</th>
+          <th class="px-6 py-3 font-semibold">Reg. No.</th>
+          <th class="px-6 py-3 font-semibold">Status</th>
+          <th class="px-6 py-3 font-semibold text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        <?php if(!$rows): ?><tr><td colspan="8" class="px-6 py-12 text-center text-slate-400">No rescue homes found.</td></tr><?php endif; ?>
+        <?php foreach ($rows as $h): ?>
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="px-6 py-4">
+            <div class="flex items-center gap-3">
+              <span class="grid place-items-center w-9 h-9 rounded-lg bg-orange-100 text-orange-600 shrink-0"><i data-lucide="home" class="w-4 h-4"></i></span>
+              <div>
+                <p class="font-semibold text-slate-800"><?= e($h['home_name']) ?></p>
+                <?php if ($h['description']): ?><p class="text-slate-500 text-xs truncate max-w-xs"><?= e($h['description']) ?></p><?php endif; ?>
+              </div>
+            </div>
+          </td>
+          <td class="px-6 py-4">
+            <p class="font-medium text-slate-800"><?= e($h['contact_person']) ?></p>
+            <?php if ($h['email']): ?><p class="text-slate-500 text-xs"><?= e($h['email']) ?></p><?php endif; ?>
+          </td>
+          <td class="px-6 py-4 text-slate-600"><?= e($h['phone']) ?></td>
+          <td class="px-6 py-4">
+            <p class="text-slate-700"><?= e($h['location']) ?></p>
+            <p class="text-slate-400 text-xs"><?= e($h['county']) ?></p>
+          </td>
+          <td class="px-6 py-4 font-semibold text-slate-800"><?= (int)$h['children_count'] ?></td>
+          <td class="px-6 py-4 text-slate-600 font-mono text-xs"><?= e($h['registration_no'] ?: '—') ?></td>
+          <td class="px-6 py-4"><span class="text-xs font-semibold px-2.5 py-1 rounded-full <?= status_badge($h['status']) ?>"><?= e($h['status']) ?></span></td>
+          <td class="px-6 py-4">
+            <div class="flex items-center justify-end gap-2">
+              <a href="<?= whatsapp_link($h['whatsapp'] ?: $h['phone'], 'Hello ' . $h['contact_person'] . ', this is Timsy Food Rescue. We are reviewing your home registration for verification.') ?>" target="_blank" class="inline-flex items-center gap-1 text-[#25D366] bg-[#25D366]/10 px-2.5 py-1.5 rounded-lg hover:bg-[#25D366]/20 transition font-semibold text-xs" title="WhatsApp"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+              <a href="tel:<?= e($h['phone']) ?>" class="inline-flex items-center text-slate-500 hover:text-slate-800 bg-slate-100 px-2.5 py-1.5 rounded-lg hover:bg-slate-200 transition" title="Call"><i data-lucide="phone" class="w-4 h-4"></i></a>
+              <?php if ($h['email']): ?><a href="mailto:<?= e($h['email']) ?>" class="inline-flex items-center text-slate-500 hover:text-slate-800 bg-slate-100 px-2.5 py-1.5 rounded-lg hover:bg-slate-200 transition" title="Email"><i data-lucide="mail" class="w-4 h-4"></i></a><?php endif; ?>
+              <button onclick="navigator.clipboard.writeText('<?= e($h['phone']) ?>')" class="inline-flex items-center text-slate-500 hover:text-slate-800 bg-slate-100 px-2.5 py-1.5 rounded-lg hover:bg-slate-200 transition" title="Copy phone"><i data-lucide="copy" class="w-4 h-4"></i></button>
+              <?php if ($h['status'] !== 'verified'): ?>
+              <form method="post" class="inline">
+                <?= csrf_field() ?>
+                <input type="hidden" name="id" value="<?= (int)$h['id'] ?>">
+                <input type="hidden" name="filter" value="<?= e($filter) ?>">
+                <input type="hidden" name="status" value="verified">
+                <button class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg transition" title="Verify"><i data-lucide="check" class="w-4 h-4"></i></button>
+              </form>
+              <?php endif; ?>
+              <?php if ($h['status'] !== 'rejected'): ?>
+              <form method="post" class="inline">
+                <?= csrf_field() ?>
+                <input type="hidden" name="id" value="<?= (int)$h['id'] ?>">
+                <input type="hidden" name="filter" value="<?= e($filter) ?>">
+                <input type="hidden" name="status" value="rejected">
+                <button class="inline-flex items-center gap-1 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition" title="Reject"><i data-lucide="x" class="w-4 h-4"></i></button>
+              </form>
+              <?php endif; ?>
+            </div>
+          </td>
+        </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
 </div>
 <?php require __DIR__ . '/layout_end.php'; ?>

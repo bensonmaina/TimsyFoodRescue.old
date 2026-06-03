@@ -22,10 +22,13 @@ $donors = $pdo->query("
 
 require __DIR__ . '/layout.php';
 ?>
-<div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-  <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-    <h2 class="font-bold text-slate-900">Cash Donors</h2>
-    <button onclick="exportToCSV()" class="inline-flex items-center gap-2 text-sm font-medium text-orange-600 hover:text-orange-700">
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-lg transition-shadow">
+  <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+    <div>
+      <h2 class="font-bold text-slate-900">Cash Donors</h2>
+      <p class="text-xs text-slate-500 mt-0.5">Track recurring supporters</p>
+    </div>
+    <button onclick="exportToCSV()" class="inline-flex items-center gap-2 text-sm font-medium text-orange-600 hover:text-orange-700 bg-orange-50 px-3 py-2 rounded-lg hover:bg-orange-100 transition">
       <i data-lucide="download" class="w-4 h-4"></i> Export CSV
     </button>
   </div>
@@ -33,24 +36,37 @@ require __DIR__ . '/layout.php';
     <table class="w-full text-sm" id="donorsTable">
       <thead class="bg-slate-50 border-b border-slate-100">
         <tr>
-          <th class="px-5 py-3 text-left font-semibold text-slate-700">Donor Name</th>
-          <th class="px-5 py-3 text-left font-semibold text-slate-700">Phone</th>
-          <th class="px-5 py-3 text-left font-semibold text-slate-700">Donations</th>
-          <th class="px-5 py-3 text-left font-semibold text-slate-700">Total (KES)</th>
-          <th class="px-5 py-3 text-left font-semibold text-slate-700">Last Donation</th>
+          <th class="px-6 py-3 text-left font-semibold text-slate-700">Donor Name</th>
+          <th class="px-6 py-3 text-left font-semibold text-slate-700">Phone</th>
+          <th class="px-6 py-3 text-left font-semibold text-slate-700">Donations</th>
+          <th class="px-6 py-3 text-left font-semibold text-slate-700">Total (KES)</th>
+          <th class="px-6 py-3 text-left font-semibold text-slate-700">Last Donation</th>
+          <th class="px-6 py-3 text-right font-semibold text-slate-700">Actions</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-100">
         <?php if(!$donors): ?>
-        <tr><td colspan="5" class="px-5 py-8 text-center text-slate-500">No donors yet.</td></tr>
+        <tr><td colspan="6" class="px-6 py-12 text-center text-slate-500">No donors yet.</td></tr>
         <?php endif; ?>
         <?php foreach ($donors as $d): ?>
-        <tr class="hover:bg-slate-50">
-          <td class="px-5 py-4 font-medium text-slate-900"><?= e($d['donor_name']) ?></td>
-          <td class="px-5 py-4 text-slate-600"><?= e($d['phone']) ?></td>
-          <td class="px-5 py-4 text-slate-600"><?= (int)$d['donation_count'] ?></td>
-          <td class="px-5 py-4 font-semibold text-emerald-600"><?= number_format((float)$d['total_amount']) ?></td>
-          <td class="px-5 py-4 text-slate-500"><?= date('M j, Y', strtotime($d['last_donation'])) ?></td>
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="px-6 py-4">
+            <div class="flex items-center gap-3">
+              <span class="grid place-items-center w-9 h-9 rounded-lg bg-orange-100 text-orange-600 shrink-0"><i data-lucide="users" class="w-4 h-4"></i></span>
+              <p class="font-medium text-slate-900"><?= e($d['donor_name']) ?></p>
+            </div>
+          </td>
+          <td class="px-6 py-4 text-slate-600"><?= e($d['phone']) ?></td>
+          <td class="px-6 py-4 text-slate-600"><?= (int)$d['donation_count'] ?></td>
+          <td class="px-6 py-4 font-semibold text-orange-600"><?= number_format((float)$d['total_amount']) ?></td>
+          <td class="px-6 py-4 text-slate-500"><?= date('M j, Y', strtotime($d['last_donation'])) ?></td>
+          <td class="px-6 py-4">
+            <div class="flex items-center justify-end gap-2">
+              <a href="tel:<?= e($d['phone']) ?>" class="inline-flex items-center text-slate-500 hover:text-slate-800 bg-slate-100 px-2.5 py-1.5 rounded-lg hover:bg-slate-200 transition" title="Call"><i data-lucide="phone" class="w-4 h-4"></i></a>
+              <a href="<?= whatsapp_link($d['phone'], 'Hello, thank you for your continued support of Timsy Food Rescue.') ?>" target="_blank" class="inline-flex items-center gap-1 text-[#25D366] bg-[#25D366]/10 px-2.5 py-1.5 rounded-lg hover:bg-[#25D366]/20 transition font-semibold text-xs" title="WhatsApp"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+              <button onclick="navigator.clipboard.writeText('<?= e($d['phone']) ?>')" class="inline-flex items-center text-slate-500 hover:text-slate-800 bg-slate-100 px-2.5 py-1.5 rounded-lg hover:bg-slate-200 transition" title="Copy phone"><i data-lucide="copy" class="w-4 h-4"></i></button>
+            </div>
+          </td>
         </tr>
         <?php endforeach; ?>
       </tbody>
