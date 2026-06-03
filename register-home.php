@@ -14,7 +14,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $contact = trim($_POST['contact_person'] ?? '');
         $phone   = trim($_POST['phone'] ?? '');
         $whatsapp= trim($_POST['whatsapp'] ?? '');
-        $email   = trim($_POST['email'] ?? '');
         $county  = trim($_POST['county'] ?? '');
         $location= trim($_POST['location'] ?? '');
         $count   = (int)($_POST['children_count'] ?? 0);
@@ -25,13 +24,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($contact === '') $errors['contact_person'] = 'Contact person is required.';
         if ($phone === '' || !preg_match('/^(\+?254|0)?7\d{8}$/', preg_replace('/\s+/', '', $phone)))
             $errors['phone'] = 'Enter a valid Kenyan phone number.';
-        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors['email'] = 'Enter a valid email.';
         if ($county === '')  $errors['county'] = 'Select your county.';
         if ($location === '')$errors['location'] = 'Location is required.';
 
         if (!$errors) {
-            db()->prepare("INSERT INTO rescue_homes (home_name,contact_person,phone,whatsapp,email,county,location,children_count,registration_no,description) VALUES (?,?,?,?,?,?,?,?,?,?)")
-                ->execute([$name,$contact,normalize_phone_ke($phone), $whatsapp?normalize_phone_ke($whatsapp):normalize_phone_ke($phone),$email,$county,$location,$count,$regno,$desc]);
+            db()->prepare("INSERT INTO rescue_homes (home_name,contact_person,phone,whatsapp,county,location,children_count,registration_no,description) VALUES (?,?,?,?,?,?,?,?,?)")
+                ->execute([$name,$contact,normalize_phone_ke($phone), $whatsapp?normalize_phone_ke($whatsapp):normalize_phone_ke($phone),$county,$location,$count,$regno,$desc]);
             set_flash('success', 'Registration submitted. Our team will verify your home and contact you.');
             header('Location: ' . url('register-home.php?success=1'));
             exit;
@@ -82,16 +80,9 @@ require __DIR__ . '/includes/header.php';
             <input name="whatsapp" value="<?= e($old['whatsapp'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="Same as phone if blank">
           </div>
         </div>
-        <div class="grid sm:grid-cols-2 gap-5">
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Email (optional)</label>
-            <input name="email" value="<?= e($old['email'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="home@example.org">
-            <?php if(isset($errors['email'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['email'] ?></p><?php endif; ?>
-          </div>
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Children supported</label>
-            <input type="number" min="0" name="children_count" value="<?= e($old['children_count'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="e.g. 40">
-          </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">Children supported</label>
+          <input type="number" min="0" name="children_count" value="<?= e($old['children_count'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="e.g. 40">
         </div>
         <div class="grid sm:grid-cols-2 gap-5">
           <div>

@@ -12,21 +12,22 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <section class="py-12 bg-slate-50">
-  <div class="max-w-2xl mx-auto px-4 sm:px-6" x-data="{tab:'mpesa', amount:500}">
-    <!-- Quick amounts -->
+  <div class="max-w-2xl mx-auto px-4 sm:px-6" x-data="{tab:'mpesa', amount:''}">
+    <!-- Amount -->
     <div class="reveal-zoom bg-white rounded-3xl shadow-sm border border-slate-100 p-6 sm:p-8">
-      <p class="text-sm font-semibold text-slate-700 mb-3">Choose an amount</p>
-      <div class="grid grid-cols-4 gap-2 sm:gap-3">
+      <label class="block text-sm font-semibold text-slate-700 mb-2">Enter amount you want to donate <span class="text-rose-500">*</span></label>
+      <div class="relative">
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">KES</span>
+        <input type="number" min="10" x-model="amount" placeholder="e.g. 500" class="w-full rounded-xl border-slate-300 border pl-14 pr-4 py-3 text-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+      </div>
+      <!-- <div class="mt-3 flex flex-wrap gap-2">
+        <span class="text-xs text-slate-400 self-center">Suggestions:</span>
         <template x-for="amt in [200,500,1000,2000]" :key="amt">
           <button type="button" @click="amount=amt"
-            :class="amount==amt ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-slate-700 border-slate-200 hover:border-brand-400'"
-            class="border rounded-xl py-3 font-semibold transition" x-text="amt"></button>
+            :class="amount==amt ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-slate-600 border-slate-200 hover:border-brand-400'"
+            class="border rounded-lg px-3 py-1.5 text-sm font-semibold transition" x-text="amt"></button>
         </template>
-      </div>
-      <div class="mt-3 relative">
-        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">KES</span>
-        <input type="number" min="10" x-model="amount" class="w-full rounded-xl border-slate-300 border pl-14 pr-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
-      </div>
+      </div> -->
 
       <!-- Tabs -->
       <div class="mt-7 grid grid-cols-3 bg-slate-100 rounded-xl p-1 text-sm font-semibold">
@@ -46,7 +47,7 @@ require __DIR__ . '/includes/header.php';
           <input id="mp_phone" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 outline-none" placeholder="0712 345 678">
         </div>
         <button id="mp_btn" type="button" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
-          <i data-lucide="smartphone" class="w-5 h-5"></i> <span>Pay <span x-text="'KES '+amount"></span> via M-Pesa</span>
+          <i data-lucide="smartphone" class="w-5 h-5"></i> <span x-text="amount ? ('Pay KES ' + amount + ' via M-Pesa') : 'Pay via M-Pesa'"></span>
         </button>
         <p id="mp_msg" class="text-sm text-center"></p>
         <p class="text-xs text-slate-400 text-center">You'll receive an STK push prompt on your phone. Enter your M-Pesa PIN to complete.</p>
@@ -99,6 +100,7 @@ document.getElementById('mp_btn').addEventListener('click', async function () {
   const phone = document.getElementById('mp_phone').value.trim();
   const amount = document.querySelector('[x-model="amount"]')?.value || document.querySelector('input[type=number]').value;
   msg.textContent = '';
+  if (!amount || parseFloat(amount) < 10) { msg.className='text-sm text-center text-rose-600'; msg.textContent='Please enter an amount (min KES 10).'; return; }
   if (!name || !phone) { msg.className='text-sm text-center text-rose-600'; msg.textContent='Please enter your name and phone.'; return; }
   btn.disabled = true; const original = btn.innerHTML; btn.innerHTML = 'Sending prompt...';
   try {
@@ -119,6 +121,16 @@ if (window.paypal) {
   const ppMsg = document.getElementById('pp_msg');
   paypal.Buttons({
     style:{ shape:'pill', color:'gold', layout:'vertical', label:'donate' },
+    onClick: (data, actions) => {
+      const kes = parseFloat(document.querySelector('input[type=number]').value) || 0;
+      if (kes < 10) {
+        ppMsg.className='text-sm text-center text-rose-600';
+        ppMsg.textContent='Please enter an amount (min KES 10) before paying.';
+        return actions.reject();
+      }
+      ppMsg.textContent='';
+      return actions.resolve();
+    },
     createOrder: (data, actions) => {
       const kes = parseFloat(document.querySelector('input[type=number]').value) || 0;
       const usd = Math.max(1, (kes / 130)).toFixed(2); // rough KES->USD

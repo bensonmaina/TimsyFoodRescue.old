@@ -16,7 +16,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $quantity = trim($_POST['quantity'] ?? '');
         $county   = trim($_POST['county'] ?? '');
         $location = trim($_POST['location'] ?? '');
-        $pickup   = trim($_POST['pickup_time'] ?? '');
         $desc     = trim($_POST['description'] ?? '');
 
         if ($donor === '') $errors['donor_name'] = 'Your name is required.';
@@ -28,8 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($location === '') $errors['location'] = 'A pickup location is required.';
 
         if (!$errors) {
-            db()->prepare("INSERT INTO food_donations (donor_name,phone,food_type,quantity,description,county,location,pickup_time) VALUES (?,?,?,?,?,?,?,?)")
-                ->execute([$donor, normalize_phone_ke($phone), $foodType, $quantity, $desc, $county, $location, $pickup]);
+            db()->prepare("INSERT INTO food_donations (donor_name,phone,food_type,quantity,description,county,location) VALUES (?,?,?,?,?,?,?)")
+                ->execute([$donor, normalize_phone_ke($phone), $foodType, $quantity, $desc, $county, $location]);
             set_flash('success', 'Thank you! Your food donation has been received. Our team will contact you shortly.');
             header('Location: ' . url('donate-food.php?success=1'));
             exit;
@@ -81,21 +80,15 @@ require __DIR__ . '/includes/header.php';
             <?php if(isset($errors['quantity'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['quantity'] ?></p><?php endif; ?>
           </div>
         </div>
-        <div class="grid sm:grid-cols-2 gap-5">
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1.5">County <span class="text-rose-500">*</span></label>
-            <select name="county" class="w-full rounded-xl border-slate-300 border px-4 py-3 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
-              <option value="">Select county</option>
-              <?php foreach (ke_counties() as $c): ?>
-                <option <?= (($old['county'] ?? '')===$c)?'selected':'' ?>><?= e($c) ?></option>
-              <?php endforeach; ?>
-            </select>
-            <?php if(isset($errors['county'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['county'] ?></p><?php endif; ?>
-          </div>
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Best pickup time</label>
-            <input name="pickup_time" value="<?= e($old['pickup_time'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="e.g. Today before 6pm">
-          </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">County <span class="text-rose-500">*</span></label>
+          <select name="county" class="w-full rounded-xl border-slate-300 border px-4 py-3 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+            <option value="">Select county</option>
+            <?php foreach (ke_counties() as $c): ?>
+              <option <?= (($old['county'] ?? '')===$c)?'selected':'' ?>><?= e($c) ?></option>
+            <?php endforeach; ?>
+          </select>
+          <?php if(isset($errors['county'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['county'] ?></p><?php endif; ?>
         </div>
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">Pickup location / address <span class="text-rose-500">*</span></label>

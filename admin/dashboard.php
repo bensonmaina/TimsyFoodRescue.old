@@ -12,9 +12,36 @@ $counts = [
   'homes_verified'=> (int)$pdo->query("SELECT COUNT(*) FROM rescue_homes WHERE status='verified'")->fetchColumn(),
   'cash_total'  => (float)$pdo->query("SELECT COALESCE(SUM(amount),0) FROM cash_donations WHERE status='completed'")->fetchColumn(),
   'cash_count'  => (int)$pdo->query("SELECT COUNT(*) FROM cash_donations WHERE status='completed'")->fetchColumn(),
+  'donors_total'=> (int)$pdo->query("SELECT COUNT(DISTINCT donor_name) FROM cash_donations WHERE status='completed'")->fetchColumn(),
 ];
 $recentFood = $pdo->query("SELECT * FROM food_donations ORDER BY created_at DESC LIMIT 5")->fetchAll();
 $pendingHomes = $pdo->query("SELECT * FROM rescue_homes WHERE status='pending' ORDER BY created_at DESC LIMIT 5")->fetchAll();
+
+// Chart data: Donation trends over time (last 7 days)
+$trendData = $pdo->query("
+  SELECT DATE(created_at) as date, SUM(amount) as total
+  FROM cash_donations
+  WHERE status='completed' AND created_at >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+  GROUP BY DATE(created_at)
+  ORDER BY date ASC
+")->fetchAll();
+
+// Chart data: Donation methods
+$methodData = $pdo->query("
+  SELECT payment_method, COUNT(*) as count
+  FROM cash_donations
+  WHERE status='completed'
+  GROUP BY payment_method
+")->fetchAll();
+
+// Chart data: Food donations by county
+$countyData = $pdo->query("
+  SELECT county, COUNT(*) as count
+  FROM food_donations
+  GROUP BY county
+  ORDER BY count DESC
+  LIMIT 10
+")->fetchAll();
 
 require __DIR__ . '/layout.php';
 ?>
@@ -35,6 +62,38 @@ require __DIR__ . '/layout.php';
     <p class="text-sm text-slate-500"><?= e($c[0]) ?></p>
   </a>
   <?php endforeach; ?>
+</div>
+
+<div class="mt-6 grid gap-6 lg:grid-cols-3">
+  <!-- Line chart: Donation trends -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+    <div class="px-5 py-4 border-b border-slate-100">
+      <h2 class="font-bold text-slate-900">Donation trends (7 days)</h2>
+    </div>
+    <div class="p-5">
+      <canvas id="trendChart" height="200"></canvas>
+    </div>
+  </div>
+
+  <!-- Donut chart: Donation methods -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+    <div class="px-5 py-4 border-b border-slate-100">
+      <h2 class="font-bold text-slate-900">Donation methods</h2>
+    </div>
+    <div class="p-5">
+      <canvas id="methodChart" height="200"></canvas>
+    </div>
+  </div>
+
+  <!-- Bar chart: Food by county -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+    <div class="px-5 py-4 border-b border-slate-100">
+      <h2 class="font-bold text-slate-900">Food donations by county</h2>
+    </div>
+    <div class="p-5">
+      <canvas id="countyChart" height="200"></canvas>
+    </div>
+  </div>
 </div>
 
 <div class="mt-6 grid gap-6 lg:grid-cols-2">
@@ -78,4 +137,77 @@ require __DIR__ . '/layout.php';
     </div>
   </div>
 </div>
+
+<script>
+// Line chart: Donation trends
+const trendCtx = document.getElementById('trendChart').getContext('2d');
+new Chart(trendCtx, {
+  type: 'line',
+  data: {
+    labels: <?= json_encode(array_map(fn($d) => date('M j', strtotime($d['date'])), $trendData)) ?>,
+    datasets: [{
+      label: 'Cash raised (KES)',
+      data: <?= json_encode(array_map(fn($d) => (float)$d['total'], $trendData)) ?>,
+      borderColor: '#10b981',
+      backgroundColor: 'rgba(16, 185, 129, 0.1)',
+      fill: true,
+      tension: 0.4
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// Donut chart: Donation methods
+const methodCtx = document.getElementById('methodChart').getContext('2d');
+new Chart(methodCtx, {
+  type: 'doughnut',
+  data: {
+    labels: <?= json_encode(array_map(fn($d) => ucfirst($d['payment_method']), $methodData)) ?>,
+    datasets: [{
+      data: <?= json_encode(array_map(fn($d) => (int)$d['count'], $methodData)) ?>,
+      backgroundColor: ['#10b981', '#8b5cf6', '#f59e0b', '#3b82f6'],
+      borderWidth: 0
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } }
+    }
+  }
+});
+
+// Bar chart: Food by county
+const countyCtx = document.getElementById('countyChart').getContext('2d');
+new Chart(countyCtx, {
+  type: 'bar',
+  data: {
+    labels: <?= json_encode(array_map(fn($d) => $d['county'], $countyData)) ?>,
+    datasets: [{
+      label: 'Donations',
+      data: <?= json_encode(array_map(fn($d) => (int)$d['count'], $countyData)) ?>,
+      backgroundColor: '#10b981',
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+</script>
 <?php require __DIR__ . '/layout_end.php'; ?>

@@ -6,8 +6,9 @@ $adminTitle = $adminTitle ?? 'Dashboard';
 $nav = [
   'dashboard.php'      => ['Dashboard','layout-dashboard'],
   'donations.php'      => ['Food Donations','utensils'],
-  'rescue-homes.php'   => ['Rescue Homes','home'],
   'cash-donations.php' => ['Cash Donations','wallet'],
+  'rescue-homes.php'   => ['Rescue Homes','home'],
+  'donors.php'         => ['Donors','users'],
 ];
 ?>
 <!DOCTYPE html>
@@ -19,6 +20,7 @@ $nav = [
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>body{font-family:'Plus Jakarta Sans',sans-serif}[x-cloak]{display:none!important}</style>
 </head>
