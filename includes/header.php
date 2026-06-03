@@ -43,6 +43,7 @@ tailwind.config = {
   .d1{animation-delay:.12s}.d2{animation-delay:.26s}.d3{animation-delay:.4s}.d4{animation-delay:.54s}.d5{animation-delay:.68s}
   .float{animation:floaty 6s ease-in-out infinite}
   .hero-zoom{animation:zoomBg 1.6s cubic-bezier(.22,1,.36,1) forwards}
+  .text-glow{text-shadow:0 2px 18px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.5)}
   .card-lift{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
   .card-lift:hover{transform:translateY(-6px)}
   .btn-press{transition:transform .15s ease,box-shadow .25s ease}

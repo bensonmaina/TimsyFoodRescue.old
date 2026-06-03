@@ -8,8 +8,22 @@ if (session_status() === PHP_SESSION_NONE) {
 /** Escape output */
 function e($v): string { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 
-/** Build a URL from BASE_URL */
-function url(string $path = ''): string { return BASE_URL . '/' . ltrim($path, '/'); }
+/** Build a clean URL from BASE_URL (hides the .php extension) */
+function url(string $path = ''): string {
+    $path = ltrim($path, '/');
+
+    // Separate off any #fragment and ?query so we only touch the file part
+    $frag = '';
+    if (($h = strpos($path, '#')) !== false) { $frag = substr($path, $h); $path = substr($path, 0, $h); }
+    $query = '';
+    if (($q = strpos($path, '?')) !== false) { $query = substr($path, $q); $path = substr($path, 0, $q); }
+
+    // Drop trailing .php and collapse index -> directory root
+    if (strtolower(substr($path, -4)) === '.php') { $path = substr($path, 0, -4); }
+    if ($path === 'index') { $path = ''; }
+
+    return BASE_URL . '/' . $path . $query . $frag;
+}
 
 /** Flash messages */
 function set_flash(string $type, string $msg): void { $_SESSION['flash'][] = ['type' => $type, 'msg' => $msg]; }

@@ -33,16 +33,19 @@ require __DIR__ . '/includes/header.php';
   <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=2000&q=80"
        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2000&q=80'"
        alt="Children in Kenya" class="absolute inset-0 w-full h-full object-cover object-center hero-zoom">
-  <div class="absolute inset-0 bg-gradient-to-br from-slate-900/92 via-slate-900/80 to-brand-900/75"></div>
+  <!-- Readability overlays -->
+  <div class="absolute inset-0 bg-slate-950/55"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/70 to-transparent"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-brand-900/85 via-transparent to-slate-950/40"></div>
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 w-full">
     <div class="max-w-2xl">
       <span class="up d1 inline-flex items-center gap-2 bg-white/10 border border-white/20 text-brand-200 text-xs font-semibold px-3 py-1.5 rounded-full backdrop-blur">
         <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Proudly serving children across Kenya
       </span>
-      <h1 class="up d2 mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.05]">
-        Feed a child.<br><span class="text-brand-400">Change a life</span> in Kenya.
+      <h1 class="up d2 text-glow mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.05]">
+        Feed a child.<br><span class="text-brand-300">Change a life</span> in Kenya.
       </h1>
-      <p class="up d3 mt-6 text-lg text-slate-200 leading-relaxed max-w-xl">
+      <p class="up d3 text-glow mt-6 text-lg text-slate-100 leading-relaxed max-w-xl">
         Got food to share? Tell us what you have, your area and phone number &mdash; we do the rest.
         We also run campaigns for <strong class="text-white">pads, clean water and school meals</strong>.
       </p>

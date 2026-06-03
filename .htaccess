@@ -1,0 +1,30 @@
+# Timsy Food Rescue - clean URLs (hide .php)
+Options -Indexes +FollowSymLinks
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /TimsyFoodRescue/
+
+  # 1) Externally redirect any visible ".php" request to its clean URL (hides the extension).
+  #    Skips the /api/ folder so payment callbacks/POSTs keep working.
+  RewriteCond %{REQUEST_URI} !^/TimsyFoodRescue/api/ [NC]
+  RewriteCond %{THE_REQUEST} \s/+TimsyFoodRescue/+([^.\s?]+)\.php[\s?] [NC]
+  RewriteRule ^ /TimsyFoodRescue/%1 [R=301,L]
+
+  # 2) Internally map a clean URL to its .php file when that file exists.
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}\.php -f
+  RewriteRule ^(.+?)/?$ $1.php [L]
+</IfModule>
+
+# Keep config files private
+<FilesMatch "^(config\.php|db\.php)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
