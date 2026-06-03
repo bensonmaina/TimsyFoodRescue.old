@@ -63,7 +63,7 @@ tailwind.config = {
     <div class="flex items-center justify-between h-16 md:h-20">
       <a href="<?= url('index.php') ?>" class="flex items-center gap-2 font-extrabold text-lg md:text-xl">
         <span class="grid place-items-center w-9 h-9 rounded-xl bg-brand-600 text-white"><i data-lucide="sprout" class="w-5 h-5"></i></span>
-        <span :class="(scrolled||open)?'text-slate-900':'text-white'">Timsy<span class="text-sky-500">FoodRescue</span></span>
+        <span :class="(scrolled||open)?'text-slate-900':'text-white'">Timsy<span class="text-sky-500">Touch</span></span>
       </a>
       <div class="hidden md:flex items-center gap-1">
         <?php

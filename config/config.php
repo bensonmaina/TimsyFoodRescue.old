@@ -1,6 +1,6 @@
 <?php
 /**
- * Timsy Food Rescue - Central Configuration
+ * Timsy Touch - Central Configuration
  * Edit the values below to match your environment.
  */
 
@@ -11,7 +11,7 @@ define('DB_USER', 'root');
 define('DB_PASS', ''); // Default WAMP root password is empty
 
 // ---------- Site ----------
-define('SITE_NAME', 'Timsy Food Rescue');
+define('SITE_NAME', 'Timsy Touch');
 define('SITE_TAGLINE', 'Rescuing food. Feeding children. Building hope in Kenya.');
 // Base URL (adjust if your folder name differs)
 define('BASE_URL', '/TimsyFoodRescue');
@@ -19,16 +19,16 @@ define('BASE_URL', '/TimsyFoodRescue');
 // ---------- Organisation contact ----------
 define('ORG_PHONE', '+254700000000');          // Displayed contact line
 define('ORG_WHATSAPP', '254700000000');         // WhatsApp number (no +)
-define('ORG_EMAIL', 'hello@timsyfoodrescue.org');
+define('ORG_EMAIL', 'hello@timsytouch.org');
 
 // ---------- M-Pesa (Safaricom Daraja) ----------
 // Get these from https://developer.safaricom.co.ke
-define('MPESA_ENV', 'sandbox');                  // 'sandbox' or 'production'
-define('MPESA_CONSUMER_KEY', 'YOUR_CONSUMER_KEY');
-define('MPESA_CONSUMER_SECRET', 'YOUR_CONSUMER_SECRET');
-define('MPESA_SHORTCODE', '174379');             // Paybill / Till (sandbox test: 174379)
-define('MPESA_PASSKEY', 'YOUR_LIPA_NA_MPESA_PASSKEY');
-define('MPESA_CALLBACK_URL', 'https://your-public-domain.com/TimsyFoodRescue/api/mpesa-callback.php');
+define('MPESA_ENV', 'production');                  // 'sandbox' or 'production'
+define('MPESA_CONSUMER_KEY', 'lXirulDrhRTsteUGh0GRnAOPG3DprHkXQKunTMCpFQDlm9Bt');
+define('MPESA_CONSUMER_SECRET', '974WCcFF9caAOq4rD70a8196ZZZA27Zl3IGZDtKrQpkj7vARsF0zvIiNp0GuxDZT');
+define('MPESA_SHORTCODE', '4115293');             // Paybill / Till (sandbox test: 174379)
+define('MPESA_PASSKEY', '76b6d66d29fb05777599f5d18f5fb675c1970e8ae2c3c9b4884a85043efddb41');
+define('MPESA_CALLBACK_URL', 'https://6eb4-102-219-210-222.ngrok-free.app/TimsyFoodRescue/api/mpesa-callback.php');
 // Manual fallback (always works without API keys)
 define('MPESA_PAYBILL', '400200');
 define('MPESA_ACCOUNT', 'TIMSY');

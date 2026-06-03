@@ -1,4 +1,4 @@
-# Timsy Food Rescue
+# Timsy Touch
 
 A food rescue platform for Kenya — connecting surplus food and cash donations to **verified children's rescue homes**. Built with **PHP + MySQL** (runs natively on WAMP) and a modern, fully responsive Tailwind UI.
 

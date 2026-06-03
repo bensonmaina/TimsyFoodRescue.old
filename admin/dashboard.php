@@ -160,7 +160,7 @@ require __DIR__ . '/layout.php';
           </div>
           <p class="text-sm text-slate-500 mt-1 truncate"><?= e($h['contact_person']) ?> · <?= e($h['county']) ?></p>
         </div>
-        <a href="<?= whatsapp_link($h['whatsapp'] ?: $h['phone'], 'Hello ' . $h['contact_person'] . ', this is Timsy Food Rescue regarding your home registration.') ?>" target="_blank" class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-[#25D366] bg-[#25D366]/10 px-3 py-1.5 rounded-lg hover:bg-[#25D366]/20 transition"><i data-lucide="message-circle" class="w-4 h-4"></i> Chat</a>
+        <a href="<?= whatsapp_link($h['whatsapp'] ?: $h['phone'], 'Hello ' . $h['contact_person'] . ', this is Timsy Touch regarding your home registration.') ?>" target="_blank" class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-[#25D366] bg-[#25D366]/10 px-3 py-1.5 rounded-lg hover:bg-[#25D366]/20 transition"><i data-lucide="message-circle" class="w-4 h-4"></i> Chat</a>
       </div>
       <?php endforeach; ?>
     </div>

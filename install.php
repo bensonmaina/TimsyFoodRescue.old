@@ -1,6 +1,6 @@
 <?php
 /**
- * Timsy Food Rescue - Installer
+ * Timsy Touch - Installer
  * Visit /TimsyFoodRescue/install.php once to create the database, tables,
  * the first admin account and demo seed data.
  */

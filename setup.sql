@@ -1,4 +1,4 @@
--- Timsy Food Rescue - Database Setup
+-- Timsy Touch - Database Setup
 -- Run this file to create all required tables
 
 CREATE TABLE IF NOT EXISTS `admin` (

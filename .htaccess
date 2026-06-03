@@ -1,4 +1,4 @@
-# Timsy Food Rescue - clean URLs (hide .php)
+# Timsy Touch - clean URLs (hide .php)
 Options -Indexes +FollowSymLinks
 DirectoryIndex index.php
 

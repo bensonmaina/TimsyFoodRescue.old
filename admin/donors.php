@@ -63,7 +63,7 @@ require __DIR__ . '/layout.php';
           <td class="px-6 py-4">
             <div class="flex items-center justify-end gap-2">
               <a href="tel:<?= e($d['phone']) ?>" class="inline-flex items-center text-slate-500 hover:text-slate-800 bg-slate-100 px-2.5 py-1.5 rounded-lg hover:bg-slate-200 transition" title="Call"><i data-lucide="phone" class="w-4 h-4"></i></a>
-              <a href="<?= whatsapp_link($d['phone'], 'Hello, thank you for your continued support of Timsy Food Rescue.') ?>" target="_blank" class="inline-flex items-center gap-1 text-[#25D366] bg-[#25D366]/10 px-2.5 py-1.5 rounded-lg hover:bg-[#25D366]/20 transition font-semibold text-xs" title="WhatsApp"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+              <a href="<?= whatsapp_link($d['phone'], 'Hello, thank you for your continued support of Timsy Touch.') ?>" target="_blank" class="inline-flex items-center gap-1 text-[#25D366] bg-[#25D366]/10 px-2.5 py-1.5 rounded-lg hover:bg-[#25D366]/20 transition font-semibold text-xs" title="WhatsApp"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
               <button onclick="navigator.clipboard.writeText('<?= e($d['phone']) ?>')" class="inline-flex items-center text-slate-500 hover:text-slate-800 bg-slate-100 px-2.5 py-1.5 rounded-lg hover:bg-slate-200 transition" title="Copy phone"><i data-lucide="copy" class="w-4 h-4"></i></button>
             </div>
           </td>

@@ -3,11 +3,11 @@
     <div class="md:col-span-2">
       <div class="flex items-center gap-2 font-extrabold text-xl text-white mb-3">
         <span class="grid place-items-center w-9 h-9 rounded-xl bg-brand-600"><i data-lucide="sprout" class="w-5 h-5"></i></span>
-        Timsy<span class="text-brand-400">FoodRescue</span>
+        Timsy<span class="text-brand-400">Touch</span>
       </div>
       <p class="text-slate-400 max-w-sm leading-relaxed"><?= e(SITE_TAGLINE) ?> We connect surplus food to verified children's rescue homes across Kenya.</p>
       <div class="flex gap-3 mt-5">
-        <a href="<?= whatsapp_link(ORG_WHATSAPP, 'Hello Timsy Food Rescue!') ?>" target="_blank" class="grid place-items-center w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-600 transition"><i data-lucide="message-circle" class="w-5 h-5"></i></a>
+        <a href="<?= whatsapp_link(ORG_WHATSAPP, 'Hello Timsy Touch!') ?>" target="_blank" class="grid place-items-center w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-600 transition"><i data-lucide="message-circle" class="w-5 h-5"></i></a>
         <a href="mailto:<?= e(ORG_EMAIL) ?>" class="grid place-items-center w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-600 transition"><i data-lucide="mail" class="w-5 h-5"></i></a>
         <a href="tel:<?= e(ORG_PHONE) ?>" class="grid place-items-center w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-600 transition"><i data-lucide="phone" class="w-5 h-5"></i></a>
       </div>

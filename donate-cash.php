@@ -12,7 +12,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <section class="py-12 bg-slate-50">
-  <div class="max-w-2xl mx-auto px-4 sm:px-6" x-data="{tab:'mpesa', amount:''}">
+  <div class="max-w-2xl mx-auto px-4 sm:px-6" x-data="{tab:'mpesa', amount:'1'}">
     <!-- Amount -->
     <div class="reveal-zoom bg-white rounded-3xl shadow-sm border border-slate-100 p-6 sm:p-8">
       <label class="block text-sm font-semibold text-slate-700 mb-2">Enter amount you want to donate <span class="text-rose-500">*</span></label>
@@ -134,7 +134,7 @@ if (window.paypal) {
     createOrder: (data, actions) => {
       const kes = parseFloat(document.querySelector('input[type=number]').value) || 0;
       const usd = Math.max(1, (kes / 130)).toFixed(2); // rough KES->USD
-      return actions.order.create({ purchase_units: [{ amount: { value: usd }, description: 'Timsy Food Rescue donation' }] });
+      return actions.order.create({ purchase_units: [{ amount: { value: usd }, description: 'Timsy Touch donation' }] });
     },
     onApprove: async (data, actions) => {
       const details = await actions.order.capture();
