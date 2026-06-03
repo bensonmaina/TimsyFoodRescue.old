@@ -24,13 +24,43 @@ if (in_array($filter, ['pending','verified','rejected'], true)) {
 } else {
     $rows = $pdo->query("SELECT * FROM rescue_homes ORDER BY FIELD(status,'pending','verified','rejected'), created_at DESC")->fetchAll();
 }
+
+// Handle CSV export
+if (isset($_GET['export']) && $_GET['export'] === 'csv') {
+  header('Content-Type: text/csv');
+  header('Content-Disposition: attachment; filename="rescue-homes.csv"');
+  $out = fopen('php://output', 'w');
+  fputcsv($out, ['Home Name', 'Contact Person', 'Phone', 'Email', 'Location', 'County', 'Children Count', 'Registration No', 'Status', 'Description', 'Created At']);
+  foreach ($rows as $h) {
+    fputcsv($out, [
+      $h['home_name'],
+      $h['contact_person'],
+      $h['phone'],
+      $h['email'] ?? '',
+      $h['location'],
+      $h['county'],
+      $h['children_count'],
+      $h['registration_no'] ?? '',
+      $h['status'],
+      $h['description'] ?? '',
+      $h['created_at']
+    ]);
+  }
+  fclose($out);
+  exit;
+}
 require __DIR__ . '/layout.php';
 ?>
-<div class="flex flex-wrap gap-2 mb-5">
-  <?php $filters = ['' => 'All', 'pending'=>'Pending', 'verified'=>'Verified', 'rejected'=>'Rejected'];
-  foreach ($filters as $key => $label): $is = $filter === $key; ?>
-    <a href="<?= url('admin/rescue-homes.php' . ($key ? '?status=' . $key : '')) ?>" class="px-4 py-2 rounded-xl text-sm font-medium border transition <?= $is ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400' ?>"><?= $label ?></a>
-  <?php endforeach; ?>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+  <div class="flex flex-wrap gap-2">
+    <?php $filters = ['' => 'All', 'pending'=>'Pending', 'verified'=>'Verified', 'rejected'=>'Rejected'];
+    foreach ($filters as $key => $label): $is = $filter === $key; ?>
+      <a href="<?= url('admin/rescue-homes.php' . ($key ? '?status=' . $key : '')) ?>" class="px-4 py-2 rounded-xl text-sm font-medium border transition <?= $is ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400' ?>"><?= $label ?></a>
+    <?php endforeach; ?>
+  </div>
+  <a href="<?= url('admin/rescue-homes.php') ?>?export=csv<?= $filter ? '&status=' . urlencode($filter) : '' ?>" class="inline-flex items-center gap-2 text-sm font-medium text-emerald-600 hover:text-emerald-700">
+    <i data-lucide="download" class="w-4 h-4"></i> Export CSV
+  </a>
 </div>
 
 <div class="grid gap-4 md:grid-cols-2">

@@ -46,8 +46,14 @@ require __DIR__ . '/layout.php';
 </div>
 
 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+  <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+    <h2 class="font-bold text-slate-900">Cash Donations</h2>
+    <button onclick="exportToCSV()" class="inline-flex items-center gap-2 text-sm font-medium text-emerald-600 hover:text-emerald-700">
+      <i data-lucide="download" class="w-4 h-4"></i> Export CSV
+    </button>
+  </div>
   <div class="overflow-x-auto">
-    <table class="w-full text-sm">
+    <table class="w-full text-sm" id="cashDonationsTable">
       <thead class="bg-slate-50 text-slate-500 text-left">
         <tr>
           <th class="px-5 py-3 font-semibold">Donor</th>
@@ -83,4 +89,27 @@ require __DIR__ . '/layout.php';
     </table>
   </div>
 </div>
+
+<script>
+function exportToCSV() {
+  const table = document.getElementById('cashDonationsTable');
+  const rows = table.querySelectorAll('tr');
+  const csv = [];
+  
+  rows.forEach(row => {
+    const cols = row.querySelectorAll('th, td');
+    const rowData = [];
+    cols.forEach(col => rowData.push(col.innerText));
+    csv.push(rowData.join(','));
+  });
+  
+  const blob = new Blob([csv.join('\n')], { type: 'text/csv' });
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'cash-donations.csv';
+  a.click();
+  window.URL.revokeObjectURL(url);
+}
+</script>
 <?php require __DIR__ . '/layout_end.php'; ?>
