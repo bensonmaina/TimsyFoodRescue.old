@@ -40,22 +40,22 @@ require __DIR__ . '/includes/header.php';
 ?>
 <section class="pt-28 pb-10 bg-gradient-to-br from-brand-700 to-brand-900 text-white">
   <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-    <h1 class="text-3xl sm:text-4xl font-extrabold">Donate surplus food</h1>
-    <p class="mt-3 text-brand-100">Just tell us what you have, where you are, and your phone number. We handle the rest.</p>
+    <h1 class="up d1 text-3xl sm:text-4xl font-extrabold">Donate surplus food</h1>
+    <p class="up d2 mt-3 text-brand-100">Just tell us what you have, where you are, and your phone number. We handle the rest.</p>
   </div>
 </section>
 
 <section class="py-12 bg-slate-50">
   <div class="max-w-3xl mx-auto px-4 sm:px-6">
     <?php if (isset($_GET['success'])): ?>
-      <div class="bg-white rounded-3xl shadow-sm border border-brand-200 p-10 text-center">
+      <div class="reveal-zoom bg-white rounded-3xl shadow-sm border border-brand-200 p-10 text-center">
         <div class="grid place-items-center w-16 h-16 rounded-full bg-brand-100 text-brand-600 mx-auto"><i data-lucide="check" class="w-8 h-8"></i></div>
         <h2 class="mt-5 text-2xl font-bold text-slate-900">Donation received!</h2>
         <p class="mt-2 text-slate-600">Asante sana. Our coordination team will reach out by phone or WhatsApp to arrange pickup.</p>
         <a href="<?= url('donate-food.php') ?>" class="mt-6 inline-flex items-center gap-2 bg-brand-600 text-white font-semibold px-6 py-3 rounded-xl">Donate more food</a>
       </div>
     <?php else: ?>
-      <form method="post" class="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 sm:p-9 space-y-5">
+      <form method="post" class="reveal-zoom bg-white rounded-3xl shadow-sm border border-slate-100 p-6 sm:p-9 space-y-5">
         <?= csrf_field() ?>
         <div class="grid sm:grid-cols-2 gap-5">
           <div>
@@ -106,7 +106,7 @@ require __DIR__ . '/includes/header.php';
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">Anything else? (optional)</label>
           <textarea name="description" rows="3" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="Packaging, special handling, etc."><?= e($old['description'] ?? '') ?></textarea>
         </div>
-        <button class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-brand-900/20 transition flex items-center justify-center gap-2">
+        <button class="btn-press w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-brand-900/20 flex items-center justify-center gap-2">
           <i data-lucide="send" class="w-5 h-5"></i> Submit food donation
         </button>
         <p class="text-center text-sm text-slate-500">Prefer to chat? <a href="<?= whatsapp_link(ORG_WHATSAPP,'Hi, I would like to donate food.') ?>" target="_blank" class="text-brand-600 font-semibold">Message us on WhatsApp</a></p>

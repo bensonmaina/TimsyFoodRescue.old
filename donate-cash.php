@@ -6,15 +6,15 @@ require __DIR__ . '/includes/header.php';
 ?>
 <section class="pt-28 pb-10 bg-gradient-to-br from-brand-700 to-brand-900 text-white">
   <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-    <h1 class="text-3xl sm:text-4xl font-extrabold">Make a cash donation</h1>
-    <p class="mt-3 text-brand-100">Fuel our pickups and reach more children. Give via M-Pesa or PayPal — fast and secure.</p>
+    <h1 class="up d1 text-3xl sm:text-4xl font-extrabold">Make a cash donation</h1>
+    <p class="up d2 mt-3 text-brand-100">Fuel our pickups and reach more children. Give via M-Pesa or PayPal — fast and secure.</p>
   </div>
 </section>
 
 <section class="py-12 bg-slate-50">
   <div class="max-w-2xl mx-auto px-4 sm:px-6" x-data="{tab:'mpesa', amount:500}">
     <!-- Quick amounts -->
-    <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 sm:p-8">
+    <div class="reveal-zoom bg-white rounded-3xl shadow-sm border border-slate-100 p-6 sm:p-8">
       <p class="text-sm font-semibold text-slate-700 mb-3">Choose an amount</p>
       <div class="grid grid-cols-4 gap-2 sm:gap-3">
         <template x-for="amt in [200,500,1000,2000]" :key="amt">

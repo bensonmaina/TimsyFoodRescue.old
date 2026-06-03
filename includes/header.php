@@ -26,7 +26,33 @@ tailwind.config = {
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@latest"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-<style>[x-cloak]{display:none!important}</style>
+<style>
+  [x-cloak]{display:none!important}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @keyframes zoomBg{from{transform:scale(1.12)}to{transform:scale(1)}}
+  @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal-zoom{opacity:0;transform:scale(.94);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+  .reveal-zoom.in{opacity:1;transform:none}
+  /* on-load (above the fold) */
+  .up{opacity:0;animation:fadeUp .9s cubic-bezier(.22,1,.36,1) forwards}
+  .d1{animation-delay:.12s}.d2{animation-delay:.26s}.d3{animation-delay:.4s}.d4{animation-delay:.54s}.d5{animation-delay:.68s}
+  .float{animation:floaty 6s ease-in-out infinite}
+  .hero-zoom{animation:zoomBg 1.6s cubic-bezier(.22,1,.36,1) forwards}
+  .card-lift{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+  .card-lift:hover{transform:translateY(-6px)}
+  .btn-press{transition:transform .15s ease,box-shadow .25s ease}
+  .btn-press:hover{transform:translateY(-2px)}.btn-press:active{transform:translateY(0) scale(.98)}
+  @media (prefers-reduced-motion:reduce){
+    .reveal,.reveal-zoom{opacity:1!important;transform:none!important}
+    .up{opacity:1!important;animation:none!important}
+    .float,.hero-zoom{animation:none!important}
+  }
+</style>
 </head>
 <body class="font-sans bg-white text-slate-800 antialiased">
 <header x-data="{open:false, scrolled:false}" @scroll.window="scrolled = window.pageYOffset > 20"
@@ -36,12 +62,12 @@ tailwind.config = {
     <div class="flex items-center justify-between h-16 md:h-20">
       <a href="<?= url('index.php') ?>" class="flex items-center gap-2 font-extrabold text-lg md:text-xl">
         <span class="grid place-items-center w-9 h-9 rounded-xl bg-brand-600 text-white"><i data-lucide="sprout" class="w-5 h-5"></i></span>
-        <span :class="(scrolled||open)?'text-slate-900':'text-white'" class="<?= $page==='home' ? '' : 'text-slate-900' ?>">Timsy<span class="text-brand-500">FoodRescue</span></span>
+        <span :class="(scrolled||open)?'text-slate-900':'text-white'">Timsy<span class="text-brand-500">FoodRescue</span></span>
       </a>
       <div class="hidden md:flex items-center gap-1">
         <?php
-          $nav = [ 'index.php#how'=>'How it works', 'donate-food.php'=>'Donate Food', 'register-home.php'=>'Rescue Homes', 'index.php#impact'=>'Impact' ];
-          $linkColor = $page==='home' ? "(scrolled||open)?'text-slate-700':'text-white/90'" : "'text-slate-700'";
+          $nav = [ 'index.php#campaigns'=>'Campaigns', 'donate-food.php'=>'Donate Food', 'register-home.php'=>'Rescue Homes', 'index.php#impact'=>'Impact' ];
+          $linkColor = "(scrolled||open)?'text-slate-700':'text-white'";
           foreach ($nav as $href=>$label): ?>
           <a href="<?= url($href) ?>" :class="<?= $linkColor ?>" class="px-3 py-2 text-sm font-medium hover:text-brand-600 transition rounded-lg"><?= $label ?></a>
         <?php endforeach; ?>
@@ -58,7 +84,7 @@ tailwind.config = {
   </nav>
   <!-- Mobile menu -->
   <div x-show="open" x-cloak x-transition class="md:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-1">
-    <a href="<?= url('index.php#how') ?>" class="block px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-brand-50">How it works</a>
+    <a href="<?= url('index.php#campaigns') ?>" class="block px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-brand-50">Campaigns</a>
     <a href="<?= url('donate-food.php') ?>" class="block px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-brand-50">Donate Food</a>
     <a href="<?= url('register-home.php') ?>" class="block px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-brand-50">Rescue Homes</a>
     <a href="<?= url('index.php#impact') ?>" class="block px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-brand-50">Impact</a>
