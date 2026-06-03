@@ -1,0 +1,137 @@
+<?php
+require_once __DIR__ . '/includes/functions.php';
+$page = 'home';
+$pageTitle = 'Home';
+
+// Live stats from DB
+try {
+    $stats = [
+        'food'  => (int) db()->query("SELECT COUNT(*) FROM food_donations")->fetchColumn(),
+        'homes' => (int) db()->query("SELECT COUNT(*) FROM rescue_homes WHERE status='verified'")->fetchColumn(),
+        'cash'  => (float) db()->query("SELECT COALESCE(SUM(amount),0) FROM cash_donations WHERE status='completed' AND method='mpesa'")->fetchColumn(),
+    ];
+    $homes = db()->query("SELECT home_name, county, location, children_count, description FROM rescue_homes WHERE status='verified' ORDER BY created_at DESC LIMIT 3")->fetchAll();
+} catch (Throwable $e) {
+    $stats = ['food'=>0,'homes'=>0,'cash'=>0]; $homes = [];
+}
+require __DIR__ . '/includes/header.php';
+?>
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center overflow-hidden">
+  <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2000&q=80')"></div>
+  <div class="absolute inset-0 bg-gradient-to-br from-slate-900/90 via-slate-900/75 to-brand-900/70"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 w-full">
+    <div class="max-w-2xl">
+      <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-brand-200 text-xs font-semibold px-3 py-1.5 rounded-full backdrop-blur">
+        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Proudly serving children across Kenya
+      </span>
+      <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.05]">
+        Rescue good food.<br><span class="text-brand-400">Feed a child</span> today.
+      </h1>
+      <p class="mt-6 text-lg text-slate-200 leading-relaxed max-w-xl">
+        Got surplus food? In under a minute, tell us what you have, where you are and your phone number.
+        We collect it and deliver to <strong class="text-white">verified children's rescue homes</strong> near you.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a href="<?= url('donate-food.php') ?>" class="inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-white font-semibold px-7 py-4 rounded-2xl shadow-lg shadow-brand-900/30 transition">
+          <i data-lucide="utensils" class="w-5 h-5"></i> Donate Food
+        </a>
+        <a href="<?= url('donate-cash.php') ?>" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-7 py-4 rounded-2xl backdrop-blur transition">
+          <i data-lucide="heart-handshake" class="w-5 h-5"></i> Give Cash (M-Pesa / PayPal)
+        </a>
+      </div>
+      <div class="mt-10 grid grid-cols-3 gap-4 max-w-lg">
+        <div><p class="text-3xl font-extrabold text-white"><?= number_format($stats['food']) ?>+</p><p class="text-sm text-slate-300">Food donations</p></div>
+        <div><p class="text-3xl font-extrabold text-white"><?= number_format($stats['homes']) ?></p><p class="text-sm text-slate-300">Verified homes</p></div>
+        <div><p class="text-3xl font-extrabold text-white">KES <?= number_format($stats['cash']) ?></p><p class="text-sm text-slate-300">Raised via M-Pesa</p></div>
+      </div>
+    </div>
+  </div>
+  <a href="#how" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70 animate-bounce hidden sm:block"><i data-lucide="chevron-down" class="w-7 h-7"></i></a>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="py-20 sm:py-28 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto">
+      <span class="text-brand-600 font-semibold">How it works</span>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">Three simple steps to make an impact</h2>
+    </div>
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+      <?php
+      $steps = [
+        ['clipboard-list','1. Tell us what you have','Enter the food, your location and phone number. No account needed — it takes under a minute.','bg-brand-100 text-brand-700'],
+        ['truck','2. We coordinate pickup','Our team contacts you on phone/WhatsApp to arrange a quick, safe collection of the food.','bg-sun-500/10 text-sun-600'],
+        ['heart','3. Children get fed','We deliver to a verified rescue home near you and share the impact back with you.','bg-blue-100 text-blue-700'],
+      ];
+      foreach ($steps as $s): ?>
+      <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition border border-slate-100">
+        <div class="grid place-items-center w-14 h-14 rounded-2xl <?= $s[3] ?> mb-5"><i data-lucide="<?= $s[0] ?>" class="w-7 h-7"></i></div>
+        <h3 class="text-xl font-bold text-slate-900"><?= e($s[1]) ?></h3>
+        <p class="mt-3 text-slate-600 leading-relaxed"><?= e($s[2]) ?></p>
+      </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<!-- TWO PATHS -->
+<section class="py-20 sm:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-6 lg:grid-cols-2">
+    <div class="relative overflow-hidden rounded-3xl bg-brand-700 text-white p-10">
+      <i data-lucide="utensils-crossed" class="absolute -right-6 -bottom-6 w-44 h-44 text-white/10"></i>
+      <h3 class="text-2xl font-bold">Have food to donate?</h3>
+      <p class="mt-3 text-brand-100 max-w-md">Restaurants, supermarkets, events or individuals — your surplus can become someone's meal.</p>
+      <a href="<?= url('donate-food.php') ?>" class="mt-6 inline-flex items-center gap-2 bg-white text-brand-700 font-semibold px-6 py-3 rounded-xl hover:bg-brand-50 transition">Donate food <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+    </div>
+    <div class="relative overflow-hidden rounded-3xl bg-slate-900 text-white p-10">
+      <i data-lucide="home" class="absolute -right-6 -bottom-6 w-44 h-44 text-white/5"></i>
+      <h3 class="text-2xl font-bold">Run a children's rescue home?</h3>
+      <p class="mt-3 text-slate-300 max-w-md">Register to receive rescued food. We verify every home to keep donors' trust and children safe.</p>
+      <a href="<?= url('register-home.php') ?>" class="mt-6 inline-flex items-center gap-2 bg-sun-500 text-white font-semibold px-6 py-3 rounded-xl hover:bg-sun-600 transition">Register your home <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT / VERIFIED HOMES -->
+<section id="impact" class="py-20 sm:py-28 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto">
+      <span class="text-brand-600 font-semibold">Verified homes</span>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">Where your donations go</h2>
+      <p class="mt-3 text-slate-600">Every home below has been verified by our team.</p>
+    </div>
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+      <?php if (!$homes): ?>
+        <p class="text-slate-500 col-span-3 text-center">Verified homes will appear here soon.</p>
+      <?php else: foreach ($homes as $h): ?>
+      <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-100">
+        <div class="flex items-center justify-between">
+          <span class="grid place-items-center w-12 h-12 rounded-2xl bg-brand-100 text-brand-700"><i data-lucide="home" class="w-6 h-6"></i></span>
+          <span class="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full"><i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Verified</span>
+        </div>
+        <h3 class="mt-4 text-lg font-bold text-slate-900"><?= e($h['home_name']) ?></h3>
+        <p class="text-sm text-slate-500 flex items-center gap-1 mt-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> <?= e($h['location']) ?>, <?= e($h['county']) ?></p>
+        <p class="mt-3 text-slate-600 text-sm leading-relaxed line-clamp-3"><?= e($h['description']) ?></p>
+        <p class="mt-4 text-sm font-semibold text-slate-700"><?= (int)$h['children_count'] ?> children supported</p>
+      </div>
+      <?php endforeach; endif; ?>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-20">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-[2rem] bg-gradient-to-br from-brand-600 to-brand-800 text-white text-center px-6 py-16 shadow-xl">
+      <h2 class="text-3xl sm:text-4xl font-extrabold">Every meal counts. So does every shilling.</h2>
+      <p class="mt-4 text-brand-100 max-w-xl mx-auto">Support our logistics and reach more children with a cash gift via M-Pesa or PayPal.</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+        <a href="<?= url('donate-cash.php') ?>" class="inline-flex items-center justify-center gap-2 bg-white text-brand-700 font-semibold px-7 py-4 rounded-2xl hover:bg-brand-50 transition"><i data-lucide="smartphone" class="w-5 h-5"></i> Donate via M-Pesa</a>
+        <a href="<?= url('donate-cash.php') ?>" class="inline-flex items-center justify-center gap-2 bg-brand-900/40 border border-white/30 text-white font-semibold px-7 py-4 rounded-2xl hover:bg-brand-900/60 transition"><i data-lucide="globe" class="w-5 h-5"></i> Donate via PayPal</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<?php require __DIR__ . '/includes/footer.php'; ?>
