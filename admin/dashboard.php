@@ -49,9 +49,9 @@ require __DIR__ . '/layout.php';
   <?php
   $cards = [
     ['New food donations',$counts['food_new'],'utensils','bg-blue-500',url('admin/donations.php')],
-    ['Homes to verify',$counts['homes_pending'],'shield-alert','bg-amber-500',url('admin/rescue-homes.php')],
+    ['Homes to verify',$counts['homes_pending'],'shield-alert','bg-orange-500',url('admin/rescue-homes.php')],
     ['Verified homes',$counts['homes_verified'],'badge-check','bg-emerald-500',url('admin/rescue-homes.php')],
-    ['Cash raised (KES)',number_format($counts['cash_total']),'wallet','bg-violet-500',url('admin/cash-donations.php')],
+    ['Cash raised (KES)',number_format($counts['cash_total']),'wallet','bg-indigo-500',url('admin/cash-donations.php')],
   ];
   foreach ($cards as $c): ?>
   <a href="<?= $c[4] ?>" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:shadow-md transition">
@@ -148,8 +148,8 @@ new Chart(trendCtx, {
     datasets: [{
       label: 'Cash raised (KES)',
       data: <?= json_encode(array_map(fn($d) => (float)$d['total'], $trendData)) ?>,
-      borderColor: '#10b981',
-      backgroundColor: 'rgba(16, 185, 129, 0.1)',
+      borderColor: '#f97316',
+      backgroundColor: 'rgba(249, 115, 22, 0.1)',
       fill: true,
       tension: 0.4
     }]
@@ -173,7 +173,7 @@ new Chart(methodCtx, {
     labels: <?= json_encode(array_map(fn($d) => ucfirst($d['payment_method']), $methodData)) ?>,
     datasets: [{
       data: <?= json_encode(array_map(fn($d) => (int)$d['count'], $methodData)) ?>,
-      backgroundColor: ['#10b981', '#8b5cf6', '#f59e0b', '#3b82f6'],
+      backgroundColor: ['#f97316', '#3b82f6', '#f59e0b', '#6366f1'],
       borderWidth: 0
     }]
   },
@@ -195,7 +195,7 @@ new Chart(countyCtx, {
     datasets: [{
       label: 'Donations',
       data: <?= json_encode(array_map(fn($d) => (int)$d['count'], $countyData)) ?>,
-      backgroundColor: '#10b981',
+      backgroundColor: '#3b82f6',
       borderRadius: 6
     }]
   },

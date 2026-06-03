@@ -34,16 +34,16 @@ require __DIR__ . '/includes/header.php';
        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2000&q=80'"
        alt="Children in Kenya" class="absolute inset-0 w-full h-full object-cover object-center hero-zoom">
   <!-- Readability overlays -->
-  <div class="absolute inset-0 bg-slate-950/55"></div>
-  <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/70 to-transparent"></div>
-  <div class="absolute inset-0 bg-gradient-to-t from-brand-900/85 via-transparent to-slate-950/40"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/70 to-slate-800/50"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-brand-900/60 via-transparent to-slate-900/30"></div>
+  <div class="absolute inset-0 bg-gradient-to-br from-sky-900/20 via-transparent to-brand-900/20"></div>
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 w-full">
     <div class="max-w-2xl">
       <span class="up d1 inline-flex items-center gap-2 bg-white/10 border border-white/20 text-brand-200 text-xs font-semibold px-3 py-1.5 rounded-full backdrop-blur">
         <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Proudly serving children across Kenya
       </span>
       <h1 class="up d2 text-glow mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.05]">
-        Feed a child.<br><span class="text-brand-300">Change a life</span> in Kenya.
+        Feed a child.<br><span class="text-sky-300">Change a life</span> in Kenya.
       </h1>
       <p class="up d3 text-glow mt-6 text-lg text-slate-100 leading-relaxed max-w-xl">
         Got food to share? Tell us what you have, your area and phone number &mdash; we do the rest.
@@ -78,8 +78,8 @@ require __DIR__ . '/includes/header.php';
       <?php
       $steps = [
         ['clipboard-list','1. Tell us what you have','Enter the food, your location and phone number. No account needed — it takes under a minute.','bg-brand-100 text-brand-700'],
-        ['truck','2. We coordinate pickup','Our team contacts you on phone/WhatsApp to arrange a quick, safe collection of the food.','bg-sun-500/10 text-sun-600'],
-        ['heart','3. Children get fed','We deliver to a verified rescue home near you and share the impact back with you.','bg-blue-100 text-blue-700'],
+        ['truck','2. We coordinate pickup','Our team contacts you on phone/WhatsApp to arrange a quick, safe collection of the food.','bg-sky-100 text-sky-700'],
+        ['heart','3. Children get fed','We deliver to a verified rescue home near you and share the impact back with you.','bg-brand-100 text-brand-700'],
       ];
       foreach ($steps as $i => $s): ?>
       <div class="reveal card-lift bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl border border-slate-100" style="transition-delay:<?= $i*120 ?>ms">
@@ -124,7 +124,7 @@ require __DIR__ . '/includes/header.php';
       <p class="text-sm font-semibold text-brand-400 flex items-center justify-center gap-2"><i data-lucide="map-pin" class="w-4 h-4"></i> Where we work</p>
       <div class="mt-5 flex flex-wrap justify-center gap-2.5">
         <?php foreach ($places as $p): ?>
-          <span class="bg-white/10 border border-white/15 text-sm px-4 py-2 rounded-full hover:bg-brand-600 hover:border-brand-600 transition cursor-default"><?= e($p) ?></span>
+          <span class="bg-white/10 border border-white/15 text-sm px-4 py-2 rounded-full hover:bg-sky-600 hover:border-sky-600 transition cursor-default"><?= e($p) ?></span>
         <?php endforeach; ?>
       </div>
     </div>
@@ -140,11 +140,11 @@ require __DIR__ . '/includes/header.php';
       <p class="mt-3 text-brand-100 max-w-md">Restaurants, supermarkets, events or individuals — your surplus can become someone's meal.</p>
       <a href="<?= url('donate-food.php') ?>" class="btn-press mt-6 inline-flex items-center gap-2 bg-white text-brand-700 font-semibold px-6 py-3 rounded-xl hover:bg-brand-50">Donate food <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
     </div>
-    <div class="reveal card-lift group relative overflow-hidden rounded-3xl bg-slate-900 text-white p-10" style="transition-delay:120ms">
+    <div class="reveal card-lift group relative overflow-hidden rounded-3xl bg-sky-700 text-white p-10" style="transition-delay:120ms">
       <i data-lucide="home" class="absolute -right-6 -bottom-6 w-44 h-44 text-white/5 group-hover:scale-110 group-hover:-rotate-6 transition duration-500"></i>
       <h3 class="text-2xl font-bold">Run a children's rescue home?</h3>
       <p class="mt-3 text-slate-300 max-w-md">Register to receive rescued food. We verify every home to keep donors' trust and children safe.</p>
-      <a href="<?= url('register-home.php') ?>" class="btn-press mt-6 inline-flex items-center gap-2 bg-sun-500 text-white font-semibold px-6 py-3 rounded-xl hover:bg-sun-600">Register your home <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      <a href="<?= url('register-home.php') ?>" class="btn-press mt-6 inline-flex items-center gap-2 bg-brand-500 text-white font-semibold px-6 py-3 rounded-xl hover:bg-brand-600">Register your home <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
     </div>
   </div>
 </section>
@@ -179,12 +179,12 @@ require __DIR__ . '/includes/header.php';
 <!-- CTA -->
 <section class="py-20">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="reveal-zoom rounded-[2rem] bg-gradient-to-br from-brand-600 to-brand-800 text-white text-center px-6 py-16 shadow-xl">
+    <div class="reveal-zoom rounded-[2rem] bg-gradient-to-br from-sky-600 to-brand-800 text-white text-center px-6 py-16 shadow-xl">
       <h2 class="text-3xl sm:text-4xl font-extrabold">Every meal counts. So does every shilling.</h2>
-      <p class="mt-4 text-brand-100 max-w-xl mx-auto">Support our logistics and reach more children with a cash gift via M-Pesa or PayPal.</p>
+      <p class="mt-4 text-sky-100 max-w-xl mx-auto">Support our logistics and reach more children with a cash gift via M-Pesa or PayPal.</p>
       <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-        <a href="<?= url('donate-cash.php') ?>" class="btn-press inline-flex items-center justify-center gap-2 bg-white text-brand-700 font-semibold px-7 py-4 rounded-2xl hover:bg-brand-50"><i data-lucide="smartphone" class="w-5 h-5"></i> Donate via M-Pesa</a>
-        <a href="<?= url('donate-cash.php') ?>" class="btn-press inline-flex items-center justify-center gap-2 bg-brand-900/40 border border-white/30 text-white font-semibold px-7 py-4 rounded-2xl hover:bg-brand-900/60"><i data-lucide="globe" class="w-5 h-5"></i> Donate via PayPal</a>
+        <a href="<?= url('donate-cash.php') ?>" class="btn-press inline-flex items-center justify-center gap-2 bg-white text-sky-700 font-semibold px-7 py-4 rounded-2xl hover:bg-sky-50"><i data-lucide="smartphone" class="w-5 h-5"></i> Donate via M-Pesa</a>
+        <a href="<?= url('donate-cash.php') ?>" class="btn-press inline-flex items-center justify-center gap-2 bg-white/10 border border-white/30 text-white font-semibold px-7 py-4 rounded-2xl hover:bg-white/20"><i data-lucide="globe" class="w-5 h-5"></i> Donate via PayPal</a>
       </div>
     </div>
   </div>

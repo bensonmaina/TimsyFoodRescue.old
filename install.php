@@ -64,6 +64,7 @@ try {
         email VARCHAR(160),
         amount DECIMAL(12,2) NOT NULL,
         method ENUM('mpesa','paypal','manual') NOT NULL,
+        payment_method VARCHAR(20) NOT NULL,
         reference VARCHAR(160),
         status ENUM('pending','completed','failed') DEFAULT 'pending',
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -107,11 +108,11 @@ try {
 
     if ((int)$pdo->query("SELECT COUNT(*) FROM cash_donations")->fetchColumn() === 0) {
         $cash = [
-            ['Peter Otieno','+254712000111',null,'2000.00','mpesa','QGR45TXYZ','completed'],
-            ['Anonymous',null,'donor@example.com','50.00','paypal','PAYID-XYZ','completed'],
-            ['Faith Njeri','+254733222111',null,'500.00','manual',null,'pending'],
+            ['Peter Otieno','+254712000111',null,'2000.00','mpesa','mpesa','QGR45TXYZ','completed'],
+            ['Anonymous',null,'donor@example.com','50.00','paypal','paypal','PAYID-XYZ','completed'],
+            ['Faith Njeri','+254733222111',null,'500.00','manual','manual',null,'pending'],
         ];
-        $st = $pdo->prepare("INSERT INTO cash_donations (donor_name,phone,email,amount,method,reference,status) VALUES (?,?,?,?,?,?,?)");
+        $st = $pdo->prepare("INSERT INTO cash_donations (donor_name,phone,email,amount,method,payment_method,reference,status) VALUES (?,?,?,?,?,?,?,?)");
         foreach ($cash as $c) { $st->execute($c); }
         $messages[] = "Seeded " . count($cash) . " sample cash donations.";
     }

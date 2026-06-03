@@ -27,7 +27,7 @@ $nav = [
 <body class="bg-slate-100 min-h-screen" x-data="{sidebar:false}">
 <!-- Mobile topbar -->
 <div class="lg:hidden fixed top-0 inset-x-0 z-40 bg-white border-b border-slate-200 h-14 flex items-center justify-between px-4">
-  <span class="font-extrabold">Timsy<span class="text-emerald-500">Admin</span></span>
+  <span class="font-extrabold">Timsy<span class="text-orange-500">Admin</span></span>
   <button @click="sidebar=!sidebar" class="w-10 h-10 grid place-items-center"><i data-lucide="menu"></i></button>
 </div>
 <div x-show="sidebar" x-cloak @click="sidebar=false" class="lg:hidden fixed inset-0 bg-black/40 z-40"></div>
@@ -35,12 +35,12 @@ $nav = [
 <!-- Sidebar -->
 <aside :class="sidebar?'translate-x-0':'-translate-x-full'" class="fixed lg:translate-x-0 z-50 inset-y-0 left-0 w-64 bg-slate-900 text-slate-300 flex flex-col transition-transform">
   <div class="h-16 flex items-center gap-2 px-6 font-extrabold text-white text-lg border-b border-slate-800">
-    <span class="grid place-items-center w-8 h-8 rounded-lg bg-emerald-600"><i data-lucide="sprout" class="w-4 h-4"></i></span>
-    Timsy<span class="text-emerald-400">Admin</span>
+    <span class="grid place-items-center w-8 h-8 rounded-lg bg-orange-500"><i data-lucide="sprout" class="w-4 h-4"></i></span>
+    Timsy<span class="text-orange-400">Admin</span>
   </div>
   <nav class="flex-1 p-3 space-y-1">
     <?php foreach ($nav as $file => $info): $is = $active === $file; ?>
-      <a href="<?= url('admin/' . $file) ?>" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition <?= $is ? 'bg-emerald-600 text-white' : 'hover:bg-slate-800' ?>">
+      <a href="<?= url('admin/' . $file) ?>" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition <?= $is ? 'bg-orange-500 text-white' : 'hover:bg-slate-800' ?>">
         <i data-lucide="<?= $info[1] ?>" class="w-5 h-5"></i> <?= e($info[0]) ?>
       </a>
     <?php endforeach; ?>

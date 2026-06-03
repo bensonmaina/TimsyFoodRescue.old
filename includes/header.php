@@ -15,8 +15,8 @@ $title = isset($pageTitle) ? ($pageTitle . ' · ' . SITE_NAME) : SITE_NAME;
 tailwind.config = {
   theme: { extend: {
     colors: {
-      brand: { 50:'#f0fdf4',100:'#dcfce7',200:'#bbf7d0',300:'#86efac',400:'#4ade80',500:'#22c55e',600:'#16a34a',700:'#15803d',800:'#166534',900:'#14532d' },
-      sun: { 400:'#fb923c',500:'#f97316',600:'#ea580c' }
+      brand: { 50:'#fff7ed',100:'#ffedd5',200:'#fed7aa',300:'#fdba74',400:'#fb923c',500:'#f97316',600:'#ea580c',700:'#c2410c',800:'#9a3412',900:'#7c2d12' },
+      sky: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a' }
     },
     fontFamily: { sans: ['Plus Jakarta Sans','system-ui','sans-serif'] }
   }}
@@ -63,7 +63,7 @@ tailwind.config = {
     <div class="flex items-center justify-between h-16 md:h-20">
       <a href="<?= url('index.php') ?>" class="flex items-center gap-2 font-extrabold text-lg md:text-xl">
         <span class="grid place-items-center w-9 h-9 rounded-xl bg-brand-600 text-white"><i data-lucide="sprout" class="w-5 h-5"></i></span>
-        <span :class="(scrolled||open)?'text-slate-900':'text-white'">Timsy<span class="text-brand-500">FoodRescue</span></span>
+        <span :class="(scrolled||open)?'text-slate-900':'text-white'">Timsy<span class="text-sky-500">FoodRescue</span></span>
       </a>
       <div class="hidden md:flex items-center gap-1">
         <?php
@@ -72,7 +72,7 @@ tailwind.config = {
           foreach ($nav as $href=>$label): ?>
           <a href="<?= url($href) ?>" :class="<?= $linkColor ?>" class="px-3 py-2 text-sm font-medium hover:text-brand-600 transition rounded-lg"><?= $label ?></a>
         <?php endforeach; ?>
-        <a href="<?= url('donate-cash.php') ?>" class="ml-2 inline-flex items-center gap-2 bg-sun-500 hover:bg-sun-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
+        <a href="<?= url('donate-cash.php') ?>" class="ml-2 inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
           <i data-lucide="heart-handshake" class="w-4 h-4"></i> Donate Cash
         </a>
       </div>
@@ -89,7 +89,7 @@ tailwind.config = {
     <a href="<?= url('donate-food.php') ?>" class="block px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-brand-50">Donate Food</a>
     <a href="<?= url('register-home.php') ?>" class="block px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-brand-50">Rescue Homes</a>
     <a href="<?= url('index.php#impact') ?>" class="block px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-brand-50">Impact</a>
-    <a href="<?= url('donate-cash.php') ?>" class="block text-center bg-sun-500 text-white font-semibold px-4 py-3 rounded-xl mt-2">Donate Cash</a>
+    <a href="<?= url('donate-cash.php') ?>" class="block text-center bg-sky-500 text-white font-semibold px-4 py-3 rounded-xl mt-2">Donate Cash</a>
   </div>
 </header>
 

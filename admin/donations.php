@@ -31,14 +31,14 @@ require __DIR__ . '/layout.php';
 <div class="flex flex-wrap gap-2 mb-5">
   <?php $filters = ['' => 'All', 'new'=>'New', 'contacted'=>'Contacted', 'collected'=>'Collected', 'cancelled'=>'Cancelled'];
   foreach ($filters as $key => $label): $is = $filter === $key; ?>
-    <a href="<?= url('admin/donations.php' . ($key ? '?status=' . $key : '')) ?>" class="px-4 py-2 rounded-xl text-sm font-medium border transition <?= $is ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400' ?>"><?= $label ?></a>
+    <a href="<?= url('admin/donations.php' . ($key ? '?status=' . $key : '')) ?>" class="px-4 py-2 rounded-xl text-sm font-medium border transition <?= $is ? 'bg-orange-500 text-white border-orange-500' : 'bg-white text-slate-600 border-slate-200 hover:border-orange-400' ?>"><?= $label ?></a>
   <?php endforeach; ?>
 </div>
 
 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
   <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
     <h2 class="font-bold text-slate-900">Food Donations</h2>
-    <button onclick="exportToCSV()" class="inline-flex items-center gap-2 text-sm font-medium text-emerald-600 hover:text-emerald-700">
+    <button onclick="exportToCSV()" class="inline-flex items-center gap-2 text-sm font-medium text-orange-600 hover:text-orange-700">
       <i data-lucide="download" class="w-4 h-4"></i> Export CSV
     </button>
   </div>

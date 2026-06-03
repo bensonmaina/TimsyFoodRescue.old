@@ -34,21 +34,21 @@ require __DIR__ . '/layout.php';
 ?>
 <div class="grid gap-4 sm:grid-cols-3 mb-6">
   <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100"><p class="text-sm text-slate-500">Total raised</p><p class="text-2xl font-extrabold text-slate-900">KES <?= number_format($totals['all']) ?></p></div>
-  <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100"><p class="text-sm text-slate-500">Via M-Pesa</p><p class="text-2xl font-extrabold text-emerald-600">KES <?= number_format($totals['mpesa']) ?></p></div>
+  <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100"><p class="text-sm text-slate-500">Via M-Pesa</p><p class="text-2xl font-extrabold text-orange-600">KES <?= number_format($totals['mpesa']) ?></p></div>
   <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100"><p class="text-sm text-slate-500">Via PayPal</p><p class="text-2xl font-extrabold text-blue-600"><?= e(PAYPAL_CURRENCY) ?> <?= number_format($totals['paypal'],2) ?></p></div>
 </div>
 
 <div class="flex flex-wrap gap-2 mb-5">
   <?php $filters = ['' => 'All', 'mpesa'=>'M-Pesa', 'paypal'=>'PayPal', 'manual'=>'Manual'];
   foreach ($filters as $key => $label): $is = $method === $key; ?>
-    <a href="<?= url('admin/cash-donations.php' . ($key ? '?method=' . $key : '')) ?>" class="px-4 py-2 rounded-xl text-sm font-medium border transition <?= $is ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400' ?>"><?= $label ?></a>
+    <a href="<?= url('admin/cash-donations.php' . ($key ? '?method=' . $key : '')) ?>" class="px-4 py-2 rounded-xl text-sm font-medium border transition <?= $is ? 'bg-orange-500 text-white border-orange-500' : 'bg-white text-slate-600 border-slate-200 hover:border-orange-400' ?>"><?= $label ?></a>
   <?php endforeach; ?>
 </div>
 
 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
   <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
     <h2 class="font-bold text-slate-900">Cash Donations</h2>
-    <button onclick="exportToCSV()" class="inline-flex items-center gap-2 text-sm font-medium text-emerald-600 hover:text-emerald-700">
+    <button onclick="exportToCSV()" class="inline-flex items-center gap-2 text-sm font-medium text-orange-600 hover:text-orange-700">
       <i data-lucide="download" class="w-4 h-4"></i> Export CSV
     </button>
   </div>

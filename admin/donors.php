@@ -8,15 +8,15 @@ $pdo = db();
 
 // Get unique donors with their donation totals
 $donors = $pdo->query("
-  SELECT 
+  SELECT
     donor_name,
-    donor_phone,
+    phone,
     COUNT(*) as donation_count,
     SUM(amount) as total_amount,
     MAX(created_at) as last_donation
   FROM cash_donations
   WHERE status='completed'
-  GROUP BY donor_name, donor_phone
+  GROUP BY donor_name, phone
   ORDER BY total_amount DESC
 ")->fetchAll();
 
@@ -25,7 +25,7 @@ require __DIR__ . '/layout.php';
 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
   <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
     <h2 class="font-bold text-slate-900">Cash Donors</h2>
-    <button onclick="exportToCSV()" class="inline-flex items-center gap-2 text-sm font-medium text-emerald-600 hover:text-emerald-700">
+    <button onclick="exportToCSV()" class="inline-flex items-center gap-2 text-sm font-medium text-orange-600 hover:text-orange-700">
       <i data-lucide="download" class="w-4 h-4"></i> Export CSV
     </button>
   </div>
@@ -47,7 +47,7 @@ require __DIR__ . '/layout.php';
         <?php foreach ($donors as $d): ?>
         <tr class="hover:bg-slate-50">
           <td class="px-5 py-4 font-medium text-slate-900"><?= e($d['donor_name']) ?></td>
-          <td class="px-5 py-4 text-slate-600"><?= e($d['donor_phone']) ?></td>
+          <td class="px-5 py-4 text-slate-600"><?= e($d['phone']) ?></td>
           <td class="px-5 py-4 text-slate-600"><?= (int)$d['donation_count'] ?></td>
           <td class="px-5 py-4 font-semibold text-emerald-600"><?= number_format((float)$d['total_amount']) ?></td>
           <td class="px-5 py-4 text-slate-500"><?= date('M j, Y', strtotime($d['last_donation'])) ?></td>
