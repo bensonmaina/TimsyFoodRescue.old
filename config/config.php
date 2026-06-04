@@ -17,9 +17,9 @@ define('SITE_TAGLINE', 'Rescuing food. Feeding children. Building hope in Kenya.
 define('BASE_URL', '/TimsyFoodRescue');
 
 // ---------- Organisation contact ----------
-define('ORG_PHONE', '+254700000000');          // Displayed contact line
-define('ORG_WHATSAPP', '254700000000');         // WhatsApp number (no +)
-define('ORG_EMAIL', 'hello@timsytouch.org');
+define('ORG_PHONE', '+254746538727');          // Displayed contact line
+define('ORG_WHATSAPP', '254746538727');         // WhatsApp number (no +)
+define('ORG_EMAIL', 'hello@timsytouch.com');
 
 // ---------- M-Pesa (Safaricom Daraja) ----------
 // Get these from https://developer.safaricom.co.ke

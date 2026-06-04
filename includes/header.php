@@ -179,7 +179,7 @@ tailwind.config = {
       </a>
       <div class="hidden md:flex items-center gap-1">
         <?php
-          $nav = [ 'index.php#campaigns'=>'Campaigns', 'donate-food.php'=>'Donate Food', 'register-home.php'=>'Rescue Homes', 'index.php#impact'=>'Impact' ];
+          $nav = [ 'campaigns.php'=>'Campaigns', 'donate-food.php'=>'Donate Food', 'register-home.php'=>'Rescue Homes', 'impact.php'=>'Impact' ];
           $linkColor = "(scrolled||open)?'text-slate-700 hover:text-brand-600':'text-white/90 hover:text-white'";
           foreach ($nav as $href=>$label): ?>
           <a href="<?= url($href) ?>" :class="<?= $linkColor ?>" class="px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg hover:bg-white/10"><?= $label ?></a>
@@ -198,10 +198,10 @@ tailwind.config = {
   <!-- Mobile menu -->
   <div x-show="open" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
        class="md:hidden bg-white/95 backdrop-blur-md border-t border-slate-100 px-4 py-4 space-y-1 shadow-xl">
-    <a href="<?= url('index.php#campaigns') ?>" class="block px-4 py-3 rounded-xl text-slate-700 font-medium hover:bg-gradient-to-r hover:from-brand-50 hover:to-orange-50 transition-all duration-300">Campaigns</a>
+    <a href="<?= url('campaigns.php') ?>" class="block px-4 py-3 rounded-xl text-slate-700 font-medium hover:bg-gradient-to-r hover:from-brand-50 hover:to-orange-50 transition-all duration-300">Campaigns</a>
     <a href="<?= url('donate-food.php') ?>" class="block px-4 py-3 rounded-xl text-slate-700 font-medium hover:bg-gradient-to-r hover:from-brand-50 hover:to-orange-50 transition-all duration-300">Donate Food</a>
     <a href="<?= url('register-home.php') ?>" class="block px-4 py-3 rounded-xl text-slate-700 font-medium hover:bg-gradient-to-r hover:from-brand-50 hover:to-orange-50 transition-all duration-300">Rescue Homes</a>
-    <a href="<?= url('index.php#impact') ?>" class="block px-4 py-3 rounded-xl text-slate-700 font-medium hover:bg-gradient-to-r hover:from-brand-50 hover:to-orange-50 transition-all duration-300">Impact</a>
+    <a href="<?= url('impact.php') ?>" class="block px-4 py-3 rounded-xl text-slate-700 font-medium hover:bg-gradient-to-r hover:from-brand-50 hover:to-orange-50 transition-all duration-300">Impact</a>
     <a href="<?= url('donate-cash.php') ?>" class="block text-center bg-gradient-to-r from-sky-500 to-sky-600 text-white font-semibold px-4 py-3 rounded-xl mt-3 shadow-lg shadow-sky-500/30 hover:shadow-sky-500/50 transition-all duration-300">Donate Cash</a>
   </div>
 </header>
