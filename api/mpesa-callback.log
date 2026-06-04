@@ -57,3 +57,60 @@ Reference: unchanged
 Update Success: YES
 Rows Affected: 1
 --------------------------------------------------------------------------------
+2026-06-04T07:26:07+03:00 - CALLBACK RECEIVED
+{"Body":{"stkCallback":{"MerchantRequestID":"95bc-427a-9b7e-2f31baa654ff2025434","CheckoutRequestID":"ws_CO_04062026072538347711747014","ResultCode":1037,"ResultDesc":"No response from user."}}}
+--------------------------------------------------------------------------------
+2026-06-04T07:26:07+03:00 - CALLBACK PROCESSED
+CheckoutRequestID: ws_CO_04062026072538347711747014
+ResultCode: 1037
+ResultDesc: No response from user.
+Status: failed
+MpesaReceiptNumber: N/A
+Amount: N/A
+PhoneNumber: N/A
+--------------------------------------------------------------------------------
+2026-06-04T07:26:07+03:00 - DATABASE UPDATE
+CheckoutRequestID: ws_CO_04062026072538347711747014
+Status: failed
+Reference: unchanged
+Update Success: YES
+Rows Affected: 1
+--------------------------------------------------------------------------------
+2026-06-04T07:43:32+03:00 - CALLBACK RECEIVED
+{"Body":{"stkCallback":{"MerchantRequestID":"0a23-4f33-8839-99ec68ad4ff1491051","CheckoutRequestID":"ws_CO_04062026074318895711747014","ResultCode":1032,"ResultDesc":"Request Cancelled by user."}}}
+--------------------------------------------------------------------------------
+2026-06-04T07:43:32+03:00 - CALLBACK PROCESSED
+CheckoutRequestID: ws_CO_04062026074318895711747014
+ResultCode: 1032
+ResultDesc: Request Cancelled by user.
+Status: failed
+MpesaReceiptNumber: N/A
+Amount: N/A
+PhoneNumber: N/A
+--------------------------------------------------------------------------------
+2026-06-04T07:43:32+03:00 - DATABASE UPDATE
+CheckoutRequestID: ws_CO_04062026074318895711747014
+Status: failed
+Reference: unchanged
+Update Success: YES
+Rows Affected: 1
+--------------------------------------------------------------------------------
+2026-06-04T08:03:51+03:00 - CALLBACK RECEIVED
+{"Body":{"stkCallback":{"MerchantRequestID":"fd48-4ee6-a0a4-89493c129f18586464","CheckoutRequestID":"ws_CO_04062026080322788711747014","ResultCode":1037,"ResultDesc":"No response from user."}}}
+--------------------------------------------------------------------------------
+2026-06-04T08:03:51+03:00 - CALLBACK PROCESSED
+CheckoutRequestID: ws_CO_04062026080322788711747014
+ResultCode: 1037
+ResultDesc: No response from user.
+Status: failed
+MpesaReceiptNumber: N/A
+Amount: N/A
+PhoneNumber: N/A
+--------------------------------------------------------------------------------
+2026-06-04T08:03:51+03:00 - DATABASE UPDATE
+CheckoutRequestID: ws_CO_04062026080322788711747014
+Status: failed
+Reference: unchanged
+Update Success: YES
+Rows Affected: 1
+--------------------------------------------------------------------------------
