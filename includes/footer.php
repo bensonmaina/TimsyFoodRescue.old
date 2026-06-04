@@ -1,40 +1,40 @@
-<footer class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-300 mt-24 relative overflow-hidden">
+<footer class="bg-gradient-to-br from-brand-950 via-brand-900 to-slate-900 text-slate-300 mt-24 relative overflow-hidden">
   <!-- Background decoration -->
   <div class="absolute inset-0 overflow-hidden pointer-events-none">
-    <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand-500/5 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-sky-500/5 rounded-full blur-3xl"></div>
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand-500/8 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-coral-500/6 rounded-full blur-3xl"></div>
   </div>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid gap-10 md:grid-cols-4 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid gap-12 md:grid-cols-4 relative">
     <div class="md:col-span-2">
-      <div class="flex items-center gap-2.5 font-extrabold text-xl text-white mb-3">
+      <div class="flex items-center gap-2.5 font-extrabold text-xl text-white mb-4">
         <span class="grid place-items-center w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 shadow-lg shadow-brand-500/30"><i data-lucide="sprout" class="w-5 h-5"></i></span>
         Timsy<span class="gradient-text">Touch</span>
       </div>
       <p class="text-slate-400 max-w-sm leading-relaxed"><?= e(SITE_TAGLINE) ?> We connect surplus food to verified children's rescue homes across Kenya.</p>
-      <div class="flex gap-3 mt-5">
-        <a href="<?= whatsapp_link(ORG_WHATSAPP, 'Hello Timsy Touch!') ?>" target="_blank" class="grid place-items-center w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-600 hover:shadow-lg hover:shadow-brand-500/30 transition-all duration-300 hover:scale-110"><i data-lucide="message-circle" class="w-5 h-5"></i></a>
-        <a href="mailto:<?= e(ORG_EMAIL) ?>" class="grid place-items-center w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-600 hover:shadow-lg hover:shadow-brand-500/30 transition-all duration-300 hover:scale-110"><i data-lucide="mail" class="w-5 h-5"></i></a>
-        <a href="tel:<?= e(ORG_PHONE) ?>" class="grid place-items-center w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-600 hover:shadow-lg hover:shadow-brand-500/30 transition-all duration-300 hover:scale-110"><i data-lucide="phone" class="w-5 h-5"></i></a>
+      <div class="flex gap-3 mt-6">
+        <a href="<?= whatsapp_link(ORG_WHATSAPP, 'Hello Timsy Touch!') ?>" target="_blank" class="grid place-items-center w-11 h-11 rounded-full bg-slate-800/80 hover:bg-brand-600 hover:shadow-lg hover:shadow-brand-500/30 transition-all duration-300 hover:scale-110"><i data-lucide="message-circle" class="w-5 h-5"></i></a>
+        <a href="mailto:<?= e(ORG_EMAIL) ?>" class="grid place-items-center w-11 h-11 rounded-full bg-slate-800/80 hover:bg-brand-600 hover:shadow-lg hover:shadow-brand-500/30 transition-all duration-300 hover:scale-110"><i data-lucide="mail" class="w-5 h-5"></i></a>
+        <a href="tel:<?= e(ORG_PHONE) ?>" class="grid place-items-center w-11 h-11 rounded-full bg-slate-800/80 hover:bg-brand-600 hover:shadow-lg hover:shadow-brand-500/30 transition-all duration-300 hover:scale-110"><i data-lucide="phone" class="w-5 h-5"></i></a>
       </div>
     </div>
     <div>
-      <h4 class="text-white font-semibold mb-4">Get involved</h4>
-      <ul class="space-y-2 text-sm">
-        <li><a href="<?= url('donate-food.php') ?>" class="hover:text-brand-400 transition-colors duration-300">Donate food</a></li>
-        <li><a href="<?= url('donate-cash.php') ?>" class="hover:text-brand-400 transition-colors duration-300">Donate cash</a></li>
-        <li><a href="<?= url('register-home.php') ?>" class="hover:text-brand-400 transition-colors duration-300">Register a rescue home</a></li>
+      <h4 class="text-white font-semibold mb-5">Get involved</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="<?= url('donate-food.php') ?>" class="hover:text-brand-400 transition-colors duration-300 flex items-center gap-2"><i data-lucide="utensils" class="w-4 h-4"></i> Donate food</a></li>
+        <li><a href="<?= url('donate-cash.php') ?>" class="hover:text-brand-400 transition-colors duration-300 flex items-center gap-2"><i data-lucide="heart-handshake" class="w-4 h-4"></i> Donate cash</a></li>
+        <li><a href="<?= url('register-home.php') ?>" class="hover:text-brand-400 transition-colors duration-300 flex items-center gap-2"><i data-lucide="home" class="w-4 h-4"></i> Register a rescue home</a></li>
       </ul>
     </div>
     <div>
-      <h4 class="text-white font-semibold mb-4">Contact</h4>
-      <ul class="space-y-2 text-sm text-slate-400">
-        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> <?= e(ORG_PHONE) ?></li>
-        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> <?= e(ORG_EMAIL) ?></li>
-        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4"></i> Nairobi, Kenya</li>
+      <h4 class="text-white font-semibold mb-5">Contact</h4>
+      <ul class="space-y-3 text-sm text-slate-400">
+        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-brand-500"></i> <?= e(ORG_PHONE) ?></li>
+        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-brand-500"></i> <?= e(ORG_EMAIL) ?></li>
+        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-brand-500"></i> Nairobi, Kenya</li>
       </ul>
     </div>
   </div>
-  <div class="border-t border-slate-700/50">
+  <div class="border-t border-slate-800/50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
       <p>&copy; <?= date('Y') ?> <?= e(SITE_NAME) ?>. All rights reserved.</p>
       <a href="<?= url('admin/login.php') ?>" class="hover:text-brand-400 transition-colors duration-300">Admin login</a>

@@ -15,9 +15,18 @@ $title = isset($pageTitle) ? ($pageTitle . ' · ' . SITE_NAME) : SITE_NAME;
 tailwind.config = {
   theme: { extend: {
     colors: {
-      brand: { 50:'#fff7ed',100:'#ffedd5',200:'#fed7aa',300:'#fdba74',400:'#fb923c',500:'#f97316',600:'#ea580c',700:'#c2410c',800:'#9a3412',900:'#7c2d12' },
-      sky: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a' },
-      accent: { 50:'#fdf4ff',100:'#fae8ff',200:'#f5d0fe',300:'#f0abfc',400:'#e879f9',500:'#d946ef',600:'#c026d3',700:'#a21caf',800:'#86198f',900:'#701a75' }
+      primary: {
+        50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',
+        500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e',950:'#082f49'
+      },
+      navy: {
+        50:'#f8fafc',100:'#f1f5f9',200:'#e2e8f0',300:'#cbd5e1',400:'#94a3b8',
+        500:'#64748b',600:'#475569',700:'#334155',800:'#1e293b',900:'#0f172a',950:'#020617'
+      },
+      accent: {
+        50:'#fef2f2',100:'#fee2e2',200:'#fecaca',300:'#fca5a5',400:'#f87171',
+        500:'#ef4444',600:'#dc2626',700:'#b91c1c',800:'#991b1b',900:'#7f1d1d'
+      }
     },
     fontFamily: { sans: ['Plus Jakarta Sans','system-ui','sans-serif'] },
     animation: {
@@ -28,6 +37,8 @@ tailwind.config = {
       'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       'spin-slow': 'spin 3s linear infinite',
       'bounce-slow': 'bounce 2s infinite',
+      'slide-up': 'slide-up 0.5s ease-out',
+      'fade-in': 'fade-in 0.3s ease-in'
     },
     keyframes: {
       'gradient-x': {
@@ -45,6 +56,14 @@ tailwind.config = {
       'float': {
         '0%, 100%': { transform: 'translateY(0)' },
         '50%': { transform: 'translateY(-20px)' },
+      },
+      'slide-up': {
+        '0%': { opacity: '0', transform: 'translateY(20px)' },
+        '100%': { opacity: '1', transform: 'translateY(0)' },
+      },
+      'fade-in': {
+        '0%': { opacity: '0' },
+        '100%': { opacity: '1' },
       },
     },
     backdropBlur: { 'xs': '2px' }
@@ -72,33 +91,33 @@ tailwind.config = {
   
   /* Glassmorphism */
   .glass {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(0, 0, 0, 0.05);
   }
   .glass-dark {
-    background: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
   }
   .glass-card {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
   }
   
   /* Gradient text */
   .gradient-text {
-    background: linear-gradient(135deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%);
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #0369a1 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
   .gradient-text-blue {
-    background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 50%, #10b981 100%);
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #075985 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -115,7 +134,7 @@ tailwind.config = {
     position: absolute;
     inset: -2px;
     border-radius: 1.1rem;
-    background: linear-gradient(45deg, #f97316, #ec4899, #8b5cf6, #3b82f6, #f97316);
+    background: linear-gradient(45deg, #0ea5e9, #0284c7, #0369a1, #075985, #0ea5e9);
     background-size: 400% 400%;
     animation: gradientBorder 3s ease infinite;
     z-index: -1;
@@ -144,7 +163,7 @@ tailwind.config = {
   
   /* New hover effects */
   .hover-glow:hover {
-    box-shadow: 0 0 30px rgba(249,115,22,0.4);
+    box-shadow: 0 0 30px rgba(249,115,22,0.3);
   }
   .hover-lift:hover {
     transform: translateY(-4px);
@@ -164,45 +183,98 @@ tailwind.config = {
 </style>
 </head>
 <body class="font-sans bg-white text-slate-800 antialiased">
-<header x-data="{open:false, scrolled:false}" @scroll.window="scrolled = window.pageYOffset > 20"
-        class="fixed top-0 inset-x-0 z-50 transition-all duration-300"
-        :class="scrolled || open ? 'bg-white/95 backdrop-blur-md shadow-lg shadow-slate-200/50' : 'bg-transparent'">
+<header x-data="{mobileMenu:false, dropdown:false}" class="fixed top-0 inset-x-0 z-50 bg-white border-b border-slate-200 shadow-sm">
   <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16 md:h-20">
-      <a href="<?= url('index.php') ?>" class="flex items-center gap-2.5 font-extrabold text-lg md:text-xl group">
-        <span class="grid place-items-center w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 text-white shadow-lg shadow-brand-500/30 group-hover:shadow-brand-500/50 transition-all duration-300 group-hover:scale-105">
-          <i data-lucide="sprout" class="w-5 h-5"></i>
+    <div class="flex items-center justify-between h-20">
+      <a href="<?= url('index.php') ?>" class="flex items-center gap-3">
+        <span class="grid place-items-center w-12 h-12 rounded-lg bg-gradient-to-br from-primary-600 to-primary-700 text-white shadow-lg">
+          <i data-lucide="sprout" class="w-6 h-6"></i>
         </span>
-        <span :class="(scrolled||open)?'text-slate-900':'text-white'" class="transition-colors duration-300">
-          Timsy<span class="gradient-text">Touch</span>
-        </span>
+        <div>
+          <span class="font-bold text-xl text-navy-900">Timsy<span class="text-primary-600">Touch</span></span>
+          <p class="text-xs text-slate-500 hidden sm:block">Feeding Kenya's Future</p>
+        </div>
       </a>
-      <div class="hidden md:flex items-center gap-1">
-        <?php
-          $nav = [ 'campaigns.php'=>'Campaigns', 'donate-food.php'=>'Donate Food', 'register-home.php'=>'Rescue Homes', 'impact.php'=>'Impact' ];
-          $linkColor = "(scrolled||open)?'text-slate-700 hover:text-brand-600':'text-white/90 hover:text-white'";
-          foreach ($nav as $href=>$label): ?>
-          <a href="<?= url($href) ?>" :class="<?= $linkColor ?>" class="px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg hover:bg-white/10"><?= $label ?></a>
-        <?php endforeach; ?>
-        <a href="<?= url('donate-cash.php') ?>" class="ml-3 inline-flex items-center gap-2 bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-sky-500/30 hover:shadow-sky-500/50 transition-all duration-300 hover:scale-105">
-          <i data-lucide="heart-handshake" class="w-4 h-4"></i> Donate Cash
+      
+      <!-- Desktop Navigation -->
+      <div class="hidden lg:flex items-center gap-8">
+        <div class="relative" x-data="{open:false}" @mouseenter="open=true" @mouseleave="open=false">
+          <button class="flex items-center gap-1 text-slate-700 hover:text-primary-600 font-medium transition-colors">
+            Get Involved <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </button>
+          <div x-show="open" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" class="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-xl border border-slate-100 py-2">
+            <a href="<?= url('donate-food.php') ?>" class="flex items-center gap-3 px-4 py-2.5 text-slate-700 hover:bg-slate-50 hover:text-primary-600 transition-colors">
+              <i data-lucide="utensils" class="w-4 h-4"></i> Donate Food
+            </a>
+            <a href="<?= url('donate-cash.php') ?>" class="flex items-center gap-3 px-4 py-2.5 text-slate-700 hover:bg-slate-50 hover:text-primary-600 transition-colors">
+              <i data-lucide="heart-handshake" class="w-4 h-4"></i> Donate Cash
+            </a>
+          </div>
+        </div>
+        
+        <div class="relative" x-data="{open:false}" @mouseenter="open=true" @mouseleave="open=false">
+          <button class="flex items-center gap-1 text-slate-700 hover:text-primary-600 font-medium transition-colors">
+            Our Work <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </button>
+          <div x-show="open" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" class="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-xl border border-slate-100 py-2">
+            <a href="<?= url('campaigns.php') ?>" class="flex items-center gap-3 px-4 py-2.5 text-slate-700 hover:bg-slate-50 hover:text-primary-600 transition-colors">
+              <i data-lucide="heart" class="w-4 h-4"></i> Campaigns
+            </a>
+            <a href="<?= url('impact.php') ?>" class="flex items-center gap-3 px-4 py-2.5 text-slate-700 hover:bg-slate-50 hover:text-primary-600 transition-colors">
+              <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Our Impact
+            </a>
+          </div>
+        </div>
+        
+        <a href="<?= url('register-home.php') ?>" class="text-slate-700 hover:text-primary-600 font-medium transition-colors">Rescue Homes</a>
+        <a href="<?= url('impact.php') ?>" class="text-slate-700 hover:text-primary-600 font-medium transition-colors">Impact</a>
+        
+        <a href="<?= url('donate-cash.php') ?>" class="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white font-semibold px-6 py-2.5 rounded-lg transition-colors shadow-lg shadow-primary-500/30">
+          <i data-lucide="heart-handshake" class="w-4 h-4"></i> Donate Now
         </a>
       </div>
-      <button @click="open=!open" class="md:hidden grid place-items-center w-10 h-10 rounded-lg transition-all duration-300 hover:bg-white/10"
-              :class="(scrolled||open)?'text-slate-900':'text-white'">
-        <i x-show="!open" data-lucide="menu" class="w-5 h-5"></i>
-        <i x-show="open" x-cloak data-lucide="x" class="w-5 h-5"></i>
+      
+      <!-- Mobile Menu Button -->
+      <button @click="mobileMenu=!mobileMenu" class="lg:hidden grid place-items-center w-10 h-10 rounded-lg hover:bg-slate-100 transition">
+        <i x-show="!mobileMenu" data-lucide="menu" class="w-5 h-5 text-slate-700"></i>
+        <i x-show="mobileMenu" x-cloak data-lucide="x" class="w-5 h-5 text-slate-700"></i>
       </button>
     </div>
   </nav>
-  <!-- Mobile menu -->
-  <div x-show="open" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
-       class="md:hidden bg-white/95 backdrop-blur-md border-t border-slate-100 px-4 py-4 space-y-1 shadow-xl">
-    <a href="<?= url('campaigns.php') ?>" class="block px-4 py-3 rounded-xl text-slate-700 font-medium hover:bg-gradient-to-r hover:from-brand-50 hover:to-orange-50 transition-all duration-300">Campaigns</a>
-    <a href="<?= url('donate-food.php') ?>" class="block px-4 py-3 rounded-xl text-slate-700 font-medium hover:bg-gradient-to-r hover:from-brand-50 hover:to-orange-50 transition-all duration-300">Donate Food</a>
-    <a href="<?= url('register-home.php') ?>" class="block px-4 py-3 rounded-xl text-slate-700 font-medium hover:bg-gradient-to-r hover:from-brand-50 hover:to-orange-50 transition-all duration-300">Rescue Homes</a>
-    <a href="<?= url('impact.php') ?>" class="block px-4 py-3 rounded-xl text-slate-700 font-medium hover:bg-gradient-to-r hover:from-brand-50 hover:to-orange-50 transition-all duration-300">Impact</a>
-    <a href="<?= url('donate-cash.php') ?>" class="block text-center bg-gradient-to-r from-sky-500 to-sky-600 text-white font-semibold px-4 py-3 rounded-xl mt-3 shadow-lg shadow-sky-500/30 hover:shadow-sky-500/50 transition-all duration-300">Donate Cash</a>
+  
+  <!-- Mobile Menu -->
+  <div x-show="mobileMenu" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
+       class="lg:hidden bg-white border-t border-slate-200">
+    <div class="px-4 py-6 space-y-4">
+      <div x-data="{open:false}">
+        <button @click="open=!open" class="flex items-center justify-between w-full text-slate-700 font-medium py-2">
+          Get Involved <i data-lucide="chevron-down" class="w-4 h-4 transition-transform" :class="open?'rotate-180':''"></i>
+        </button>
+        <div x-show="open" x-collapse class="pl-4 space-y-2 mt-2">
+          <a href="<?= url('donate-food.php') ?>" class="block py-2 text-slate-600 hover:text-primary-600">Donate Food</a>
+          <a href="<?= url('donate-cash.php') ?>" class="block py-2 text-slate-600 hover:text-primary-600">Donate Cash</a>
+        </div>
+      </div>
+      
+      <div x-data="{open:false}">
+        <button @click="open=!open" class="flex items-center justify-between w-full text-slate-700 font-medium py-2">
+          Our Work <i data-lucide="chevron-down" class="w-4 h-4 transition-transform" :class="open?'rotate-180':''"></i>
+        </button>
+        <div x-show="open" x-collapse class="pl-4 space-y-2 mt-2">
+          <a href="<?= url('campaigns.php') ?>" class="block py-2 text-slate-600 hover:text-primary-600">Campaigns</a>
+          <a href="<?= url('impact.php') ?>" class="block py-2 text-slate-600 hover:text-primary-600">Our Impact</a>
+        </div>
+      </div>
+      
+      <a href="<?= url('register-home.php') ?>" class="block py-2 text-slate-700 font-medium">Rescue Homes</a>
+      <a href="<?= url('impact.php') ?>" class="block py-2 text-slate-700 font-medium">Impact</a>
+      
+      <div class="pt-4 border-t border-slate-200">
+        <a href="<?= url('donate-cash.php') ?>" class="block w-full text-center bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 rounded-lg transition-colors">
+          Donate Now
+        </a>
+      </div>
+    </div>
   </div>
 </header>
 

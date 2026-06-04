@@ -38,29 +38,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="pt-28 pb-10 bg-gradient-to-br from-orange-600 via-orange-700 to-brand-600 animate-gradient-x text-white relative overflow-hidden">
+<section class="pt-28 pb-10 bg-gradient-to-br from-brand-600 via-brand-700 to-coral-600 animate-gradient-x text-white relative overflow-hidden">
   <div class="absolute inset-0 overflow-hidden pointer-events-none">
     <div class="absolute top-10 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-float"></div>
     <div class="absolute bottom-10 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
   </div>
   <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative">
-    <h1 class="up d1 text-3xl sm:text-4xl font-extrabold">Register your <span class="text-orange-200">children's rescue home</span></h1>
-    <p class="up d2 mt-3 text-orange-100">Join our verified network to receive rescued food. We verify every home before it goes live.</p>
+    <h1 class="up d1 text-3xl sm:text-4xl font-extrabold">Register your <span class="text-brand-200">children's rescue home</span></h1>
+    <p class="up d2 mt-3 text-brand-100">Join our verified network to receive rescued food. We verify every home before it goes live.</p>
   </div>
 </section>
 
 <section class="py-12 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-    <div class="absolute top-20 right-20 w-72 h-72 bg-orange-100/30 rounded-full blur-3xl"></div>
+    <div class="absolute top-20 right-20 w-72 h-72 bg-coral-100/30 rounded-full blur-3xl"></div>
     <div class="absolute bottom-20 left-20 w-64 h-64 bg-brand-100/30 rounded-full blur-3xl"></div>
   </div>
   <div class="max-w-3xl mx-auto px-4 sm:px-6 relative">
     <?php if (isset($_GET['success'])): ?>
       <div class="reveal-zoom glass-card rounded-3xl shadow-lg border border-orange-200 p-10 text-center">
-        <div class="grid place-items-center w-16 h-16 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 text-white mx-auto shadow-lg shadow-orange-500/30 animate-bounce-slow"><i data-lucide="clock" class="w-8 h-8"></i></div>
+        <div class="grid place-items-center w-16 h-16 rounded-full bg-gradient-to-br from-coral-400 to-coral-600 text-white mx-auto shadow-lg shadow-coral-500/30 animate-bounce-slow"><i data-lucide="clock" class="w-8 h-8"></i></div>
         <h2 class="mt-5 text-2xl font-bold text-slate-900">Submitted for verification</h2>
         <p class="mt-2 text-slate-600">Thank you. Our team will review your details and reach out via phone or WhatsApp to complete verification.</p>
-        <a href="<?= url('index.php') ?>" class="mt-6 inline-flex items-center gap-2 bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 transition-all duration-300 hover:scale-105">Back to home</a>
+        <a href="<?= url('index.php') ?>" class="mt-6 inline-flex items-center gap-2 bg-gradient-to-r from-coral-600 to-coral-700 hover:from-coral-700 hover:to-coral-800 text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-coral-500/30 hover:shadow-xl hover:shadow-coral-500/40 transition-all duration-300 hover:scale-105">Back to home</a>
       </div>
     <?php else: ?>
       <form method="post" class="reveal-zoom glass-card rounded-3xl shadow-lg border border-white/60 p-6 sm:p-9 space-y-5">
@@ -117,7 +117,7 @@ require __DIR__ . '/includes/header.php';
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">About your home</label>
           <textarea name="description" rows="3" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-orange-500/20" placeholder="Tell us about the children you serve and your needs."><?= e($old['description'] ?? '') ?></textarea>
         </div>
-        <button class="btn-press w-full bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2">
+        <button class="btn-press w-full bg-gradient-to-r from-coral-600 to-coral-700 hover:from-coral-700 hover:to-coral-800 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-coral-500/30 hover:shadow-xl hover:shadow-coral-500/40 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2">
           <i data-lucide="shield-check" class="w-5 h-5"></i> Submit for verification
         </button>
       </form>

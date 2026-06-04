@@ -4,20 +4,20 @@ $page = 'donate-cash';
 $pageTitle = 'Donate Cash';
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="pt-28 pb-10 bg-gradient-to-br from-sky-600 via-sky-700 to-brand-600 animate-gradient-x text-white relative overflow-hidden">
+<section class="pt-28 pb-10 bg-gradient-to-br from-brand-600 via-brand-700 to-coral-600 animate-gradient-x text-white relative overflow-hidden">
   <div class="absolute inset-0 overflow-hidden pointer-events-none">
     <div class="absolute top-10 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-float"></div>
     <div class="absolute bottom-10 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
   </div>
   <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative">
-    <h1 class="up d1 text-3xl sm:text-4xl font-extrabold">Make a <span class="text-sky-200">cash donation</span></h1>
-    <p class="up d2 mt-3 text-sky-100">Fuel our pickups and reach more children. Give via M-Pesa or PayPal — fast and secure.</p>
+    <h1 class="up d1 text-3xl sm:text-4xl font-extrabold">Make a <span class="text-brand-200">cash donation</span></h1>
+    <p class="up d2 mt-3 text-brand-100">Fuel our pickups and reach more children. Give via M-Pesa or PayPal — fast and secure.</p>
   </div>
 </section>
 
 <section class="py-12 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-    <div class="absolute top-20 right-20 w-72 h-72 bg-sky-100/30 rounded-full blur-3xl"></div>
+    <div class="absolute top-20 right-20 w-72 h-72 bg-brand-100/30 rounded-full blur-3xl"></div>
     <div class="absolute bottom-20 left-20 w-64 h-64 bg-brand-100/30 rounded-full blur-3xl"></div>
   </div>
   <div class="max-w-2xl mx-auto px-4 sm:px-6 relative" x-data="{tab:'mpesa', amount:'1', waiting:false, checkoutId:null, checking:true, success:false}">
@@ -39,31 +39,31 @@ require __DIR__ . '/includes/header.php';
 
       <!-- Tabs -->
       <div class="mt-7 grid grid-cols-3 bg-slate-100 rounded-xl p-1 text-sm font-semibold">
-        <button @click="tab='mpesa'"  :class="tab==='mpesa'  ? 'bg-white shadow-lg text-sky-700' : 'text-slate-500 hover:text-slate-700'" class="py-2.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-1.5 hover:bg-white/50"><i data-lucide="smartphone" class="w-4 h-4"></i> M-Pesa</button>
-        <button @click="tab='paypal'" :class="tab==='paypal' ? 'bg-white shadow-lg text-sky-700' : 'text-slate-500 hover:text-slate-700'" class="py-2.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-1.5 hover:bg-white/50"><i data-lucide="globe" class="w-4 h-4"></i> PayPal</button>
-        <button @click="tab='manual'" :class="tab==='manual' ? 'bg-white shadow-lg text-sky-700' : 'text-slate-500 hover:text-slate-700'" class="py-2.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-1.5 hover:bg-white/50"><i data-lucide="building-2" class="w-4 h-4"></i> Paybill</button>
+        <button @click="tab='mpesa'"  :class="tab==='mpesa'  ? 'bg-white shadow-lg text-brand-700' : 'text-slate-500 hover:text-slate-700'" class="py-2.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-1.5 hover:bg-white/50"><i data-lucide="smartphone" class="w-4 h-4"></i> M-Pesa</button>
+        <button @click="tab='paypal'" :class="tab==='paypal' ? 'bg-white shadow-lg text-brand-700' : 'text-slate-500 hover:text-slate-700'" class="py-2.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-1.5 hover:bg-white/50"><i data-lucide="globe" class="w-4 h-4"></i> PayPal</button>
+        <button @click="tab='manual'" :class="tab==='manual' ? 'bg-white shadow-lg text-brand-700' : 'text-slate-500 hover:text-slate-700'" class="py-2.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-1.5 hover:bg-white/50"><i data-lucide="building-2" class="w-4 h-4"></i> Paybill</button>
       </div>
 
       <!-- M-PESA -->
       <div x-show="tab==='mpesa'" class="mt-6 space-y-4">
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">Your name</label>
-          <input id="mp_name" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-sky-500/20" placeholder="Full name">
+          <input id="mp_name" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-brand-500/20" placeholder="Full name">
         </div>
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">M-Pesa phone number</label>
           <input id="mp_phone" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-sky-500/20" placeholder="0712 345 678">
         </div>
-        <button id="mp_btn" type="button" class="w-full bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-700 hover:to-sky-800 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-sky-500/30 hover:shadow-xl hover:shadow-sky-500/40 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2">
+        <button id="mp_btn" type="button" class="w-full bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-brand-500/30 hover:shadow-xl hover:shadow-brand-500/40 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2">
           <i data-lucide="smartphone" class="w-5 h-5"></i> <span x-text="amount ? ('Pay KES ' + amount + ' via M-Pesa') : 'Pay via M-Pesa'"></span>
         </button>
-        <div id="mp_waiting" x-show="waiting" x-cloak class="mt-4 glass bg-sky-50/80 border border-sky-200 rounded-xl p-4 text-center">
+        <div id="mp_waiting" x-show="waiting" x-cloak class="mt-4 glass bg-brand-50/80 border border-brand-200 rounded-xl p-4 text-center">
           <div x-show="checking" class="flex items-center justify-center gap-3">
-            <svg class="animate-spin h-5 w-5 text-sky-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <svg class="animate-spin h-5 w-5 text-brand-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
-            <span class="text-sky-700 font-medium">Checking payment status...</span>
+            <span class="text-brand-700 font-medium">Checking payment status...</span>
           </div>
           <div x-show="success" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-90" x-transition:enter-end="opacity-100 scale-100">
             <div class="grid place-items-center w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 mx-auto mb-3 shadow-lg shadow-emerald-500/30">
@@ -74,7 +74,7 @@ require __DIR__ . '/includes/header.php';
             <p class="text-emerald-700 font-semibold">Payment successful!</p>
             <p class="text-xs text-emerald-600 mt-1">Thank you for your donation.</p>
           </div>
-          <p x-show="checking" class="text-xs text-sky-600 mt-2">Check your phone and enter your M-Pesa PIN to complete the payment.</p>
+          <p x-show="checking" class="text-xs text-brand-600 mt-2">Check your phone and enter your M-Pesa PIN to complete the payment.</p>
         </div>
         <p id="mp_msg" class="text-sm text-center"></p>
         <p class="text-xs text-slate-400 text-center">You'll receive an STK push prompt on your phone. Enter your M-Pesa PIN to complete.</p>
@@ -84,7 +84,7 @@ require __DIR__ . '/includes/header.php';
       <div x-show="tab==='paypal'" x-cloak class="mt-6 space-y-4">
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">Your name</label>
-          <input id="pp_name" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-sky-500/20" placeholder="Full name">
+          <input id="pp_name" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-brand-500/20" placeholder="Full name">
         </div>
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">Email</label>
@@ -137,7 +137,7 @@ document.getElementById('mp_btn').addEventListener('click', async function () {
     });
     const data = await res.json();
     if (data.success) {
-      msg.className='text-sm text-center text-sky-700 font-medium'; msg.textContent = data.message;
+      msg.className='text-sm text-center text-brand-700 font-medium'; msg.textContent = data.message;
       // Show waiting animation and start polling
       const alpineData = document.querySelector('[x-data]').__x.$data;
       alpineData.waiting = true;

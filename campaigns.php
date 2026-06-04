@@ -5,28 +5,28 @@ $pageTitle = 'Our Campaigns';
 
 // Campaigns data
 $campaigns = [
-    ['Rescue Food','We collect surplus food and deliver hot meals to children\'s homes. Every meal matters.','utensils','https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=70','from-orange-600/90 to-orange-800/95'],
-    ['Pads for Girls','Sanitary towels so no girl misses school during her period. Dignity for every girl.','heart','https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=70','from-pink-600/90 to-rose-800/95'],
-    ['Clean Water','Safe drinking water for homes and schools in dry areas. Water is life.','droplets','https://images.unsplash.com/photo-1541252260730-0412e8e2108e?auto=format&fit=crop&w=900&q=70','from-sky-600/90 to-blue-800/95'],
+    ['Rescue Food','We collect surplus food and deliver hot meals to children\'s homes. Every meal matters.','utensils','https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=70','from-coral-600/90 to-coral-800/95'],
+    ['Pads for Girls','Sanitary towels so no girl misses school during her period. Dignity for every girl.','heart','https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=70','from-brand-600/90 to-brand-800/95'],
+    ['Clean Water','Safe drinking water for homes and schools in dry areas. Water is life.','droplets','https://images.unsplash.com/photo-1541252260730-0412e8e2108e?auto=format&fit=crop&w=900&q=70','from-coral-600/90 to-brand-800/95'],
 ];
 
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="pt-28 pb-10 bg-gradient-to-br from-pink-600 via-pink-700 to-accent-600 animate-gradient-x text-white relative overflow-hidden">
+<section class="pt-28 pb-10 bg-gradient-to-br from-coral-600 via-coral-700 to-brand-600 animate-gradient-x text-white relative overflow-hidden">
   <div class="absolute inset-0 overflow-hidden pointer-events-none">
     <div class="absolute top-10 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-float"></div>
     <div class="absolute bottom-10 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
   </div>
   <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative">
-    <h1 class="up d1 text-3xl sm:text-4xl font-extrabold">Our <span class="text-pink-200">Campaigns</span></h1>
-    <p class="up d2 mt-3 text-pink-100">Pick a cause close to your heart. Every gift goes straight to children in Kenya.</p>
+    <h1 class="up d1 text-3xl sm:text-4xl font-extrabold">Our <span class="text-coral-200">Campaigns</span></h1>
+    <p class="up d2 mt-3 text-coral-100">Pick a cause close to your heart. Every gift goes straight to children in Kenya.</p>
   </div>
 </section>
 
 <section class="py-24 sm:py-32 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-    <div class="absolute top-20 right-20 w-72 h-72 bg-pink-100/30 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-20 left-20 w-64 h-64 bg-accent-100/30 rounded-full blur-3xl"></div>
+    <div class="absolute top-20 right-20 w-72 h-72 bg-coral-100/30 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 left-20 w-64 h-64 bg-brand-100/30 rounded-full blur-3xl"></div>
   </div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
     <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -49,11 +49,11 @@ require __DIR__ . '/includes/header.php';
 <!-- CTA -->
 <section class="py-24 sm:py-32 relative overflow-hidden">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="reveal-zoom rounded-[2.5rem] bg-gradient-to-br from-pink-600 via-pink-700 to-accent-700 animate-gradient-xy text-white text-center px-8 py-20 shadow-2xl shadow-pink-500/30">
-      <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Every donation <span class="text-pink-200">makes a difference</span></h2>
-      <p class="mt-5 text-lg text-pink-100 max-w-xl mx-auto leading-relaxed">Support our campaigns and help us reach more children across Kenya.</p>
+    <div class="reveal-zoom rounded-[2.5rem] bg-gradient-to-br from-coral-600 via-coral-700 to-brand-700 animate-gradient-xy text-white text-center px-8 py-20 shadow-2xl shadow-coral-500/30">
+      <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Every donation <span class="text-coral-200">makes a difference</span></h2>
+      <p class="mt-5 text-lg text-coral-100 max-w-xl mx-auto leading-relaxed">Support our campaigns and help us reach more children across Kenya.</p>
       <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="<?= url('donate-cash.php') ?>" class="btn-press inline-flex items-center justify-center gap-2.5 bg-white text-pink-700 font-semibold px-8 py-4.5 rounded-2xl hover:bg-pink-50 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105"><i data-lucide="heart" class="w-5 h-5"></i> Donate Now</a>
+        <a href="<?= url('donate-cash.php') ?>" class="btn-press inline-flex items-center justify-center gap-2.5 bg-white text-coral-700 font-semibold px-8 py-4.5 rounded-2xl hover:bg-coral-50 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105"><i data-lucide="heart" class="w-5 h-5"></i> Donate Now</a>
       </div>
     </div>
   </div>
