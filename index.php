@@ -37,10 +37,10 @@ require __DIR__ . '/includes/header.php';
   <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-28 pb-20 w-full">
     <div class="max-w-3xl">
       <span class="up d1 inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-white/90 text-xs font-semibold px-4 py-2 rounded-full border border-white/20">
-        <i data-lucide="map-pin" class="w-4 h-4"></i> Serving children across Kenya
+        <i data-lucide="map-pin" class="w-4 h-4"></i> Building hope in Kenya
       </span>
       <h1 class="up d2 mt-6 text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-[1.1] tracking-tight">
-        Every child<br>deserves a <span class="text-brand-400">chance</span>
+        Rescuing food.<br>Feeding children.<br>Building <span class="text-brand-400">hope</span>.
       </h1>
       <p class="up d3 mt-6 text-lg sm:text-xl text-white/80 leading-relaxed max-w-xl">
         We connect surplus food, clothes, school supplies, and cash donations with children's homes across Kenya. Your contribution changes lives.

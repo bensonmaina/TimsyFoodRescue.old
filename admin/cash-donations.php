@@ -18,13 +18,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_verify()) {
 }
 
 $method = $_GET['method'] ?? '';
+$status = $_GET['status'] ?? 'completed';
+
+// Build query based on filters
+$sql = "SELECT * FROM cash_donations WHERE 1=1";
+$params = [];
+
 if (in_array($method, ['mpesa','paypal','manual'], true)) {
-    $stmt = $pdo->prepare("SELECT * FROM cash_donations WHERE method=? ORDER BY created_at DESC");
-    $stmt->execute([$method]);
-    $rows = $stmt->fetchAll();
-} else {
-    $rows = $pdo->query("SELECT * FROM cash_donations ORDER BY created_at DESC")->fetchAll();
+    $sql .= " AND method=?";
+    $params[] = $method;
 }
+
+if (in_array($status, ['pending','completed','failed'], true)) {
+    $sql .= " AND status=?";
+    $params[] = $status;
+}
+
+$sql .= " ORDER BY created_at DESC";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
+$rows = $stmt->fetchAll();
 $totals = [
   'mpesa'  => (float)$pdo->query("SELECT COALESCE(SUM(amount),0) FROM cash_donations WHERE status='completed' AND method='mpesa'")->fetchColumn(),
   'paypal' => (float)$pdo->query("SELECT COALESCE(SUM(amount),0) FROM cash_donations WHERE status='completed' AND method='paypal'")->fetchColumn(),
@@ -57,9 +71,16 @@ require __DIR__ . '/layout.php';
 </div>
 
 <div class="flex flex-wrap gap-2 mb-6">
-  <?php $filters = ['' => 'All', 'mpesa'=>'M-Pesa', 'paypal'=>'PayPal', 'manual'=>'Manual'];
-  foreach ($filters as $key => $label): $is = $method === $key; ?>
-    <a href="<?= url('admin/cash-donations.php' . ($key ? '?method=' . $key : '')) ?>" class="px-4 py-2 rounded-lg text-sm font-medium border transition <?= $is ? 'bg-orange-500 text-white border-orange-500' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-300' ?>"><?= $label ?></a>
+  <?php $methodFilters = ['' => 'All Methods', 'mpesa'=>'M-Pesa', 'paypal'=>'PayPal', 'manual'=>'Manual'];
+  foreach ($methodFilters as $key => $label): $is = $method === $key; ?>
+    <a href="<?= url('admin/cash-donations.php' . ($key ? '?method=' . $key . '&status=' . $status : '?status=' . $status)) ?>" class="px-4 py-2 rounded-lg text-sm font-medium border transition <?= $is ? 'bg-orange-500 text-white border-orange-500' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-300' ?>"><?= $label ?></a>
+  <?php endforeach; ?>
+</div>
+
+<div class="flex flex-wrap gap-2 mb-6">
+  <?php $statusFilters = ['completed' => 'Completed', 'failed'=>'Failed', 'pending'=>'Pending'];
+  foreach ($statusFilters as $key => $label): $is = $status === $key; ?>
+    <a href="<?= url('admin/cash-donations.php' . ($method ? '?method=' . $method . '&status=' . $key : '?status=' . $key)) ?>" class="px-4 py-2 rounded-lg text-sm font-medium border transition <?= $is ? 'bg-emerald-500 text-white border-emerald-500' : ($key === 'failed' ? 'bg-white text-rose-600 border-rose-200 hover:border-rose-300' : ($key === 'pending' ? 'bg-white text-amber-600 border-amber-200 hover:border-amber-300' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-300')) ?>"><?= $label ?></a>
   <?php endforeach; ?>
 </div>
 

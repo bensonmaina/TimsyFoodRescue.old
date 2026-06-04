@@ -45,7 +45,7 @@ require __DIR__ . '/includes/header.php';
     <div class="absolute bottom-20 left-20 w-64 h-64 bg-water-100/30 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
   </div>
   <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(circle at 1px 1px, #0f172a 1px, transparent 0); background-size: 50px 50px;"></div>
-  <div class="max-w-2xl mx-auto px-4 sm:px-6 relative" x-data="{tab:'mpesa', amount:'1', waiting:false, checkoutId:null, checking:true, success:false}">
+  <div class="max-w-2xl mx-auto px-4 sm:px-6 relative" x-data="{tab:'mpesa', amount:'1', waiting:false, checkoutId:null, checking:false, success:false}">
     <!-- Amount -->
     <div class="reveal-zoom glass-card rounded-3xl shadow-lg border border-white/60 p-5 sm:p-6 lg:p-8 relative overflow-hidden">
       <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gold-500/5 to-water-500/5 rounded-full blur-2xl"></div>
@@ -183,6 +183,7 @@ document.getElementById('mp_btn').addEventListener('click', async function () {
       // Show waiting animation and start polling
       const alpineData = document.querySelector('[x-data]').__x.$data;
       alpineData.waiting = true;
+      alpineData.checking = true;
       alpineData.checkoutId = data.checkoutRequestID;
       startPolling(data.checkoutRequestID);
     }
@@ -191,6 +192,7 @@ document.getElementById('mp_btn').addEventListener('click', async function () {
     // On network error, still show waiting animation as callback may still work
     const alpineData = document.querySelector('[x-data]').__x.$data;
     alpineData.waiting = true;
+    alpineData.checking = true;
     msg.className='text-sm text-center text-amber-600'; msg.textContent = 'Network error checking status, but payment may still complete. Please check your phone.';
   } finally { btn.disabled = false; btn.innerHTML = original; lucide.createIcons(); }
 });
