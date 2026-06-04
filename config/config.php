@@ -19,7 +19,7 @@ define('BASE_URL', '/TimsyFoodRescue');
 // ---------- Organisation contact ----------
 define('ORG_PHONE', '+254746538727');          // Displayed contact line
 define('ORG_WHATSAPP', '254746538727');         // WhatsApp number (no +)
-define('ORG_EMAIL', 'hello@timsytouch.com');
+define('ORG_EMAIL', 'info@timsytouch.com');
 
 // ---------- M-Pesa (Safaricom Daraja) ----------
 // Get these from https://developer.safaricom.co.ke
