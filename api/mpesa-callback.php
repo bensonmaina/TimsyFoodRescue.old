@@ -6,7 +6,9 @@
 require_once __DIR__ . '/../includes/functions.php';
 
 $raw = file_get_contents('php://input');
-@file_put_contents(__DIR__ . '/mpesa-callback.log', date('c') . ' ' . $raw . PHP_EOL, FILE_APPEND);
+$logFile = __DIR__ . '/mpesa-callback.log';
+$logEntry = date('c') . ' - CALLBACK RECEIVED' . PHP_EOL . $raw . PHP_EOL . str_repeat('-', 80) . PHP_EOL;
+@file_put_contents($logFile, $logEntry, FILE_APPEND);
 
 $data = json_decode($raw, true);
 $cb = $data['Body']['stkCallback'] ?? null;
@@ -14,21 +16,57 @@ $cb = $data['Body']['stkCallback'] ?? null;
 if ($cb) {
     $checkoutId = $cb['CheckoutRequestID'] ?? '';
     $resultCode = $cb['ResultCode'] ?? 1;
+    $resultDesc = $cb['ResultDesc'] ?? 'Unknown error';
     $status = ((int)$resultCode === 0) ? 'completed' : 'failed';
 
     $mpesaReceipt = null;
+    $amount = null;
+    $phone = null;
+
     if ($status === 'completed' && !empty($cb['CallbackMetadata']['Item'])) {
         foreach ($cb['CallbackMetadata']['Item'] as $item) {
-            if (($item['Name'] ?? '') === 'MpesaReceiptNumber') { $mpesaReceipt = $item['Value']; }
+            $name = $item['Name'] ?? '';
+            $value = $item['Value'] ?? null;
+            if ($name === 'MpesaReceiptNumber') { $mpesaReceipt = $value; }
+            if ($name === 'Amount') { $amount = $value; }
+            if ($name === 'PhoneNumber') { $phone = $value; }
         }
     }
 
+    $logDetails = date('c') . ' - CALLBACK PROCESSED' . PHP_EOL;
+    $logDetails .= 'CheckoutRequestID: ' . $checkoutId . PHP_EOL;
+    $logDetails .= 'ResultCode: ' . $resultCode . PHP_EOL;
+    $logDetails .= 'ResultDesc: ' . $resultDesc . PHP_EOL;
+    $logDetails .= 'Status: ' . $status . PHP_EOL;
+    $logDetails .= 'MpesaReceiptNumber: ' . ($mpesaReceipt ?? 'N/A') . PHP_EOL;
+    $logDetails .= 'Amount: ' . ($amount ?? 'N/A') . PHP_EOL;
+    $logDetails .= 'PhoneNumber: ' . ($phone ?? 'N/A') . PHP_EOL;
+    $logDetails .= str_repeat('-', 80) . PHP_EOL;
+    @file_put_contents($logFile, $logDetails, FILE_APPEND);
+
     try {
         $stmt = db()->prepare("UPDATE cash_donations SET status = ?, reference = COALESCE(?, reference) WHERE reference = ?");
-        $stmt->execute([$status, $mpesaReceipt, $checkoutId]);
+        $result = $stmt->execute([$status, $mpesaReceipt, $checkoutId]);
+        
+        $dbLog = date('c') . ' - DATABASE UPDATE' . PHP_EOL;
+        $dbLog .= 'CheckoutRequestID: ' . $checkoutId . PHP_EOL;
+        $dbLog .= 'Status: ' . $status . PHP_EOL;
+        $dbLog .= 'Reference: ' . ($mpesaReceipt ?? 'unchanged') . PHP_EOL;
+        $dbLog .= 'Update Success: ' . ($result ? 'YES' : 'NO') . PHP_EOL;
+        $dbLog .= 'Rows Affected: ' . $stmt->rowCount() . PHP_EOL;
+        $dbLog .= str_repeat('-', 80) . PHP_EOL;
+        @file_put_contents($logFile, $dbLog, FILE_APPEND);
     } catch (Throwable $e) {
-        // logged above
+        $errorLog = date('c') . ' - DATABASE ERROR' . PHP_EOL;
+        $errorLog .= 'Error: ' . $e->getMessage() . PHP_EOL;
+        $errorLog .= str_repeat('-', 80) . PHP_EOL;
+        @file_put_contents($logFile, $errorLog, FILE_APPEND);
     }
+} else {
+    $errorLog = date('c') . ' - INVALID CALLBACK FORMAT' . PHP_EOL;
+    $errorLog .= 'Raw data: ' . $raw . PHP_EOL;
+    $errorLog .= str_repeat('-', 80) . PHP_EOL;
+    @file_put_contents($logFile, $errorLog, FILE_APPEND);
 }
 
 // Acknowledge to Safaricom

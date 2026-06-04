@@ -1,1 +1,59 @@
 2026-06-03T19:44:11+03:00 {"Body":{"stkCallback":{"MerchantRequestID":"4a87-4dfb-96f7-de02a48b473e2733901","CheckoutRequestID":"ws_CO_03062026194341146746538727","ResultCode":1037,"ResultDesc":"No response from user."}}}
+2026-06-03T19:49:50+03:00 {"Body":{"stkCallback":{"MerchantRequestID":"b353-41b2-8810-e7ebbec24fd38477947","CheckoutRequestID":"ws_CO_03062026194931035711747014","ResultCode":0,"ResultDesc":"The service request is processed successfully.","CallbackMetadata":{"Item":[{"Name":"Amount","Value":10.00},{"Name":"MpesaReceiptNumber","Value":"UF3P96MSL3"},{"Name":"Balance","Value":0.00},{"Name":"TransactionDate","Value":20260603194949},{"Name":"PhoneNumber","Value":254711747014}]}}}}
+2026-06-03T19:53:03+03:00 - CALLBACK RECEIVED
+{"Body":{"stkCallback":{"MerchantRequestID":"e3ec-41a2-83fb-b72ba3cc2acf1802337","CheckoutRequestID":"ws_CO_03062026195233628711747014","ResultCode":1037,"ResultDesc":"No response from user."}}}
+--------------------------------------------------------------------------------
+2026-06-03T19:53:03+03:00 - CALLBACK PROCESSED
+CheckoutRequestID: ws_CO_03062026195233628711747014
+ResultCode: 1037
+ResultDesc: No response from user.
+Status: failed
+MpesaReceiptNumber: N/A
+Amount: N/A
+PhoneNumber: N/A
+--------------------------------------------------------------------------------
+2026-06-03T19:53:03+03:00 - DATABASE UPDATE
+CheckoutRequestID: ws_CO_03062026195233628711747014
+Status: failed
+Reference: unchanged
+Update Success: YES
+Rows Affected: 1
+--------------------------------------------------------------------------------
+2026-06-03T19:54:42+03:00 - CALLBACK RECEIVED
+{"Body":{"stkCallback":{"MerchantRequestID":"5314-4a6b-8fa8-9c95af3e68501785954","CheckoutRequestID":"ws_CO_03062026195412933711747014","ResultCode":1037,"ResultDesc":"No response from user."}}}
+--------------------------------------------------------------------------------
+2026-06-03T19:54:42+03:00 - CALLBACK PROCESSED
+CheckoutRequestID: ws_CO_03062026195412933711747014
+ResultCode: 1037
+ResultDesc: No response from user.
+Status: failed
+MpesaReceiptNumber: N/A
+Amount: N/A
+PhoneNumber: N/A
+--------------------------------------------------------------------------------
+2026-06-03T19:54:42+03:00 - DATABASE UPDATE
+CheckoutRequestID: ws_CO_03062026195412933711747014
+Status: failed
+Reference: unchanged
+Update Success: YES
+Rows Affected: 1
+--------------------------------------------------------------------------------
+2026-06-03T19:57:15+03:00 - CALLBACK RECEIVED
+{"Body":{"stkCallback":{"MerchantRequestID":"95bc-427a-9b7e-2f31baa654ff1491248","CheckoutRequestID":"ws_CO_03062026195710580711747014","ResultCode":1037,"ResultDesc":"DS timeout user cannot be reached."}}}
+--------------------------------------------------------------------------------
+2026-06-03T19:57:15+03:00 - CALLBACK PROCESSED
+CheckoutRequestID: ws_CO_03062026195710580711747014
+ResultCode: 1037
+ResultDesc: DS timeout user cannot be reached.
+Status: failed
+MpesaReceiptNumber: N/A
+Amount: N/A
+PhoneNumber: N/A
+--------------------------------------------------------------------------------
+2026-06-03T19:57:15+03:00 - DATABASE UPDATE
+CheckoutRequestID: ws_CO_03062026195710580711747014
+Status: failed
+Reference: unchanged
+Update Success: YES
+Rows Affected: 1
+--------------------------------------------------------------------------------

@@ -38,21 +38,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="pt-28 pb-10 bg-gradient-to-br from-slate-900 to-slate-800 text-white">
+<section class="pt-28 pb-10 bg-gradient-to-br from-orange-600 to-orange-800 text-white">
   <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
     <h1 class="up d1 text-3xl sm:text-4xl font-extrabold">Register your children's rescue home</h1>
-    <p class="up d2 mt-3 text-slate-300">Join our verified network to receive rescued food. We verify every home before it goes live.</p>
+    <p class="up d2 mt-3 text-orange-100">Join our verified network to receive rescued food. We verify every home before it goes live.</p>
   </div>
 </section>
 
 <section class="py-12 bg-slate-50">
   <div class="max-w-3xl mx-auto px-4 sm:px-6">
     <?php if (isset($_GET['success'])): ?>
-      <div class="reveal-zoom bg-white rounded-3xl shadow-sm border border-brand-200 p-10 text-center">
-        <div class="grid place-items-center w-16 h-16 rounded-full bg-amber-100 text-amber-600 mx-auto"><i data-lucide="clock" class="w-8 h-8"></i></div>
+      <div class="reveal-zoom bg-white rounded-3xl shadow-sm border border-orange-200 p-10 text-center">
+        <div class="grid place-items-center w-16 h-16 rounded-full bg-orange-100 text-orange-600 mx-auto"><i data-lucide="clock" class="w-8 h-8"></i></div>
         <h2 class="mt-5 text-2xl font-bold text-slate-900">Submitted for verification</h2>
         <p class="mt-2 text-slate-600">Thank you. Our team will review your details and reach out via phone or WhatsApp to complete verification.</p>
-        <a href="<?= url('index.php') ?>" class="mt-6 inline-flex items-center gap-2 bg-slate-900 text-white font-semibold px-6 py-3 rounded-xl">Back to home</a>
+        <a href="<?= url('index.php') ?>" class="mt-6 inline-flex items-center gap-2 bg-orange-600 text-white font-semibold px-6 py-3 rounded-xl">Back to home</a>
       </div>
     <?php else: ?>
       <form method="post" class="reveal-zoom bg-white rounded-3xl shadow-sm border border-slate-100 p-6 sm:p-9 space-y-5">
@@ -60,34 +60,34 @@ require __DIR__ . '/includes/header.php';
         <div class="grid sm:grid-cols-2 gap-5">
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">Home / organisation name <span class="text-rose-500">*</span></label>
-            <input name="home_name" value="<?= e($old['home_name'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="e.g. Hope Children Home">
+            <input name="home_name" value="<?= e($old['home_name'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none" placeholder="e.g. Hope Children Home">
             <?php if(isset($errors['home_name'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['home_name'] ?></p><?php endif; ?>
           </div>
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">Contact person <span class="text-rose-500">*</span></label>
-            <input name="contact_person" value="<?= e($old['contact_person'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="Full name">
+            <input name="contact_person" value="<?= e($old['contact_person'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none" placeholder="Full name">
             <?php if(isset($errors['contact_person'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['contact_person'] ?></p><?php endif; ?>
           </div>
         </div>
         <div class="grid sm:grid-cols-2 gap-5">
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">Phone number <span class="text-rose-500">*</span></label>
-            <input name="phone" value="<?= e($old['phone'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="0712 345 678">
+            <input name="phone" value="<?= e($old['phone'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none" placeholder="0712 345 678">
             <?php if(isset($errors['phone'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['phone'] ?></p><?php endif; ?>
           </div>
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">WhatsApp number (optional)</label>
-            <input name="whatsapp" value="<?= e($old['whatsapp'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="Same as phone if blank">
+            <input name="whatsapp" value="<?= e($old['whatsapp'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none" placeholder="Same as phone if blank">
           </div>
         </div>
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">Children supported</label>
-          <input type="number" min="0" name="children_count" value="<?= e($old['children_count'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="e.g. 40">
+          <input type="number" min="0" name="children_count" value="<?= e($old['children_count'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none" placeholder="e.g. 40">
         </div>
         <div class="grid sm:grid-cols-2 gap-5">
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">County <span class="text-rose-500">*</span></label>
-            <select name="county" class="w-full rounded-xl border-slate-300 border px-4 py-3 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+            <select name="county" class="w-full rounded-xl border-slate-300 border px-4 py-3 bg-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none">
               <option value="">Select county</option>
               <?php foreach (ke_counties() as $c): ?>
                 <option <?= (($old['county'] ?? '')===$c)?'selected':'' ?>><?= e($c) ?></option>
@@ -97,19 +97,19 @@ require __DIR__ . '/includes/header.php';
           </div>
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">Registration / certificate no. (optional)</label>
-            <input name="registration_no" value="<?= e($old['registration_no'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="Helps us verify faster">
+            <input name="registration_no" value="<?= e($old['registration_no'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none" placeholder="Helps us verify faster">
           </div>
         </div>
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">Physical location <span class="text-rose-500">*</span></label>
-          <input name="location" value="<?= e($old['location'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="e.g. Kasarani, Nairobi">
+          <input name="location" value="<?= e($old['location'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none" placeholder="e.g. Kasarani, Nairobi">
           <?php if(isset($errors['location'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['location'] ?></p><?php endif; ?>
         </div>
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">About your home</label>
-          <textarea name="description" rows="3" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="Tell us about the children you serve and your needs."><?= e($old['description'] ?? '') ?></textarea>
+          <textarea name="description" rows="3" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none" placeholder="Tell us about the children you serve and your needs."><?= e($old['description'] ?? '') ?></textarea>
         </div>
-        <button class="btn-press w-full bg-slate-900 hover:bg-black text-white font-semibold py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2">
+        <button class="btn-press w-full bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-orange-900/20 flex items-center justify-center gap-2">
           <i data-lucide="shield-check" class="w-5 h-5"></i> Submit for verification
         </button>
       </form>
