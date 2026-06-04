@@ -6,13 +6,13 @@ $pageTitle = 'Our Campaigns';
 // Campaigns data
 $campaigns = [
     ['Rescue Food','We collect surplus food and deliver hot meals to children\'s homes. Every meal matters.','utensils','https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=70','from-coral-600/90 to-coral-800/95'],
-    ['Pads for Girls','Sanitary towels so no girl misses school during her period. Dignity for every girl.','heart','https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=70','from-brand-600/90 to-brand-800/95'],
-    ['Clean Water','Safe drinking water for homes and schools in dry areas. Water is life.','droplets','https://images.unsplash.com/photo-1541252260730-0412e8e2108e?auto=format&fit=crop&w=900&q=70','from-coral-600/90 to-brand-800/95'],
+    ['Pads for Girls','Sanitary towels so no girl misses school during her period. Dignity for every girl.','heart','https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=70','from-rose-600/90 to-rose-800/95'],
+    ['Clean Water','Safe drinking water for homes and schools in dry areas. Water is life.','droplets','https://images.unsplash.com/photo-1541252260730-0412e8e2108e?auto=format&fit=crop&w=900&q=70','from-water-600/90 to-water-800/95'],
 ];
 
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="pt-28 pb-10 bg-gradient-to-br from-coral-600 via-coral-700 to-brand-600 animate-gradient-x text-white relative overflow-hidden">
+<section class="pt-28 pb-10 bg-gradient-to-br from-coral-600 via-rose-600 to-water-600 animate-gradient-x text-white relative overflow-hidden">
   <div class="absolute inset-0 overflow-hidden pointer-events-none">
     <div class="absolute top-10 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-float"></div>
     <div class="absolute bottom-10 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
@@ -31,11 +31,11 @@ require __DIR__ . '/includes/header.php';
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
     <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       <?php foreach ($campaigns as $i => $c): ?>
-      <div class="reveal-zoom group card-lift relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl min-h-[24rem] flex" style="transition-delay:<?= $i*110 ?>ms">
+      <div class="reveal-zoom group card-lift relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl min-h-[26rem] flex" style="transition-delay:<?= $i*110 ?>ms">
         <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('<?= e($c[3]) ?>')"></div>
         <div class="absolute inset-0 bg-gradient-to-t <?= $c[4] ?>"></div>
         <div class="relative p-8 flex flex-col justify-end text-white">
-          <span class="grid place-items-center w-16 h-16 rounded-2xl glass mb-6 group-hover:scale-110 transition shadow-xl group-hover:shadow-2xl"><i data-lucide="<?= $c[2] ?>" class="w-8 h-8"></i></span>
+          <span class="grid place-items-center w-16 h-16 rounded-2xl glass mb-6 group-hover:scale-110 group-hover:rotate-6 transition shadow-xl group-hover:shadow-2xl"><i data-lucide="<?= $c[2] ?>" class="w-8 h-8"></i></span>
           <h3 class="text-2xl font-bold"><?= e($c[0]) ?></h3>
           <p class="mt-3 text-sm text-white/90 leading-relaxed"><?= e($c[1]) ?></p>
           <a href="<?= url('donate-cash.php') ?>" class="btn-press mt-6 inline-flex items-center gap-2 text-sm font-semibold bg-white text-slate-900 px-6 py-3 rounded-xl w-max hover:bg-white/90 shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300">Support <i data-lucide="arrow-right" class="w-4 h-4"></i></a>

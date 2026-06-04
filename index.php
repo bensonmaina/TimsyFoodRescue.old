@@ -17,9 +17,9 @@ try {
 
 // Campaigns: [title, short text, icon, image, gradient]
 $campaigns = [
-    ['Rescue Food','We collect surplus food and deliver hot meals to children\'s homes.','utensils','https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=70','from-coral-600/90 to-coral-800/95'],
-    ['Pads for Girls','Sanitary towels so no girl misses school during her period.','heart','https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=70','from-brand-600/90 to-brand-800/95'],
-    ['Clean Water','Safe drinking water for homes and schools in dry areas.','droplets','https://images.unsplash.com/photo-1541252260730-0412e8e2108e?auto=format&fit=crop&w=900&q=70','from-coral-600/90 to-brand-800/95'],
+    ['Rescue Food','We collect surplus food and deliver hot meals to children\'s homes. Every meal matters.','utensils','https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=70','from-coral-600/90 to-coral-800/95'],
+    ['Pads for Girls','Sanitary towels so no girl misses school during her period. Dignity for every girl.','heart','https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=70','from-rose-600/90 to-rose-800/95'],
+    ['Clean Water','Safe drinking water for homes and schools in dry areas. Water is life.','droplets','https://images.unsplash.com/photo-1541252260730-0412e8e2108e?auto=format&fit=crop&w=900&q=70','from-water-600/90 to-water-800/95'],
 ];
 
 // Towns we serve
@@ -29,18 +29,18 @@ require __DIR__ . '/includes/header.php';
 ?>
 <!-- HERO -->
 <section class="relative min-h-screen flex items-center overflow-hidden">
-  <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=2000&q=80"
-       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2000&q=80'"
-       alt="Children in Kenya" class="absolute inset-0 w-full h-full object-cover object-center hero-z">
+  <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2000&q=80"
+       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=2000&q=80'"
+       alt="Food donation in Kenya" class="absolute inset-0 w-full h-full object-cover object-center hero-z">
   <!-- Animated gradient overlays -->
-  <div class="absolute inset-0 bg-gradient-to-r from-brand-950/95 via-brand-900/75 to-brand-800/55 animate-gradient-x"></div>
-  <div class="absolute inset-0 bg-gradient-to-t from-brand-950/70 via-transparent to-brand-900/40"></div>
-  <div class="absolute inset-0 bg-gradient-to-br from-coral-900/25 via-transparent to-brand-900/25"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-coral-950/95 via-coral-900/80 to-water-900/70 animate-gradient-x"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-coral-950/80 via-transparent to-brand-900/50"></div>
+  <div class="absolute inset-0 bg-gradient-to-br from-rose-900/20 via-transparent to-water-900/20"></div>
   <!-- Floating particles effect -->
   <div class="absolute inset-0 overflow-hidden pointer-events-none">
-    <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl animate-float"></div>
-    <div class="absolute bottom-1/3 right-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
-    <div class="absolute top-1/2 right-1/3 w-48 h-48 bg-accent-500/10 rounded-full blur-3xl animate-float" style="animation-delay: 4s"></div>
+    <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-coral-500/15 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute bottom-1/3 right-1/4 w-96 h-96 bg-water-500/15 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
+    <div class="absolute top-1/2 right-1/3 w-48 h-48 bg-rose-500/15 rounded-full blur-3xl animate-float" style="animation-delay: 4s"></div>
   </div>
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 w-full">
     <div class="max-w-2xl">
@@ -52,7 +52,7 @@ require __DIR__ . '/includes/header.php';
       </h1>
       <p class="up d3 text-glow mt-7 text-lg text-slate-100 leading-relaxed max-w-xl">
         Got food to share? Tell us what you have, your area and phone number &mdash; we do the rest.
-        We also run campaigns for <strong class="text-white">pads and clean water</strong>.
+        We also run campaigns for <strong class="text-white">sanitary towels and clean water</strong>.
       </p>
       <div class="up d4 mt-9 flex flex-col sm:flex-row gap-4">
         <a href="<?= url('donate-food.php') ?>" class="btn-press inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-coral-500 to-coral-600 hover:from-coral-600 hover:to-coral-700 text-white font-semibold px-8 py-4.5 rounded-2xl shadow-xl shadow-coral-900/40 hover:shadow-2xl hover:shadow-coral-900/50 transition-all duration-300 hover:scale-105">
@@ -63,16 +63,16 @@ require __DIR__ . '/includes/header.php';
         </a>
       </div>
       <div class="up d5 mt-12 grid grid-cols-3 gap-5 max-w-lg">
-        <div class="glass-card rounded-2xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-          <p class="text-3xl font-extrabold gradient-text"><?= number_format($stats['food']) ?>+</p>
+        <div class="glass-card rounded-2xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+          <p class="text-3xl font-extrabold gradient-text group-hover:animate-wiggle"><?= number_format($stats['food']) ?>+</p>
           <p class="text-sm text-slate-600 mt-1 font-medium">Food donations</p>
         </div>
-        <div class="glass-card rounded-2xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-          <p class="text-3xl font-extrabold gradient-text-blue"><?= number_format($stats['homes']) ?></p>
+        <div class="glass-card rounded-2xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+          <p class="text-3xl font-extrabold gradient-text-blue group-hover:animate-wiggle"><?= number_format($stats['homes']) ?></p>
           <p class="text-sm text-slate-600 mt-1 font-medium">Verified homes</p>
         </div>
-        <div class="glass-card rounded-2xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-          <p class="text-3xl font-extrabold text-coral-600">KES <?= number_format($stats['cash']) ?></p>
+        <div class="glass-card rounded-2xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+          <p class="text-3xl font-extrabold text-coral-600 group-hover:animate-wiggle">KES <?= number_format($stats['cash']) ?></p>
           <p class="text-sm text-slate-600 mt-1 font-medium">Raised via M-Pesa</p>
         </div>
       </div>
@@ -117,7 +117,7 @@ require __DIR__ . '/includes/header.php';
 <section id="campaigns" class="py-24 sm:py-32 relative overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="reveal text-center max-w-2xl mx-auto">
-      <span class="inline-flex items-center gap-2 bg-gradient-to-r from-coral-100 to-brand-100 text-coral-700 text-xs font-semibold px-4 py-2 rounded-full shadow-sm">
+      <span class="inline-flex items-center gap-2 bg-gradient-to-r from-coral-100 to-water-100 text-coral-700 text-xs font-semibold px-4 py-2 rounded-full shadow-sm">
         <i data-lucide="heart" class="w-4 h-4"></i> Our campaigns
       </span>
       <h2 class="mt-4 text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">More than <span class="gradient-text">food</span></h2>
@@ -125,11 +125,11 @@ require __DIR__ . '/includes/header.php';
     </div>
     <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       <?php foreach ($campaigns as $i => $c): ?>
-      <div class="reveal-zoom group card-lift relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl min-h-[24rem] flex" style="transition-delay:<?= $i*110 ?>ms">
+      <div class="reveal-zoom group card-lift relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl min-h-[26rem] flex" style="transition-delay:<?= $i*110 ?>ms">
         <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('<?= e($c[3]) ?>')"></div>
         <div class="absolute inset-0 bg-gradient-to-t <?= $c[4] ?>"></div>
         <div class="relative p-8 flex flex-col justify-end text-white">
-          <span class="grid place-items-center w-16 h-16 rounded-2xl glass mb-6 group-hover:scale-110 transition shadow-xl group-hover:shadow-2xl"><i data-lucide="<?= $c[2] ?>" class="w-8 h-8"></i></span>
+          <span class="grid place-items-center w-16 h-16 rounded-2xl glass mb-6 group-hover:scale-110 group-hover:rotate-6 transition shadow-xl group-hover:shadow-2xl"><i data-lucide="<?= $c[2] ?>" class="w-8 h-8"></i></span>
           <h3 class="text-2xl font-bold"><?= e($c[0]) ?></h3>
           <p class="mt-3 text-sm text-white/90 leading-relaxed"><?= e($c[1]) ?></p>
           <a href="<?= url('donate-cash.php') ?>" class="btn-press mt-6 inline-flex items-center gap-2 text-sm font-semibold bg-white text-slate-900 px-6 py-3 rounded-xl w-max hover:bg-white/90 shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300">Support <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
@@ -208,7 +208,7 @@ require __DIR__ . '/includes/header.php';
 <!-- CTA -->
 <section class="py-24 sm:py-32 relative overflow-hidden">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="reveal-zoom rounded-[2.5rem] bg-gradient-to-br from-coral-600 via-coral-700 to-brand-700 animate-gradient-xy text-white text-center px-8 py-20 shadow-2xl shadow-coral-500/30">
+    <div class="reveal-zoom rounded-[2.5rem] bg-gradient-to-br from-coral-600 via-rose-600 to-water-600 animate-gradient-xy text-white text-center px-8 py-20 shadow-2xl shadow-coral-500/30">
       <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Every meal counts. So does every <span class="text-coral-200">shilling</span>.</h2>
       <p class="mt-5 text-lg text-coral-100 max-w-xl mx-auto leading-relaxed">Support our logistics and reach more children with a cash gift via M-Pesa or PayPal.</p>
       <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">

@@ -4,21 +4,21 @@ $page = 'donate-cash';
 $pageTitle = 'Donate Cash';
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="pt-28 pb-10 bg-gradient-to-br from-brand-600 via-brand-700 to-coral-600 animate-gradient-x text-white relative overflow-hidden">
+<section class="pt-28 pb-10 bg-gradient-to-br from-gold-600 via-brand-600 to-water-600 animate-gradient-x text-white relative overflow-hidden">
   <div class="absolute inset-0 overflow-hidden pointer-events-none">
     <div class="absolute top-10 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-float"></div>
     <div class="absolute bottom-10 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
   </div>
   <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative">
-    <h1 class="up d1 text-3xl sm:text-4xl font-extrabold">Make a <span class="text-brand-200">cash donation</span></h1>
-    <p class="up d2 mt-3 text-brand-100">Fuel our pickups and reach more children. Give via M-Pesa or PayPal — fast and secure.</p>
+    <h1 class="up d1 text-3xl sm:text-4xl font-extrabold">Make a <span class="text-gold-200">cash donation</span></h1>
+    <p class="up d2 mt-3 text-gold-100">Fuel our pickups and reach more children. Give via M-Pesa or PayPal — fast and secure.</p>
   </div>
 </section>
 
 <section class="py-12 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-    <div class="absolute top-20 right-20 w-72 h-72 bg-brand-100/30 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-20 left-20 w-64 h-64 bg-brand-100/30 rounded-full blur-3xl"></div>
+    <div class="absolute top-20 right-20 w-72 h-72 bg-gold-100/30 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 left-20 w-64 h-64 bg-water-100/30 rounded-full blur-3xl"></div>
   </div>
   <div class="max-w-2xl mx-auto px-4 sm:px-6 relative" x-data="{tab:'mpesa', amount:'1', waiting:false, checkoutId:null, checking:true, success:false}">
     <!-- Amount -->
@@ -26,7 +26,7 @@ require __DIR__ . '/includes/header.php';
       <label class="block text-sm font-semibold text-slate-700 mb-2">Enter amount you want to donate <span class="text-rose-500">*</span></label>
       <div class="relative">
         <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">KES</span>
-        <input type="number" min="10" x-model="amount" placeholder="e.g. 500" class="w-full rounded-xl border-slate-300 border pl-14 pr-4 py-3 text-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-sky-500/20">
+        <input type="number" min="10" x-model="amount" placeholder="e.g. 500" class="w-full rounded-xl border-slate-300 border pl-14 pr-4 py-3 text-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-gold-500/20">
       </div>
       <!-- <div class="mt-3 flex flex-wrap gap-2">
         <span class="text-xs text-slate-400 self-center">Suggestions:</span>

@@ -17,7 +17,7 @@ try {
 
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="pt-28 pb-10 bg-gradient-to-br from-brand-600 via-brand-700 to-coral-600 animate-gradient-x text-white relative overflow-hidden">
+<section class="pt-28 pb-10 bg-gradient-to-br from-brand-600 via-water-600 to-coral-600 animate-gradient-x text-white relative overflow-hidden">
   <div class="absolute inset-0 overflow-hidden pointer-events-none">
     <div class="absolute top-10 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-float"></div>
     <div class="absolute bottom-10 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>

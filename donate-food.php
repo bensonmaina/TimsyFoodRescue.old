@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="pt-28 pb-10 bg-gradient-to-br from-coral-600 via-coral-700 to-brand-600 animate-gradient-x text-white relative overflow-hidden">
+<section class="pt-28 pb-10 bg-gradient-to-br from-coral-600 via-coral-700 to-rose-600 animate-gradient-x text-white relative overflow-hidden">
   <div class="absolute inset-0 overflow-hidden pointer-events-none">
     <div class="absolute top-10 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-float"></div>
     <div class="absolute bottom-10 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
@@ -51,7 +51,7 @@ require __DIR__ . '/includes/header.php';
 <section class="py-12 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-20 right-20 w-72 h-72 bg-coral-100/30 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-20 left-20 w-64 h-64 bg-brand-100/30 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 left-20 w-64 h-64 bg-rose-100/30 rounded-full blur-3xl"></div>
   </div>
   <div class="max-w-3xl mx-auto px-4 sm:px-6 relative">
     <?php if (isset($_GET['success'])): ?>
@@ -67,30 +67,30 @@ require __DIR__ . '/includes/header.php';
         <div class="grid sm:grid-cols-2 gap-5">
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">Your name <span class="text-rose-500">*</span></label>
-            <input name="donor_name" value="<?= e($old['donor_name'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-orange-500/20" placeholder="e.g. Mary Wanjiku">
+            <input name="donor_name" value="<?= e($old['donor_name'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-coral-500 focus:border-coral-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-coral-500/20" placeholder="e.g. Mary Wanjiku">
             <?php if(isset($errors['donor_name'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['donor_name'] ?></p><?php endif; ?>
           </div>
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">Phone number <span class="text-rose-500">*</span></label>
-            <input name="phone" value="<?= e($old['phone'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-orange-500/20" placeholder="0712 345 678">
+            <input name="phone" value="<?= e($old['phone'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-coral-500 focus:border-coral-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-coral-500/20" placeholder="0712 345 678">
             <?php if(isset($errors['phone'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['phone'] ?></p><?php endif; ?>
           </div>
         </div>
         <div class="grid sm:grid-cols-2 gap-5">
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">What do you want to donate? <span class="text-rose-500">*</span></label>
-            <input name="food_type" value="<?= e($old['food_type'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-orange-500/20" placeholder="e.g. Cooked rice, bread, vegetables">
+            <input name="food_type" value="<?= e($old['food_type'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-coral-500 focus:border-coral-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-coral-500/20" placeholder="e.g. Cooked rice, bread, vegetables">
             <?php if(isset($errors['food_type'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['food_type'] ?></p><?php endif; ?>
           </div>
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">Approx. quantity <span class="text-rose-500">*</span></label>
-            <input name="quantity" value="<?= e($old['quantity'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-orange-500/20" placeholder="e.g. 30 servings / 10 kg">
+            <input name="quantity" value="<?= e($old['quantity'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-coral-500 focus:border-coral-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-coral-500/20" placeholder="e.g. 30 servings / 10 kg">
             <?php if(isset($errors['quantity'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['quantity'] ?></p><?php endif; ?>
           </div>
         </div>
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">County <span class="text-rose-500">*</span></label>
-          <select name="county" class="w-full rounded-xl border-slate-300 border px-4 py-3 bg-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-orange-500/20">
+          <select name="county" class="w-full rounded-xl border-slate-300 border px-4 py-3 bg-white focus:ring-2 focus:ring-coral-500 focus:border-coral-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-coral-500/20">
             <option value="">Select county</option>
             <?php foreach (ke_counties() as $c): ?>
               <option <?= (($old['county'] ?? '')===$c)?'selected':'' ?>><?= e($c) ?></option>
@@ -100,12 +100,12 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">Pickup location / address <span class="text-rose-500">*</span></label>
-          <input name="location" value="<?= e($old['location'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-orange-500/20" placeholder="e.g. Westlands, near Sarit Centre">
+          <input name="location" value="<?= e($old['location'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-coral-500 focus:border-coral-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-coral-500/20" placeholder="e.g. Westlands, near Sarit Centre">
           <?php if(isset($errors['location'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['location'] ?></p><?php endif; ?>
         </div>
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">Anything else? (optional)</label>
-          <textarea name="description" rows="3" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-orange-500/20" placeholder="Packaging, special handling, etc."><?= e($old['description'] ?? '') ?></textarea>
+          <textarea name="description" rows="3" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-coral-500 focus:border-coral-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-coral-500/20" placeholder="Packaging, special handling, etc."><?= e($old['description'] ?? '') ?></textarea>
         </div>
         <button class="btn-press w-full bg-gradient-to-r from-coral-600 to-coral-700 hover:from-coral-700 hover:to-coral-800 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-coral-500/30 hover:shadow-xl hover:shadow-coral-500/40 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2">
           <i data-lucide="send" class="w-5 h-5"></i> Submit food donation
