@@ -38,84 +38,94 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="pt-28 pb-10 bg-gradient-to-br from-brand-600 via-water-600 to-coral-600 animate-gradient-x text-white relative overflow-hidden">
+<section class="pt-24 pb-8 sm:pt-28 sm:pb-10 bg-gradient-to-br from-brand-600 via-water-600 to-coral-600 animate-gradient-x text-white relative overflow-hidden">
   <div class="absolute inset-0 overflow-hidden pointer-events-none">
     <div class="absolute top-10 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-float"></div>
     <div class="absolute bottom-10 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
   </div>
+  <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
   <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative">
-    <h1 class="up d1 text-3xl sm:text-4xl font-extrabold">Register your <span class="text-brand-200">children's rescue home</span></h1>
-    <p class="up d2 mt-3 text-brand-100">Join our verified network to receive rescued food. We verify every home before it goes live.</p>
+    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold mb-3 sm:mb-4">
+      <i data-lucide="home" class="w-4 h-4"></i> Register a rescue home
+    </div>
+    <h1 class="up d1 text-2xl sm:text-3xl lg:text-4xl font-extrabold">Register your <span class="text-brand-200">children's rescue home</span></h1>
+    <p class="up d2 mt-2 sm:mt-3 text-sm sm:text-base text-brand-100">Join our verified network to receive rescued food. We verify every home before it goes live.</p>
+    <div class="up d3 mt-4 sm:mt-6 flex items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-white/80 flex-wrap">
+      <span class="flex items-center gap-1"><i data-lucide="shield-check" class="w-4 h-4"></i> Free verification</span>
+      <span class="flex items-center gap-1"><i data-lucide="truck" class="w-4 h-4"></i> Regular deliveries</span>
+      <span class="flex items-center gap-1"><i data-lucide="heart" class="w-4 h-4"></i> Help children</span>
+    </div>
   </div>
 </section>
 
-<section class="py-12 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
+<section class="py-8 sm:py-12 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-    <div class="absolute top-20 right-20 w-72 h-72 bg-water-100/30 rounded-full blur-3xl"></div>
+    <div class="absolute top-20 right-20 w-72 h-72 bg-water-100/30 rounded-full blur-3xl animate-float"></div>
     <div class="absolute bottom-20 left-20 w-64 h-64 bg-brand-100/30 rounded-full blur-3xl"></div>
   </div>
+  <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(circle at 1px 1px, #0f172a 1px, transparent 0); background-size: 50px 50px;"></div>
   <div class="max-w-3xl mx-auto px-4 sm:px-6 relative">
     <?php if (isset($_GET['success'])): ?>
-      <div class="reveal-zoom glass-card rounded-3xl shadow-lg border border-orange-200 p-10 text-center">
+      <div class="reveal-zoom glass-card rounded-3xl shadow-lg border border-orange-200 p-6 sm:p-10 text-center">
         <div class="grid place-items-center w-16 h-16 rounded-full bg-gradient-to-br from-coral-400 to-coral-600 text-white mx-auto shadow-lg shadow-coral-500/30 animate-bounce-slow"><i data-lucide="clock" class="w-8 h-8"></i></div>
-        <h2 class="mt-5 text-2xl font-bold text-slate-900">Submitted for verification</h2>
-        <p class="mt-2 text-slate-600">Thank you. Our team will review your details and reach out via phone or WhatsApp to complete verification.</p>
-        <a href="<?= url('index.php') ?>" class="mt-6 inline-flex items-center gap-2 bg-gradient-to-r from-coral-600 to-coral-700 hover:from-coral-700 hover:to-coral-800 text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-coral-500/30 hover:shadow-xl hover:shadow-coral-500/40 transition-all duration-300 hover:scale-105">Back to home</a>
+        <h2 class="mt-4 sm:mt-5 text-xl sm:text-2xl font-bold text-slate-900">Submitted for verification</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600">Thank you. Our team will review your details and reach out via phone or WhatsApp to complete verification.</p>
+        <a href="<?= url('index.php') ?>" class="mt-4 sm:mt-6 inline-flex items-center gap-2 bg-gradient-to-r from-coral-600 to-coral-700 hover:from-coral-700 hover:to-coral-800 text-white font-semibold px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-lg shadow-coral-500/30 hover:shadow-xl hover:shadow-coral-500/40 transition-all duration-300 hover:scale-105">Back to home</a>
       </div>
     <?php else: ?>
-      <form method="post" class="reveal-zoom glass-card rounded-3xl shadow-lg border border-white/60 p-6 sm:p-9 space-y-5">
+      <form method="post" class="reveal-zoom glass-card rounded-3xl shadow-lg border border-white/60 p-5 sm:p-6 lg:p-9 space-y-4 sm:space-y-5">
         <?= csrf_field() ?>
-        <div class="grid sm:grid-cols-2 gap-5">
+        <div class="grid sm:grid-cols-2 gap-4 sm:gap-5">
           <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Home / organisation name <span class="text-rose-500">*</span></label>
-            <input name="home_name" value="<?= e($old['home_name'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20" placeholder="e.g. Hope Children Home">
-            <?php if(isset($errors['home_name'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['home_name'] ?></p><?php endif; ?>
+            <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1 sm:mb-1.5">Home / organisation name <span class="text-rose-500">*</span></label>
+            <input name="home_name" value="<?= e($old['home_name'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-3 sm:px-4 py-2.5 sm:py-3 focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20" placeholder="e.g. Hope Children Home">
+            <?php if(isset($errors['home_name'])): ?><p class="text-rose-600 text-xs sm:text-sm mt-1"><?= $errors['home_name'] ?></p><?php endif; ?>
           </div>
           <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Contact person <span class="text-rose-500">*</span></label>
-            <input name="contact_person" value="<?= e($old['contact_person'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20" placeholder="Full name">
-            <?php if(isset($errors['contact_person'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['contact_person'] ?></p><?php endif; ?>
+            <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1 sm:mb-1.5">Contact person <span class="text-rose-500">*</span></label>
+            <input name="contact_person" value="<?= e($old['contact_person'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-3 sm:px-4 py-2.5 sm:py-3 focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20" placeholder="Full name">
+            <?php if(isset($errors['contact_person'])): ?><p class="text-rose-600 text-xs sm:text-sm mt-1"><?= $errors['contact_person'] ?></p><?php endif; ?>
           </div>
         </div>
-        <div class="grid sm:grid-cols-2 gap-5">
+        <div class="grid sm:grid-cols-2 gap-4 sm:gap-5">
           <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Phone number <span class="text-rose-500">*</span></label>
-            <input name="phone" value="<?= e($old['phone'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20" placeholder="0712 345 678">
-            <?php if(isset($errors['phone'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['phone'] ?></p><?php endif; ?>
+            <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1 sm:mb-1.5">Phone number <span class="text-rose-500">*</span></label>
+            <input name="phone" value="<?= e($old['phone'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-3 sm:px-4 py-2.5 sm:py-3 focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20" placeholder="0712 345 678">
+            <?php if(isset($errors['phone'])): ?><p class="text-rose-600 text-xs sm:text-sm mt-1"><?= $errors['phone'] ?></p><?php endif; ?>
           </div>
           <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1.5">WhatsApp number (optional)</label>
-            <input name="whatsapp" value="<?= e($old['whatsapp'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20" placeholder="Same as phone if blank">
+            <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1 sm:mb-1.5">WhatsApp number (optional)</label>
+            <input name="whatsapp" value="<?= e($old['whatsapp'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-3 sm:px-4 py-2.5 sm:py-3 focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20" placeholder="Same as phone if blank">
           </div>
         </div>
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1.5">Children supported</label>
-          <input type="number" min="0" name="children_count" value="<?= e($old['children_count'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20" placeholder="e.g. 40">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1 sm:mb-1.5">Children supported</label>
+          <input type="number" min="0" name="children_count" value="<?= e($old['children_count'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-3 sm:px-4 py-2.5 sm:py-3 focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20" placeholder="e.g. 40">
         </div>
-        <div class="grid sm:grid-cols-2 gap-5">
+        <div class="grid sm:grid-cols-2 gap-4 sm:gap-5">
           <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1.5">County <span class="text-rose-500">*</span></label>
-            <select name="county" class="w-full rounded-xl border-slate-300 border px-4 py-3 bg-white focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20">
+            <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1 sm:mb-1.5">County <span class="text-rose-500">*</span></label>
+            <select name="county" class="w-full rounded-xl border-slate-300 border px-3 sm:px-4 py-2.5 sm:py-3 bg-white focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20">
               <option value="">Select county</option>
               <?php foreach (ke_counties() as $c): ?>
                 <option <?= (($old['county'] ?? '')===$c)?'selected':'' ?>><?= e($c) ?></option>
               <?php endforeach; ?>
             </select>
-            <?php if(isset($errors['county'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['county'] ?></p><?php endif; ?>
+            <?php if(isset($errors['county'])): ?><p class="text-rose-600 text-xs sm:text-sm mt-1"><?= $errors['county'] ?></p><?php endif; ?>
           </div>
           <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Registration / certificate no. (optional)</label>
-            <input name="registration_no" value="<?= e($old['registration_no'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20" placeholder="Helps us verify faster">
+            <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1 sm:mb-1.5">Registration / certificate no. (optional)</label>
+            <input name="registration_no" value="<?= e($old['registration_no'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-3 sm:px-4 py-2.5 sm:py-3 focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20" placeholder="Helps us verify faster">
           </div>
         </div>
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1.5">Physical location <span class="text-rose-500">*</span></label>
-          <input name="location" value="<?= e($old['location'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20" placeholder="e.g. Kasarani, Nairobi">
-          <?php if(isset($errors['location'])): ?><p class="text-rose-600 text-sm mt-1"><?= $errors['location'] ?></p><?php endif; ?>
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1 sm:mb-1.5">Physical location <span class="text-rose-500">*</span></label>
+          <input name="location" value="<?= e($old['location'] ?? '') ?>" class="w-full rounded-xl border-slate-300 border px-3 sm:px-4 py-2.5 sm:py-3 focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20" placeholder="e.g. Kasarani, Nairobi">
+          <?php if(isset($errors['location'])): ?><p class="text-rose-600 text-xs sm:text-sm mt-1"><?= $errors['location'] ?></p><?php endif; ?>
         </div>
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1.5">About your home</label>
-          <textarea name="description" rows="3" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20" placeholder="Tell us about the children you serve and your needs."><?= e($old['description'] ?? '') ?></textarea>
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1 sm:mb-1.5">About your home</label>
+          <textarea name="description" rows="3" class="w-full rounded-xl border-slate-300 border px-3 sm:px-4 py-2.5 sm:py-3 focus:ring-2 focus:ring-water-500 focus:border-water-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-water-500/20" placeholder="Tell us about the children you serve and your needs."><?= e($old['description'] ?? '') ?></textarea>
         </div>
         <button class="btn-press w-full bg-gradient-to-r from-coral-600 to-coral-700 hover:from-coral-700 hover:to-coral-800 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-coral-500/30 hover:shadow-xl hover:shadow-coral-500/40 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2">
           <i data-lucide="shield-check" class="w-5 h-5"></i> Submit for verification
