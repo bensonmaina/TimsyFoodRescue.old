@@ -30,8 +30,8 @@ define('MPESA_SHORTCODE', '4115293');             // Paybill / Till (sandbox tes
 define('MPESA_PASSKEY', '76b6d66d29fb05777599f5d18f5fb675c1970e8ae2c3c9b4884a85043efddb41');
 define('MPESA_CALLBACK_URL', 'https://6eb4-102-219-210-222.ngrok-free.app/TimsyFoodRescue/api/mpesa-callback.php');
 // Manual fallback (always works without API keys)
-define('MPESA_PAYBILL', '400200');
-define('MPESA_ACCOUNT', 'TIMSY');
+define('MPESA_PAYBILL', '4115392');
+define('MPESA_ACCOUNT', 'TIMSY TOUCH');
 
 // ---------- PayPal ----------
 // Get from https://developer.paypal.com

@@ -20,7 +20,7 @@ require __DIR__ . '/includes/header.php';
     <div class="absolute top-20 right-20 w-72 h-72 bg-sky-100/30 rounded-full blur-3xl"></div>
     <div class="absolute bottom-20 left-20 w-64 h-64 bg-brand-100/30 rounded-full blur-3xl"></div>
   </div>
-  <div class="max-w-2xl mx-auto px-4 sm:px-6 relative" x-data="{tab:'mpesa', amount:'1', waiting:false, checkoutId:null}">
+  <div class="max-w-2xl mx-auto px-4 sm:px-6 relative" x-data="{tab:'mpesa', amount:'1', waiting:false, checkoutId:null, checking:true, success:false}">
     <!-- Amount -->
     <div class="reveal-zoom glass-card rounded-3xl shadow-lg border border-white/60 p-6 sm:p-8">
       <label class="block text-sm font-semibold text-slate-700 mb-2">Enter amount you want to donate <span class="text-rose-500">*</span></label>
@@ -57,15 +57,24 @@ require __DIR__ . '/includes/header.php';
         <button id="mp_btn" type="button" class="w-full bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-700 hover:to-sky-800 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-sky-500/30 hover:shadow-xl hover:shadow-sky-500/40 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2">
           <i data-lucide="smartphone" class="w-5 h-5"></i> <span x-text="amount ? ('Pay KES ' + amount + ' via M-Pesa') : 'Pay via M-Pesa'"></span>
         </button>
-        <div id="mp_waiting" x-show="waiting" x-cloak class="mt-4 glass bg-sky-50/80 border border-sky-200 rounded-xl p-4 text-center animate-pulse-slow">
-          <div class="flex items-center justify-center gap-3">
+        <div id="mp_waiting" x-show="waiting" x-cloak class="mt-4 glass bg-sky-50/80 border border-sky-200 rounded-xl p-4 text-center">
+          <div x-show="checking" class="flex items-center justify-center gap-3">
             <svg class="animate-spin h-5 w-5 text-sky-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
-            <span class="text-sky-700 font-medium">Waiting for payment confirmation...</span>
+            <span class="text-sky-700 font-medium">Checking payment status...</span>
           </div>
-          <p class="text-xs text-sky-600 mt-2">Check your phone and enter your M-Pesa PIN to complete the payment.</p>
+          <div x-show="success" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-90" x-transition:enter-end="opacity-100 scale-100">
+            <div class="grid place-items-center w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 mx-auto mb-3 shadow-lg shadow-emerald-500/30">
+              <svg class="w-6 h-6 text-white animate-bounce-slow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+            <p class="text-emerald-700 font-semibold">Payment successful!</p>
+            <p class="text-xs text-emerald-600 mt-1">Thank you for your donation.</p>
+          </div>
+          <p x-show="checking" class="text-xs text-sky-600 mt-2">Check your phone and enter your M-Pesa PIN to complete the payment.</p>
         </div>
         <p id="mp_msg" class="text-sm text-center"></p>
         <p class="text-xs text-slate-400 text-center">You'll receive an STK push prompt on your phone. Enter your M-Pesa PIN to complete.</p>
@@ -167,10 +176,14 @@ function startPolling(checkoutId) {
       
       if (data.status === 'completed') {
         clearInterval(pollInterval);
-        alpineData.waiting = false;
-        msg.className = 'text-sm text-center text-emerald-600 font-semibold';
-        msg.textContent = 'Payment successful! Thank you for your donation.';
-        // Optionally redirect or show success
+        // Show success animation using Alpine.js state
+        alpineData.checking = false;
+        alpineData.success = true;
+        
+        // Redirect after 2 seconds
+        setTimeout(() => {
+          window.location.href = BASE + '/index.php';
+        }, 2000);
       } else if (data.status === 'failed') {
         clearInterval(pollInterval);
         alpineData.waiting = false;
