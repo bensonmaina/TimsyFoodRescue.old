@@ -8,41 +8,65 @@ require __DIR__ . '/includes/header.php';
   <div class="absolute inset-0 overflow-hidden pointer-events-none">
     <div class="absolute top-10 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-float"></div>
     <div class="absolute bottom-10 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-white/5 rounded-full blur-2xl"></div>
   </div>
+  <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
   <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative">
+    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 text-sm font-semibold mb-4">
+      <i data-lucide="banknote" class="w-4 h-4"></i> Cash donation
+    </div>
     <h1 class="up d1 text-3xl sm:text-4xl font-extrabold">Make a <span class="text-gold-200">cash donation</span></h1>
     <p class="up d2 mt-3 text-gold-100">Fuel our pickups and reach more children. Give via M-Pesa or PayPal — fast and secure.</p>
+    <div class="up d3 mt-6 flex items-center justify-center gap-6 text-sm text-white/80">
+      <span class="flex items-center gap-1"><i data-lucide="shield-check" class="w-4 h-4"></i> Secure</span>
+      <span class="flex items-center gap-1"><i data-lucide="zap" class="w-4 h-4"></i> Instant</span>
+      <span class="flex items-center gap-1"><i data-lucide="heart" class="w-4 h-4"></i> Impactful</span>
+    </div>
   </div>
 </section>
 
 <section class="py-12 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-    <div class="absolute top-20 right-20 w-72 h-72 bg-gold-100/30 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-20 left-20 w-64 h-64 bg-water-100/30 rounded-full blur-3xl"></div>
+    <div class="absolute top-20 right-20 w-72 h-72 bg-gold-100/30 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute bottom-20 left-20 w-64 h-64 bg-water-100/30 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
   </div>
+  <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(circle at 1px 1px, #0f172a 1px, transparent 0); background-size: 50px 50px;"></div>
   <div class="max-w-2xl mx-auto px-4 sm:px-6 relative" x-data="{tab:'mpesa', amount:'1', waiting:false, checkoutId:null, checking:true, success:false}">
     <!-- Amount -->
-    <div class="reveal-zoom glass-card rounded-3xl shadow-lg border border-white/60 p-6 sm:p-8">
-      <label class="block text-sm font-semibold text-slate-700 mb-2">Enter amount you want to donate <span class="text-rose-500">*</span></label>
+    <div class="reveal-zoom glass-card rounded-3xl shadow-lg border border-white/60 p-6 sm:p-8 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gold-500/5 to-water-500/5 rounded-full blur-2xl"></div>
       <div class="relative">
-        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">KES</span>
-        <input type="number" min="10" x-model="amount" placeholder="e.g. 500" class="w-full rounded-xl border-slate-300 border pl-14 pr-4 py-3 text-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-gold-500/20">
-      </div>
-      <!-- <div class="mt-3 flex flex-wrap gap-2">
-        <span class="text-xs text-slate-400 self-center">Suggestions:</span>
-        <template x-for="amt in [200,500,1000,2000]" :key="amt">
-          <button type="button" @click="amount=amt"
-            :class="amount==amt ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-slate-600 border-slate-200 hover:border-brand-400'"
-            class="border rounded-lg px-3 py-1.5 text-sm font-semibold transition" x-text="amt"></button>
-        </template>
-      </div> -->
+        <div class="flex items-center gap-3 mb-6">
+          <div class="grid place-items-center w-12 h-12 rounded-xl bg-gradient-to-br from-gold-500 to-brand-500 text-white shadow-lg">
+            <i data-lucide="banknote" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">Donation amount</h3>
+            <p class="text-sm text-slate-500">Choose how much to give</p>
+          </div>
+        </div>
+        <label class="block text-sm font-semibold text-slate-700 mb-2">Enter amount you want to donate <span class="text-rose-500">*</span></label>
+        <div class="relative">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">KES</span>
+          <input type="number" min="10" x-model="amount" placeholder="e.g. 500" class="w-full rounded-xl border-slate-300 border pl-14 pr-4 py-3 text-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-gold-500/20">
+        </div>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <span class="text-xs text-slate-400 self-center">Quick amounts:</span>
+          <template x-for="amt in [200,500,1000,2000]" :key="amt">
+            <button type="button" @click="amount=amt"
+              :class="amount==amt ? 'bg-gradient-to-r from-gold-500 to-brand-500 text-white border-transparent' : 'bg-white text-slate-600 border-slate-200 hover:border-gold-400'"
+              class="border rounded-lg px-3 py-1.5 text-sm font-semibold transition hover:scale-105 transform duration-200" x-text="amt"></button>
+          </template>
+        </div>
 
-      <!-- Tabs -->
-      <div class="mt-7 grid grid-cols-3 bg-slate-100 rounded-xl p-1 text-sm font-semibold">
-        <button @click="tab='mpesa'"  :class="tab==='mpesa'  ? 'bg-white shadow-lg text-brand-700' : 'text-slate-500 hover:text-slate-700'" class="py-2.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-1.5 hover:bg-white/50"><i data-lucide="smartphone" class="w-4 h-4"></i> M-Pesa</button>
-        <button @click="tab='paypal'" :class="tab==='paypal' ? 'bg-white shadow-lg text-brand-700' : 'text-slate-500 hover:text-slate-700'" class="py-2.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-1.5 hover:bg-white/50"><i data-lucide="globe" class="w-4 h-4"></i> PayPal</button>
-        <button @click="tab='manual'" :class="tab==='manual' ? 'bg-white shadow-lg text-brand-700' : 'text-slate-500 hover:text-slate-700'" class="py-2.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-1.5 hover:bg-white/50"><i data-lucide="building-2" class="w-4 h-4"></i> Paybill</button>
+        <!-- Tabs -->
+        <div class="mt-7 grid grid-cols-3 bg-slate-100 rounded-xl p-1 text-sm font-semibold">
+          <button @click="tab='mpesa'"  :class="tab==='mpesa'  ? 'bg-white shadow-lg text-brand-700' : 'text-slate-500 hover:text-slate-700'" class="py-2.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-1.5 hover:bg-white/50"><i data-lucide="smartphone" class="w-4 h-4"></i> M-Pesa</button>
+          <button @click="tab='paypal'" :class="tab==='paypal' ? 'bg-white shadow-lg text-brand-700' : 'text-slate-500 hover:text-slate-700'" class="py-2.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-1.5 hover:bg-white/50"><i data-lucide="globe" class="w-4 h-4"></i> PayPal</button>
+          <button @click="tab='manual'" :class="tab==='manual' ? 'bg-white shadow-lg text-brand-700' : 'text-slate-500 hover:text-slate-700'" class="py-2.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-1.5 hover:bg-white/50"><i data-lucide="building-2" class="w-4 h-4"></i> Paybill</button>
+        </div>
       </div>
+    </div>
 
       <!-- M-PESA -->
       <div x-show="tab==='mpesa'" class="mt-6 space-y-4">
