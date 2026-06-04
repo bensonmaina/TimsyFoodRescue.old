@@ -28,47 +28,48 @@ $places = ['Nairobi','Mombasa','Kisumu','Nakuru','Eldoret','Thika','Machakos','N
 require __DIR__ . '/includes/header.php';
 ?>
 <!-- HERO -->
-<section class="relative min-h-[85vh] flex items-center overflow-hidden">
-  <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2000&q=80"
-       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=2000&q=80'"
-       alt="Food donation in Kenya" class="absolute inset-0 w-full h-full object-cover object-center hero-z">
-  <!-- Animated gradient overlays -->
-  <div class="absolute inset-0 bg-gradient-to-r from-coral-950/95 via-coral-900/80 to-water-900/70 animate-gradient-x"></div>
-  <div class="absolute inset-0 bg-gradient-to-t from-coral-950/80 via-transparent to-brand-900/50"></div>
-  <div class="absolute inset-0 bg-gradient-to-br from-rose-900/20 via-transparent to-water-900/20"></div>
-  <!-- Floating particles effect -->
-  <div class="absolute inset-0 overflow-hidden pointer-events-none">
-    <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-coral-500/15 rounded-full blur-3xl animate-float"></div>
-    <div class="absolute bottom-1/3 right-1/4 w-96 h-96 bg-water-500/15 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
-    <div class="absolute top-1/2 right-1/3 w-48 h-48 bg-rose-500/15 rounded-full blur-3xl animate-float" style="animation-delay: 4s"></div>
-    <div class="absolute top-1/3 right-1/2 w-32 h-32 bg-gold-500/10 rounded-full blur-2xl animate-float" style="animation-delay: 3s"></div>
-    <div class="absolute bottom-1/4 left-1/3 w-40 h-40 bg-brand-500/10 rounded-full blur-2xl animate-float" style="animation-delay: 5s"></div>
-  </div>
-  <!-- Decorative grid pattern -->
-  <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0); background-size: 40px 40px;"></div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 w-full">
-    <div class="max-w-2xl">
-      <span class="up d1 inline-flex items-center gap-2 glass text-coral-200 text-xs font-semibold px-4 py-2 rounded-full shadow-lg shadow-coral-500/20 hover:shadow-coral-500/30 transition-all duration-300">
-        <i data-lucide="map-pin" class="w-4 h-4"></i> Proudly serving children across Kenya
+<section class="relative min-h-[90vh] flex items-center overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=2000&q=80"
+       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=2000&q=80'"
+       alt="Kenyan children" class="absolute inset-0 w-full h-full object-cover object-center">
+  <div class="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/60 to-slate-900/40"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-slate-900/30"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-28 pb-20 w-full">
+    <div class="max-w-3xl">
+      <span class="up d1 inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-white/90 text-xs font-semibold px-4 py-2 rounded-full border border-white/20">
+        <i data-lucide="map-pin" class="w-4 h-4"></i> Serving children across Kenya
       </span>
-      <h1 class="up d2 text-glow mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] tracking-tight">
-        Feed a child.<br><span class="gradient-text">Change a life</span> in Kenya.
+      <h1 class="up d2 mt-6 text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-[1.1] tracking-tight">
+        Every child<br>deserves a <span class="text-brand-400">chance</span>
       </h1>
-      <p class="up d3 text-glow mt-5 text-base sm:text-lg text-slate-100 leading-relaxed max-w-xl">
-        Got food to share? Tell us what you have, your area and phone number &mdash; we do the rest.
-        We also run campaigns for <strong class="text-white">sanitary towels and clean water</strong>.
+      <p class="up d3 mt-6 text-lg sm:text-xl text-white/80 leading-relaxed max-w-xl">
+        We connect surplus food, clothes, school supplies, and cash donations with children's homes across Kenya. Your contribution changes lives.
       </p>
-      <div class="up d4 mt-7 flex flex-col sm:flex-row gap-3">
-        <a href="<?= url('donate-food.php') ?>" class="btn-press inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-coral-500 to-coral-600 hover:from-coral-600 hover:to-coral-700 text-white font-semibold px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl shadow-xl shadow-coral-900/40 hover:shadow-2xl hover:shadow-coral-900/50 transition-all duration-300 hover:scale-105">
-          <i data-lucide="utensils" class="w-5 h-5"></i> Donate Food
+      <div class="up d4 mt-8 flex flex-col sm:flex-row gap-4">
+        <a href="<?= url('donate-food.php') ?>" class="btn-press inline-flex items-center justify-center gap-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-8 py-4 rounded-full shadow-xl shadow-brand-900/30 transition-all duration-300 hover:shadow-2xl hover:shadow-brand-900/40 hover:-translate-y-0.5">
+          <i data-lucide="gift" class="w-5 h-5"></i> Donate Items
         </a>
-        <a href="<?= url('donate-cash.php') ?>" class="btn-press inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-semibold px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl shadow-xl shadow-brand-900/40 hover:shadow-2xl hover:shadow-brand-900/50 transition-all duration-300 hover:scale-105">
-          <i data-lucide="heart-handshake" class="w-5 h-5"></i> Give Cash (M-Pesa / PayPal)
+        <a href="<?= url('donate-cash.php') ?>" class="btn-press inline-flex items-center justify-center gap-2.5 bg-white hover:bg-slate-50 text-slate-900 font-semibold px-8 py-4 rounded-full shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-0.5">
+          <i data-lucide="heart" class="w-5 h-5"></i> Give Cash
         </a>
+      </div>
+      <div class="up d5 mt-10 flex items-center gap-8 text-white/60 text-sm">
+        <div class="flex items-center gap-2">
+          <i data-lucide="check-circle" class="w-5 h-5 text-brand-400"></i>
+          <span>Verified homes</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5 text-brand-400"></i>
+          <span>Transparent process</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="truck" class="w-5 h-5 text-brand-400"></i>
+          <span>Free pickup</span>
+        </div>
       </div>
     </div>
   </div>
-  <a href="#how" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70 animate-bounce-slow hidden sm:block hover:text-white transition-colors"><i data-lucide="chevron-down" class="w-8 h-8"></i></a>
+  <a href="#how" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 animate-bounce-slow hidden sm:block hover:text-white transition-colors"><i data-lucide="chevron-down" class="w-8 h-8"></i></a>
 </section>
 
 <!-- HOW IT WORKS -->

@@ -4,23 +4,37 @@ $page = 'donate-cash';
 $pageTitle = 'Donate Cash';
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="pt-24 pb-8 sm:pt-28 sm:pb-10 bg-gradient-to-br from-gold-600 via-brand-600 to-water-600 animate-gradient-x text-white relative overflow-hidden">
-  <div class="absolute inset-0 overflow-hidden pointer-events-none">
-    <div class="absolute top-10 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-float"></div>
-    <div class="absolute bottom-10 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-white/5 rounded-full blur-2xl"></div>
-  </div>
-  <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative">
-    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold mb-3 sm:mb-4">
-      <i data-lucide="banknote" class="w-4 h-4"></i> Cash donation
-    </div>
-    <h1 class="up d1 text-2xl sm:text-3xl lg:text-4xl font-extrabold">Make a <span class="text-gold-200">cash donation</span></h1>
-    <p class="up d2 mt-2 sm:mt-3 text-sm sm:text-base text-gold-100">Fuel our pickups and reach more children. Give via M-Pesa or PayPal — fast and secure.</p>
-    <div class="up d3 mt-4 sm:mt-6 flex items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-white/80 flex-wrap">
-      <span class="flex items-center gap-1"><i data-lucide="shield-check" class="w-4 h-4"></i> Secure</span>
-      <span class="flex items-center gap-1"><i data-lucide="zap" class="w-4 h-4"></i> Instant</span>
-      <span class="flex items-center gap-1"><i data-lucide="heart" class="w-4 h-4"></i> Impactful</span>
+<section class="relative pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=2000&q=80"
+       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=2000&q=80'"
+       alt="Cash donation" class="absolute inset-0 w-full h-full object-cover object-center">
+  <div class="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/70 to-slate-900/50"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-slate-900/30"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
+    <div class="max-w-3xl">
+      <span class="up d1 inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-white/90 text-xs font-semibold px-4 py-2 rounded-full border border-white/20">
+        <i data-lucide="heart" class="w-4 h-4"></i> Give cash
+      </span>
+      <h1 class="up d2 mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.1] tracking-tight">
+        Make a <span class="text-brand-400">cash donation</span>
+      </h1>
+      <p class="up d3 mt-6 text-lg sm:text-xl text-white/80 leading-relaxed max-w-xl">
+        Fuel our pickups and reach more children. Give via M-Pesa or PayPal — fast, secure, and impactful.
+      </p>
+      <div class="up d4 mt-8 flex items-center gap-8 text-white/60 text-sm">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5 text-brand-400"></i>
+          <span>Secure</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="zap" class="w-5 h-5 text-brand-400"></i>
+          <span>Instant</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="heart" class="w-5 h-5 text-brand-400"></i>
+          <span>Impactful</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -89,14 +103,18 @@ require __DIR__ . '/includes/header.php';
             </svg>
             <span class="text-brand-700 font-medium">Checking payment status...</span>
           </div>
-          <div x-show="success" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-90" x-transition:enter-end="opacity-100 scale-100">
-            <div class="grid place-items-center w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 mx-auto mb-3 shadow-lg shadow-emerald-500/30">
-              <svg class="w-6 h-6 text-white animate-bounce-slow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
-              </svg>
+          <div x-show="success" x-transition:enter="transition ease-out duration-500" x-transition:enter-start="opacity-0 scale-75" x-transition:enter-end="opacity-100 scale-100" class="text-center">
+            <div class="relative inline-block mb-4">
+              <div class="absolute inset-0 bg-emerald-400 rounded-full animate-ping opacity-25"></div>
+              <div class="relative grid place-items-center w-20 h-20 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 mx-auto shadow-2xl shadow-emerald-500/40">
+                <svg class="w-10 h-10 text-white" style="animation: tickDraw 0.6s ease-out forwards" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path class="tick-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" style="stroke-dasharray: 24; stroke-dashoffset: 24;"></path>
+                </svg>
+              </div>
             </div>
-            <p class="text-emerald-700 font-semibold">Payment successful!</p>
-            <p class="text-xs text-emerald-600 mt-1">Thank you for your donation.</p>
+            <p class="text-emerald-700 font-bold text-lg">Payment successful!</p>
+            <p class="text-sm text-emerald-600 mt-1">Thank you for your donation.</p>
+            <p class="text-xs text-emerald-500 mt-2">Redirecting to homepage...</p>
           </div>
           <p x-show="checking" class="text-xs text-brand-600 mt-2">Check your phone and enter your M-Pesa PIN to complete the payment.</p>
         </div>

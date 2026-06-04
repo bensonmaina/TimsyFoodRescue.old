@@ -17,14 +17,24 @@ try {
 
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="pt-28 pb-10 bg-gradient-to-br from-brand-600 via-water-600 to-coral-600 animate-gradient-x text-white relative overflow-hidden">
-  <div class="absolute inset-0 overflow-hidden pointer-events-none">
-    <div class="absolute top-10 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-float"></div>
-    <div class="absolute bottom-10 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
-  </div>
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative">
-    <h1 class="up d1 text-3xl sm:text-4xl font-extrabold">Our <span class="text-brand-200">Impact</span></h1>
-    <p class="up d2 mt-3 text-brand-100">See how your donations are making a real difference in children's lives across Kenya.</p>
+<section class="relative pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=2000&q=80"
+       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2000&q=80'"
+       alt="Impact" class="absolute inset-0 w-full h-full object-cover object-center">
+  <div class="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/70 to-slate-900/50"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-slate-900/30"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
+    <div class="max-w-3xl">
+      <span class="up d1 inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-white/90 text-xs font-semibold px-4 py-2 rounded-full border border-white/20">
+        <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Our impact
+      </span>
+      <h1 class="up d2 mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.1] tracking-tight">
+        See the <span class="text-brand-400">difference</span>
+      </h1>
+      <p class="up d3 mt-6 text-lg sm:text-xl text-white/80 leading-relaxed max-w-xl">
+        See how your donations are making a real difference in children's lives across Kenya.
+      </p>
+    </div>
   </div>
 </section>
 

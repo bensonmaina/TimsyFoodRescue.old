@@ -40,23 +40,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="pt-24 pb-8 sm:pt-28 sm:pb-10 bg-gradient-to-br from-coral-600 via-coral-700 to-rose-600 animate-gradient-x text-white relative overflow-hidden">
-  <div class="absolute inset-0 overflow-hidden pointer-events-none">
-    <div class="absolute top-10 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-float"></div>
-    <div class="absolute bottom-10 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-white/5 rounded-full blur-2xl"></div>
-  </div>
-  <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative">
-    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold mb-3 sm:mb-4">
-      <i data-lucide="heart-handshake" class="w-4 h-4"></i> Make a donation
-    </div>
-    <h1 class="up d1 text-2xl sm:text-3xl lg:text-4xl font-extrabold">Donate <span class="text-coral-200">anything</span></h1>
-    <p class="up d2 mt-2 sm:mt-3 text-sm sm:text-base text-coral-100">Food, clothes, school supplies, sanitary towels, books - anything that can help children.</p>
-    <div class="up d3 mt-4 sm:mt-6 flex items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-white/80 flex-wrap">
-      <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i> Quick process</span>
-      <span class="flex items-center gap-1"><i data-lucide="truck" class="w-4 h-4"></i> Free pickup</span>
-      <span class="flex items-center gap-1"><i data-lucide="heart" class="w-4 h-4"></i> Help children</span>
+<section class="relative pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=2000&q=80"
+       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=2000&q=80'"
+       alt="Donation" class="absolute inset-0 w-full h-full object-cover object-center">
+  <div class="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/70 to-slate-900/50"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-slate-900/30"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
+    <div class="max-w-3xl">
+      <span class="up d1 inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-white/90 text-xs font-semibold px-4 py-2 rounded-full border border-white/20">
+        <i data-lucide="gift" class="w-4 h-4"></i> Make a donation
+      </span>
+      <h1 class="up d2 mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.1] tracking-tight">
+        Donate <span class="text-brand-400">anything</span> that helps
+      </h1>
+      <p class="up d3 mt-6 text-lg sm:text-xl text-white/80 leading-relaxed max-w-xl">
+        Food, clothes, school supplies, sanitary towels, books, toys - anything that can help children in Kenya's rescue homes.
+      </p>
+      <div class="up d4 mt-8 flex items-center gap-8 text-white/60 text-sm">
+        <div class="flex items-center gap-2">
+          <i data-lucide="clock" class="w-5 h-5 text-brand-400"></i>
+          <span>Quick process</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="truck" class="w-5 h-5 text-brand-400"></i>
+          <span>Free pickup</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="heart" class="w-5 h-5 text-brand-400"></i>
+          <span>Help children</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>

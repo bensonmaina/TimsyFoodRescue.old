@@ -87,5 +87,8 @@ if (isset($stk['ResponseCode']) && $stk['ResponseCode'] === '0') {
         ->execute([$stk['CheckoutRequestID'] ?? null, $donationId]);
     echo json_encode(['success' => true, 'message' => 'Check your phone and enter your M-Pesa PIN to complete the donation.']);
 } else {
+    // Mark donation as failed when STK push fails
+    $pdo->prepare("UPDATE cash_donations SET status = 'failed' WHERE id = ?")
+        ->execute([$donationId]);
     echo json_encode(['success' => false, 'message' => $stk['errorMessage'] ?? 'M-Pesa request failed. Please use the Paybill option.']);
 }

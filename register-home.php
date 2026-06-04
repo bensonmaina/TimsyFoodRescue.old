@@ -38,22 +38,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="pt-24 pb-8 sm:pt-28 sm:pb-10 bg-gradient-to-br from-brand-600 via-water-600 to-coral-600 animate-gradient-x text-white relative overflow-hidden">
-  <div class="absolute inset-0 overflow-hidden pointer-events-none">
-    <div class="absolute top-10 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-float"></div>
-    <div class="absolute bottom-10 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
-  </div>
-  <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative">
-    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold mb-3 sm:mb-4">
-      <i data-lucide="home" class="w-4 h-4"></i> Register a rescue home
-    </div>
-    <h1 class="up d1 text-2xl sm:text-3xl lg:text-4xl font-extrabold">Register your <span class="text-brand-200">children's rescue home</span></h1>
-    <p class="up d2 mt-2 sm:mt-3 text-sm sm:text-base text-brand-100">Join our verified network to receive rescued food. We verify every home before it goes live.</p>
-    <div class="up d3 mt-4 sm:mt-6 flex items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-white/80 flex-wrap">
-      <span class="flex items-center gap-1"><i data-lucide="shield-check" class="w-4 h-4"></i> Free verification</span>
-      <span class="flex items-center gap-1"><i data-lucide="truck" class="w-4 h-4"></i> Regular deliveries</span>
-      <span class="flex items-center gap-1"><i data-lucide="heart" class="w-4 h-4"></i> Help children</span>
+<section class="relative pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2000&q=80"
+       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=2000&q=80'"
+       alt="Children's home" class="absolute inset-0 w-full h-full object-cover object-center">
+  <div class="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/70 to-slate-900/50"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-slate-900/30"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
+    <div class="max-w-3xl">
+      <span class="up d1 inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-white/90 text-xs font-semibold px-4 py-2 rounded-full border border-white/20">
+        <i data-lucide="home" class="w-4 h-4"></i> Register a rescue home
+      </span>
+      <h1 class="up d2 mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.1] tracking-tight">
+        Register your <span class="text-brand-400">children's home</span>
+      </h1>
+      <p class="up d3 mt-6 text-lg sm:text-xl text-white/80 leading-relaxed max-w-xl">
+        Join our verified network to receive rescued food, clothes, school supplies, and other donations. We verify every home before it goes live.
+      </p>
+      <div class="up d4 mt-8 flex items-center gap-8 text-white/60 text-sm">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5 text-brand-400"></i>
+          <span>Free verification</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="truck" class="w-5 h-5 text-brand-400"></i>
+          <span>Regular deliveries</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="heart" class="w-5 h-5 text-brand-400"></i>
+          <span>Help children</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
