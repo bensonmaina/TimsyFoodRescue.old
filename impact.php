@@ -39,7 +39,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- IMPACT GALLERY -->
-<section class="py-8 sm:py-12 bg-gradient-to-b from-white via-slate-50 to-white relative overflow-hidden">
+<section class="py-6 sm:py-8 bg-gradient-to-b from-white via-slate-50 to-white relative overflow-hidden">
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-20 left-20 w-80 h-80 bg-water-100/20 rounded-full blur-3xl animate-float"></div>
     <div class="absolute bottom-20 right-20 w-72 h-72 bg-rose-100/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
@@ -52,15 +52,15 @@ require __DIR__ . '/includes/header.php';
       <h2 class="mt-4 text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">See our <span class="gradient-text-water">work on the ground</span></h2>
       <p class="mt-4 text-lg text-slate-600">Real photos of our donations making a difference in children's lives across Kenya.</p>
     </div>
-    <div class="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       <!-- Borehole -->
       <div class="reveal-zoom group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl min-h-[28rem]" style="transition-delay:120ms">
-        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('https://images.unsplash.com/photo-1541252260730-0412e8e2108e?auto=format&fit=crop&w=900&q=80')"></div>
+        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=900&q=80')"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent"></div>
         <div class="relative p-6 sm:p-8 flex flex-col justify-end text-white h-full">
           <span class="grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-water-400 to-water-600 mb-4 sm:mb-6 group-hover:scale-110 transition shadow-xl"><i data-lucide="droplets" class="w-7 h-7 sm:w-8 sm:h-8"></i></span>
-          <h3 class="text-xl sm:text-2xl font-bold">Clean Water Projects</h3>
-          <p class="mt-2 sm:mt-3 text-sm text-white/90 leading-relaxed">Boreholes being drilled to provide safe drinking water for schools and children's homes in dry areas.</p>
+          <h3 class="text-xl sm:text-2xl font-bold">Clean Water Delivery</h3>
+          <p class="mt-2 sm:mt-3 text-sm text-white/90 leading-relaxed">Water tankers delivering safe drinking water to schools and children's homes in dry areas.</p>
           <div class="mt-3 sm:mt-4 flex items-center gap-2 text-xs text-white/70">
             <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> Multiple counties</span>
           </div>
@@ -73,7 +73,7 @@ require __DIR__ . '/includes/header.php';
         <div class="relative p-6 sm:p-8 flex flex-col justify-end text-white h-full">
           <span class="grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-rose-400 to-rose-600 mb-4 sm:mb-6 group-hover:scale-110 transition shadow-xl"><i data-lucide="heart" class="w-7 h-7 sm:w-8 sm:h-8"></i></span>
           <h3 class="text-xl sm:text-2xl font-bold">Pads for Girls</h3>
-          <p class="mt-2 sm:mt-3 text-sm text-white/90 leading-relaxed">Distributing sanitary towels (Softcare, Always) to ensure no girl misses school during her period. Dignity for every girl.</p>
+          <p class="mt-2 sm:mt-3 text-sm text-white/90 leading-relaxed">Distributing sanitary towels (Kotex, Always, Softcare) to ensure no girl misses school during her period. Dignity for every girl.</p>
           <div class="mt-3 sm:mt-4 flex items-center gap-2 text-xs text-white/70">
             <span class="flex items-center gap-1"><i data-lucide="users" class="w-3 h-3"></i> 500+ girls supported</span>
           </div>
@@ -81,12 +81,12 @@ require __DIR__ . '/includes/header.php';
       </div>
       <!-- Food Distribution -->
       <div class="reveal-zoom group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl min-h-[28rem]" style="transition-delay:360ms">
-        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=900&q=80')"></div>
+        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80')"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-coral-900/90 via-coral-900/40 to-transparent"></div>
         <div class="relative p-6 sm:p-8 flex flex-col justify-end text-white h-full">
           <span class="grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-coral-400 to-coral-600 mb-4 sm:mb-6 group-hover:scale-110 transition shadow-xl"><i data-lucide="utensils" class="w-7 h-7 sm:w-8 sm:h-8"></i></span>
           <h3 class="text-xl sm:text-2xl font-bold">Food Rescue & Delivery</h3>
-          <p class="mt-2 sm:mt-3 text-sm text-white/90 leading-relaxed">Collecting surplus food from restaurants and events, delivering hot meals to children's homes daily.</p>
+          <p class="mt-2 sm:mt-3 text-sm text-white/90 leading-relaxed">Collecting cereals, grains and surplus food, delivering nutritious meals to children's homes daily.</p>
           <div class="mt-3 sm:mt-4 flex items-center gap-2 text-xs text-white/70">
             <span class="flex items-center gap-1"><i data-lucide="truck" class="w-3 h-3"></i> Daily pickups</span>
           </div>
@@ -136,7 +136,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- VERIFIED HOMES -->
-<section class="py-8 sm:py-12 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
+<section class="py-6 sm:py-8 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-40 right-20 w-80 h-80 bg-green-100/30 rounded-full blur-3xl"></div>
     <div class="absolute bottom-40 left-20 w-72 h-72 bg-brand-100/30 rounded-full blur-3xl"></div>
@@ -169,9 +169,9 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- CTA -->
-<section class="py-8 sm:py-12 relative overflow-hidden">
+<section class="py-6 sm:py-8 relative overflow-hidden">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="reveal-zoom rounded-[2.5rem] bg-gradient-to-br from-brand-600 via-brand-700 to-coral-700 animate-gradient-xy text-white text-center px-8 py-20 shadow-2xl shadow-brand-500/30">
+    <div class="reveal-zoom rounded-[2.5rem] bg-gradient-to-br from-brand-600 via-brand-700 to-coral-700 animate-gradient-xy text-white text-center px-8 py-16 shadow-2xl shadow-brand-500/30">
       <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Be part of the <span class="text-brand-200">impact</span></h2>
       <p class="mt-5 text-lg text-brand-100 max-w-xl mx-auto leading-relaxed">Your donation helps us reach more children and rescue homes across Kenya.</p>
       <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">

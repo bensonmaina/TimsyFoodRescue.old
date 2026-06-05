@@ -5,17 +5,17 @@ $pageTitle = 'Our Campaigns';
 
 // Campaigns data
 $campaigns = [
-    ['Rescue Food','We collect surplus food and deliver hot meals to children\'s homes. Every meal matters.','utensils','https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=900&q=70','from-coral-600/90 to-coral-800/95'],
-    ['Pads for Girls','Sanitary towels so no girl misses school during her period. Dignity for every girl.','heart','https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=70','from-rose-600/90 to-rose-800/95'],
-    ['Clean Water','Safe drinking water for homes and schools in dry areas. Water is life.','droplets','https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=900&q=70','from-water-600/90 to-water-800/95'],
+    ['Rescue Food','We collect surplus food, cereals and grains to deliver hot meals to children\'s homes. Every meal matters.','utensils','https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=70','from-coral-600/90 to-coral-800/95'],
+    ['Pads for Girls','Sanitary towels (Kotex, Always, Softcare) so no girl misses school during her period. Dignity for every girl.','heart','https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=70','from-rose-600/90 to-rose-800/95'],
+    ['Clean Water','Safe drinking water delivered by tanker for homes and schools in dry areas. Water is life.','droplets','https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=900&q=70','from-water-600/90 to-water-800/95'],
 ];
 
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="relative pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden">
-  <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=2000&q=80"
+  <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=2000&q=80"
        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=2000&q=80'"
-       alt="Campaigns" class="absolute inset-0 w-full h-full object-cover object-center">
+       alt="African children smiling" class="absolute inset-0 w-full h-full object-cover object-center">
   <div class="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/70 to-slate-900/50"></div>
   <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-slate-900/30"></div>
   <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
@@ -33,13 +33,13 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<section class="py-8 sm:py-12 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
+<section class="py-6 sm:py-8 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-20 right-20 w-72 h-72 bg-coral-100/30 rounded-full blur-3xl"></div>
     <div class="absolute bottom-20 left-20 w-64 h-64 bg-brand-100/30 rounded-full blur-3xl"></div>
   </div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-    <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       <?php foreach ($campaigns as $i => $c): ?>
       <div class="reveal-zoom group card-lift relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl min-h-[26rem] flex" style="transition-delay:<?= $i*110 ?>ms">
         <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('<?= e($c[3]) ?>')"></div>
@@ -57,9 +57,9 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- CTA -->
-<section class="py-8 sm:py-12 relative overflow-hidden">
+<section class="py-6 sm:py-8 relative overflow-hidden">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="reveal-zoom rounded-[2.5rem] bg-gradient-to-br from-coral-600 via-coral-700 to-brand-700 animate-gradient-xy text-white text-center px-8 py-20 shadow-2xl shadow-coral-500/30">
+    <div class="reveal-zoom rounded-[2.5rem] bg-gradient-to-br from-coral-600 via-coral-700 to-brand-700 animate-gradient-xy text-white text-center px-8 py-16 shadow-2xl shadow-coral-500/30">
       <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Every donation <span class="text-coral-200">makes a difference</span></h2>
       <p class="mt-5 text-lg text-coral-100 max-w-xl mx-auto leading-relaxed">Support our campaigns and help us reach more children across Kenya.</p>
       <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
