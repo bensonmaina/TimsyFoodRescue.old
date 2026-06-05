@@ -29,11 +29,11 @@ require __DIR__ . '/includes/header.php';
 ?>
 <!-- HERO -->
 <section class="relative min-h-screen flex items-center overflow-hidden bg-slate-950">
-  <!-- Background image - warm community/volunteer scene -->
+  <!-- Background image - volunteers distributing food -->
   <div class="absolute inset-0 w-full h-full">
-    <img src="https://unsplash.com/photos/boy-wearing-white-top-tqwOJAvUIh4"
+    <img src="https://images.unsplash.com/photo-1593113598332-cd59a0c3a9a1?auto=format&fit=crop&w=2400&q=80"
          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2400&q=80'"
-         alt="Volunteers sharing food" class="absolute inset-0 w-full h-full object-cover object-center scale-105 animate-slow-zoom">
+         alt="Volunteers distributing food donations" class="absolute inset-0 w-full h-full object-cover object-center scale-105 animate-slow-zoom">
   </div>
 
   <!-- Rich gradient overlays for depth -->
@@ -73,20 +73,20 @@ require __DIR__ . '/includes/header.php';
         </span>
 
         <h1 class="up d2 mt-5 sm:mt-10 text-[2.2rem] min-[380px]:text-[2.6rem] sm:text-6xl lg:text-[4.5rem] font-extrabold text-white leading-[1.08] sm:leading-[1.05] tracking-tight text-glow">
-          Rescue Surplus<br class="hidden sm:block"/>
-          <span class="sm:hidden">Food.&nbsp;</span><span class="hidden sm:inline">Food. </span><span class="text-transparent bg-clip-text bg-gradient-to-r from-coral-300 via-gold-300 to-brand-300 animate-gradient-x">Feed Hope.</span>
+          Donate <span class="text-transparent bg-clip-text bg-gradient-to-r from-coral-300 via-gold-300 to-brand-300 animate-gradient-x">Anything</span><br class="hidden sm:block"/>
+          <span class="sm:hidden">&nbsp;</span><span class="text-slate-200 font-bold">That Helps.</span>
         </h1>
 
         <p class="up d3 mt-4 sm:mt-7 text-[15px] sm:text-lg lg:text-xl text-slate-300 leading-snug sm:leading-relaxed max-w-xl mx-auto lg:mx-0">
-          We connect donors, volunteers, and verified children's homes across Kenya. Your extra meal becomes a child's next smile — fast, safe, and transparent.
+          Food, clothes, books, or supplies — whatever you can spare becomes hope in a child's hands. We pick up, verify, and deliver to homes that need it most.
         </p>
 
         <!-- CTAs -->
         <div class="up d4 mt-6 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
           <a href="<?= url('donate-food.php') ?>" class="group btn-press relative inline-flex items-center justify-center gap-3 bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 text-white font-bold px-8 sm:px-10 py-4 sm:py-5 rounded-2xl shadow-2xl shadow-coral-500/35 transition-all duration-300 hover:shadow-coral-500/55 hover:scale-105 overflow-hidden">
             <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-white/0 via-white/25 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
-            <i data-lucide="utensils" class="w-5 h-5 sm:w-6 sm:h-6 relative z-10"></i>
-            <span class="relative z-10">Donate Food Now</span>
+            <i data-lucide="gift" class="w-5 h-5 sm:w-6 sm:h-6 relative z-10"></i>
+            <span class="relative z-10">Donate Items</span>
           </a>
           <a href="<?= url('register-home.php') ?>" class="group btn-press relative inline-flex items-center justify-center gap-3 bg-white/8 backdrop-blur-xl hover:bg-white/15 text-white font-bold px-8 sm:px-10 py-4 sm:py-5 rounded-2xl border border-white/20 hover:border-white/40 shadow-2xl transition-all duration-300 hover:scale-105">
             <i data-lucide="home" class="w-5 h-5 sm:w-6 sm:h-6"></i>
@@ -123,14 +123,14 @@ require __DIR__ . '/includes/header.php';
               </div>
             </div>
 
-            <!-- Floating small image 1 -->
+            <!-- Floating child image -->
             <div class="absolute -top-4 -right-3 sm:-right-6 w-20 h-20 sm:w-28 sm:h-28 rounded-2xl border-4 border-slate-950 shadow-2xl overflow-hidden hidden sm:block">
-              <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=400&q=80" alt="Happy children" class="w-full h-full object-cover">
+              <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=400&q=80" alt="Children at a home" class="w-full h-full object-cover">
             </div>
 
-            <!-- Floating small image 2 -->
+            <!-- Floating food image -->
             <div class="absolute -bottom-4 -left-3 sm:-left-8 w-24 h-24 sm:w-32 sm:h-32 rounded-2xl border-4 border-slate-950 shadow-2xl overflow-hidden z-10 hidden sm:block">
-              <img src="https://images.unsplash.com/photo-1542810634-71277d34f2f8?auto=format&fit=crop&w=400&q=80" alt="Food delivery" class="w-full h-full object-cover">
+              <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=80" alt="Fresh food produce" class="w-full h-full object-cover">
             </div>
 
             <!-- Stats bar inside card -->
@@ -203,14 +203,14 @@ require __DIR__ . '/includes/header.php';
           <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold mb-4 sm:mb-5">
             <i data-lucide="package" class="w-4 h-4"></i> Make a donation
           </div>
-          <h3 class="text-2xl sm:text-3xl font-bold">Donate <span class="text-gold-300">anything</span> that helps</h3>
+          <h3 class="text-2xl sm:text-3xl font-bold">Donate <span class="text-gold-300">items</span></h3>
           <p class="mt-3 sm:mt-4 text-white/85 max-w-md leading-relaxed text-sm sm:text-base">
-            Food, clothes, school supplies, sanitary towels, books, toys — anything that can help children in Kenya's rescue homes.
+            Tell us what you have and where you are. We pick up and deliver to a verified children's home near you.
           </p>
           <div class="mt-5 sm:mt-6 flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-white/70">
-            <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-gold-300"></i> Quick process</span>
-            <span class="flex items-center gap-1.5"><i data-lucide="truck" class="w-4 h-4 text-gold-300"></i> Free pickup</span>
-            <span class="flex items-center gap-1.5"><i data-lucide="heart" class="w-4 h-4 text-gold-300"></i> Help children</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="package" class="w-4 h-4 text-gold-300"></i> Any category</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="truck" class="w-4 h-4 text-gold-300"></i> Fast pickup</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-gold-300"></i> Nearby homes</span>
           </div>
           <a href="<?= url('donate-food.php') ?>" class="btn-press mt-6 sm:mt-8 inline-flex items-center gap-2.5 bg-white text-coral-700 font-bold px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl hover:bg-coral-50 shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">Donate items <i data-lucide="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5"></i></a>
         </div>
@@ -230,8 +230,8 @@ require __DIR__ . '/includes/header.php';
           </p>
           <div class="mt-5 sm:mt-6 flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-white/70">
             <span class="flex items-center gap-1.5"><i data-lucide="smartphone" class="w-4 h-4 text-brand-200"></i> M-Pesa ready</span>
-            <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-brand-200"></i> Verified homes</span>
-            <span class="flex items-center gap-1.5"><i data-lucide="receipt" class="w-4 h-4 text-brand-200"></i> Transparent</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="banknote" class="w-4 h-4 text-brand-200"></i> Any amount</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="heart" class="w-4 h-4 text-brand-200"></i> 100% to kids</span>
           </div>
           <a href="<?= url('donate-cash.php') ?>" class="btn-press mt-6 sm:mt-8 inline-flex items-center gap-2.5 bg-white text-brand-700 font-bold px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl hover:bg-brand-50 shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">Give cash <i data-lucide="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5"></i></a>
         </div>
