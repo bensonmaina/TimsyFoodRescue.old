@@ -128,7 +128,7 @@ require __DIR__ . '/includes/header.php';
               <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=400&q=80" alt="Children at a home" class="w-full h-full object-cover">
             </div>
 
-            <!-- Floating food image -->
+            <!-- Floating cereal image -->
             <div class="absolute -bottom-4 -left-3 sm:-left-8 w-24 h-24 sm:w-32 sm:h-32 rounded-2xl border-4 border-slate-950 shadow-2xl overflow-hidden z-10 hidden sm:block">
               <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=80" alt="Fresh food produce" class="w-full h-full object-cover">
             </div>
@@ -188,56 +188,6 @@ require __DIR__ . '/includes/header.php';
       <i data-lucide="chevron-down" class="w-6 h-6 animate-bounce"></i>
     </div>
   </a>
-</section>
-
-<!-- DONATE FEATURE -->
-<section class="py-8 sm:py-12 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-50 relative overflow-hidden">
-  <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0); background-size: 50px 50px;"></div>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-    <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
-      <!-- Card 1: Donate Food / Items -->
-      <div class="reveal card-lift relative overflow-hidden rounded-3xl bg-gradient-to-br from-coral-600 to-rose-600 text-white p-8 sm:p-10 shadow-xl shadow-coral-500/30 hover:shadow-2xl hover:shadow-coral-500/40 transition-all duration-300 group">
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
-        <i data-lucide="gift" class="absolute -right-6 -bottom-6 w-40 sm:w-48 h-40 sm:h-48 text-white/10 group-hover:scale-110 group-hover:rotate-6 transition duration-500"></i>
-        <div class="relative">
-          <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold mb-4 sm:mb-5">
-            <i data-lucide="package" class="w-4 h-4"></i> Make a donation
-          </div>
-          <h3 class="text-2xl sm:text-3xl font-bold">Donate <span class="text-gold-300">items</span></h3>
-          <p class="mt-3 sm:mt-4 text-white/85 max-w-md leading-relaxed text-sm sm:text-base">
-            Tell us what you have and where you are. We pick up and deliver to a verified children's home near you.
-          </p>
-          <div class="mt-5 sm:mt-6 flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-white/70">
-            <span class="flex items-center gap-1.5"><i data-lucide="package" class="w-4 h-4 text-gold-300"></i> Any category</span>
-            <span class="flex items-center gap-1.5"><i data-lucide="truck" class="w-4 h-4 text-gold-300"></i> Fast pickup</span>
-            <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-gold-300"></i> Nearby homes</span>
-          </div>
-          <a href="<?= url('donate-food.php') ?>" class="btn-press mt-6 sm:mt-8 inline-flex items-center gap-2.5 bg-white text-coral-700 font-bold px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl hover:bg-coral-50 shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">Donate items <i data-lucide="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5"></i></a>
-        </div>
-      </div>
-
-      <!-- Card 2: Donate Cash -->
-      <div class="reveal card-lift relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 to-water-600 text-white p-8 sm:p-10 shadow-xl shadow-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/40 transition-all duration-300 group" style="transition-delay:120ms">
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
-        <i data-lucide="coins" class="absolute -right-6 -bottom-6 w-40 sm:w-48 h-40 sm:h-48 text-white/10 group-hover:scale-110 group-hover:-rotate-6 transition duration-500"></i>
-        <div class="relative">
-          <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold mb-4 sm:mb-5">
-            <i data-lucide="banknote" class="w-4 h-4"></i> Support with cash
-          </div>
-          <h3 class="text-2xl sm:text-3xl font-bold">Give cash, <span class="text-brand-200">change lives</span></h3>
-          <p class="mt-3 sm:mt-4 text-white/85 max-w-md leading-relaxed text-sm sm:text-base">
-            Not near a drop-off? Send M-Pesa or mobile money. Every shilling goes directly to feeding and caring for children in verified homes.
-          </p>
-          <div class="mt-5 sm:mt-6 flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-white/70">
-            <span class="flex items-center gap-1.5"><i data-lucide="smartphone" class="w-4 h-4 text-brand-200"></i> M-Pesa ready</span>
-            <span class="flex items-center gap-1.5"><i data-lucide="banknote" class="w-4 h-4 text-brand-200"></i> Any amount</span>
-            <span class="flex items-center gap-1.5"><i data-lucide="heart" class="w-4 h-4 text-brand-200"></i> 100% to kids</span>
-          </div>
-          <a href="<?= url('donate-cash.php') ?>" class="btn-press mt-6 sm:mt-8 inline-flex items-center gap-2.5 bg-white text-brand-700 font-bold px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl hover:bg-brand-50 shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">Give cash <i data-lucide="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5"></i></a>
-        </div>
-      </div>
-    </div>
-  </div>
 </section>
 
 <!-- HOW IT WORKS -->

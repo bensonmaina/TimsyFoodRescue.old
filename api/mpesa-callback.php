@@ -45,7 +45,23 @@ if ($cb) {
     @file_put_contents($logFile, $logDetails, FILE_APPEND);
 
     try {
-        $stmt = db()->prepare("UPDATE cash_donations SET status = ?, reference = COALESCE(?, reference) WHERE reference = ?");
+        $pdo = db();
+        // If we have a phone number, try to find a real donor name from previous donations
+        if ($phone) {
+            $prev = $pdo->prepare("SELECT donor_name FROM cash_donations WHERE phone = ? AND donor_name != '' AND donor_name != 'M-Pesa Donor' ORDER BY id DESC LIMIT 1");
+            $prev->execute([$phone]);
+            $row = $prev->fetch(PDO::FETCH_ASSOC);
+            if (!$row || empty($row['donor_name'])) {
+                $prev2 = $pdo->prepare("SELECT donor_name FROM food_donations WHERE phone = ? AND donor_name != '' ORDER BY id DESC LIMIT 1");
+                $prev2->execute([$phone]);
+                $row = $prev2->fetch(PDO::FETCH_ASSOC);
+            }
+            if ($row && !empty($row['donor_name'])) {
+                $pdo->prepare("UPDATE cash_donations SET donor_name = ? WHERE reference = ? AND (donor_name = '' OR donor_name = 'M-Pesa Donor')")
+                    ->execute([$row['donor_name'], $checkoutId]);
+            }
+        }
+        $stmt = $pdo->prepare("UPDATE cash_donations SET status = ?, reference = COALESCE(?, reference) WHERE reference = ?");
         $result = $stmt->execute([$status, $mpesaReceipt, $checkoutId]);
         
         $dbLog = date('c') . ' - DATABASE UPDATE' . PHP_EOL;

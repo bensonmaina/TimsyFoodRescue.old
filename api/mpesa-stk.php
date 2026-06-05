@@ -7,17 +7,37 @@ require_once __DIR__ . '/../includes/functions.php';
 header('Content-Type: application/json');
 
 $input = json_decode(file_get_contents('php://input'), true) ?: $_POST;
-$name   = trim($input['name'] ?? '');
 $phone  = normalize_phone_ke(trim($input['phone'] ?? ''));
 $amount = (int) round((float)($input['amount'] ?? 0));
 
-if ($name === '' || !preg_match('/^2547\d{8}$/', $phone) || $amount < 1) {
-    echo json_encode(['success' => false, 'message' => 'Please provide a valid name, Safaricom number and amount.']);
+if (!preg_match('/^2547\d{8}$/', $phone) || $amount < 1) {
+    echo json_encode(['success' => false, 'message' => 'Please provide a valid Safaricom number and amount.']);
     exit;
 }
 
-// Record pending donation
+// Try to find donor name from previous donations with this phone number
 $pdo = db();
+$name = '';
+$prev = $pdo->prepare("SELECT donor_name FROM cash_donations WHERE phone = ? AND donor_name != '' AND donor_name != 'M-Pesa Donor' ORDER BY id DESC LIMIT 1");
+$prev->execute([$phone]);
+$row = $prev->fetch(PDO::FETCH_ASSOC);
+if ($row && !empty($row['donor_name'])) {
+    $name = $row['donor_name'];
+}
+if ($name === '') {
+    // Also check food_donations table for the same phone
+    $prev2 = $pdo->prepare("SELECT donor_name FROM food_donations WHERE phone = ? AND donor_name != '' ORDER BY id DESC LIMIT 1");
+    $prev2->execute([$phone]);
+    $row2 = $prev2->fetch(PDO::FETCH_ASSOC);
+    if ($row2 && !empty($row2['donor_name'])) {
+        $name = $row2['donor_name'];
+    }
+}
+if ($name === '') {
+    $name = 'M-Pesa Donor';
+}
+
+// Record pending donation
 $pdo->prepare("INSERT INTO cash_donations (donor_name, phone, amount, method, status) VALUES (?,?,?,?,'pending')")
     ->execute([$name, $phone, $amount, 'mpesa']);
 $donationId = $pdo->lastInsertId();

@@ -85,12 +85,9 @@ require __DIR__ . '/includes/header.php';
       <!-- M-PESA -->
       <div x-show="tab==='mpesa'" class="mt-6 space-y-4">
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1.5">Your name</label>
-          <input id="mp_name" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-brand-500/20" placeholder="Full name">
-        </div>
-        <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">M-Pesa phone number</label>
           <input id="mp_phone" class="w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none transition-all duration-300 focus:shadow-lg focus:shadow-sky-500/20" placeholder="0712 345 678">
+          <p class="mt-1.5 text-xs text-slate-400">We'll look up your registered name from past donations, or use your M-Pesa details.</p>
         </div>
         <button id="mp_btn" type="button" class="w-full bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-brand-500/30 hover:shadow-xl hover:shadow-brand-500/40 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2">
           <i data-lucide="smartphone" class="w-5 h-5"></i> <span x-text="amount ? ('Pay KES ' + amount + ' via M-Pesa') : 'Pay via M-Pesa'"></span>
@@ -165,17 +162,16 @@ const BASE = "<?= BASE_URL ?>";
 // ----- M-PESA STK -----
 document.getElementById('mp_btn').addEventListener('click', async function () {
   const btn = this, msg = document.getElementById('mp_msg');
-  const name = document.getElementById('mp_name').value.trim();
   const phone = document.getElementById('mp_phone').value.trim();
   const amount = document.querySelector('[x-model="amount"]')?.value || document.querySelector('input[type=number]').value;
   msg.textContent = '';
   if (!amount || parseFloat(amount) < 10) { msg.className='text-sm text-center text-rose-600'; msg.textContent='Please enter an amount (min KES 10).'; return; }
-  if (!name || !phone) { msg.className='text-sm text-center text-rose-600'; msg.textContent='Please enter your name and phone.'; return; }
+  if (!phone) { msg.className='text-sm text-center text-rose-600'; msg.textContent='Please enter your M-Pesa phone number.'; return; }
   btn.disabled = true; const original = btn.innerHTML; btn.innerHTML = 'Sending prompt...';
   try {
     const res = await fetch(BASE + '/api/mpesa-stk.php', {
       method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ name, phone, amount })
+      body: JSON.stringify({ phone, amount })
     });
     const data = await res.json();
     if (data.success) {
