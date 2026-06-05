@@ -5,16 +5,16 @@ $pageTitle = 'Our Campaigns';
 
 // Campaigns data
 $campaigns = [
-    ['Rescue Food','We collect surplus food and deliver hot meals to children\'s homes. Every meal matters.','utensils','https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=70','from-coral-600/90 to-coral-800/95'],
-    ['Pads for Girls','Sanitary towels so no girl misses school during her period. Dignity for every girl.','heart','https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=70','from-rose-600/90 to-rose-800/95'],
-    ['Clean Water','Safe drinking water for homes and schools in dry areas. Water is life.','droplets','https://images.unsplash.com/photo-1541252260730-0412e8e2108e?auto=format&fit=crop&w=900&q=70','from-water-600/90 to-water-800/95'],
+    ['Rescue Food','We collect surplus food and deliver hot meals to children\'s homes. Every meal matters.','utensils','https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=900&q=70','from-coral-600/90 to-coral-800/95'],
+    ['Pads for Girls','Sanitary towels so no girl misses school during her period. Dignity for every girl.','heart','https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=70','from-rose-600/90 to-rose-800/95'],
+    ['Clean Water','Safe drinking water for homes and schools in dry areas. Water is life.','droplets','https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=900&q=70','from-water-600/90 to-water-800/95'],
 ];
 
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="relative pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden">
-  <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=2000&q=80"
-       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2000&q=80'"
+  <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=2000&q=80"
+       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=2000&q=80'"
        alt="Campaigns" class="absolute inset-0 w-full h-full object-cover object-center">
   <div class="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/70 to-slate-900/50"></div>
   <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-slate-900/30"></div>

@@ -17,9 +17,9 @@ try {
 
 // Campaigns: [title, short text, icon, image, gradient]
 $campaigns = [
-    ['Rescue Food','We collect surplus food and deliver hot meals to children\'s homes. Every meal matters.','utensils','https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=70','from-coral-600/90 to-coral-800/95'],
-    ['Pads for Girls','Sanitary towels so no girl misses school during her period. Dignity for every girl.','heart','https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=70','from-rose-600/90 to-rose-800/95'],
-    ['Clean Water','Safe drinking water for homes and schools in dry areas. Water is life.','droplets','https://images.unsplash.com/photo-1541252260730-0412e8e2108e?auto=format&fit=crop&w=900&q=70','from-water-600/90 to-water-800/95'],
+    ['Rescue Food','We collect surplus food and deliver hot meals to children\'s homes. Every meal matters.','utensils','https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=900&q=70','from-coral-600/90 to-coral-800/95'],
+    ['Pads for Girls','Sanitary towels so no girl misses school during her period. Dignity for every girl.','heart','https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=70','from-rose-600/90 to-rose-800/95'],
+    ['Clean Water','Safe drinking water for homes and schools in dry areas. Water is life.','droplets','https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=900&q=70','from-water-600/90 to-water-800/95'],
 ];
 
 // Towns we serve
@@ -28,52 +28,130 @@ $places = ['Nairobi','Mombasa','Kisumu','Nakuru','Eldoret','Thika','Machakos','N
 require __DIR__ . '/includes/header.php';
 ?>
 <!-- HERO -->
-<section class="relative min-h-[90vh] flex items-center overflow-hidden">
-  <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=2000&q=80"
-       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=2000&q=80'"
-       alt="African children in need" class="absolute inset-0 w-full h-full object-cover object-center">
-  <div class="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/60 to-slate-900/40"></div>
-  <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-slate-900/30"></div>
-  <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-28 pb-20 w-full">
-    <div class="max-w-3xl">
-      <span class="up d1 inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-white/90 text-xs font-semibold px-4 py-2 rounded-full border border-white/20">
-        <i data-lucide="map-pin" class="w-4 h-4"></i> Building hope in Kenya
-      </span>
-      <h1 class="up d2 mt-6 text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-[1.1] tracking-tight">
-        Rescuing food.<br>Feeding children.<br>Building <span class="text-brand-400">hope</span>.
-      </h1>
-      <p class="up d3 mt-6 text-lg sm:text-xl text-white/80 leading-relaxed max-w-xl">
-        We connect surplus food, clothes, school supplies, and cash donations with children's homes across Kenya. Your contribution changes lives.
-      </p>
-      <div class="up d4 mt-8 flex flex-col sm:flex-row gap-4">
-        <a href="<?= url('donate-food.php') ?>" class="btn-press inline-flex items-center justify-center gap-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-8 py-4 rounded-full shadow-xl shadow-brand-900/30 transition-all duration-300 hover:shadow-2xl hover:shadow-brand-900/40 hover:-translate-y-0.5">
-          <i data-lucide="gift" class="w-5 h-5"></i> Donate Items
-        </a>
-        <a href="<?= url('donate-cash.php') ?>" class="btn-press inline-flex items-center justify-center gap-2.5 bg-white hover:bg-slate-50 text-slate-900 font-semibold px-8 py-4 rounded-full shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-0.5">
-          <i data-lucide="heart" class="w-5 h-5"></i> Give Cash
-        </a>
+<section class="relative min-h-screen flex items-center overflow-hidden bg-slate-950">
+  <!-- Background with parallax effect -->
+  <div class="absolute inset-0 w-full h-full">
+    <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=2400&q=80"
+         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=2400&q=80'"
+         alt="Children smiling" class="absolute inset-0 w-full h-full object-cover object-center sm:object-center scale-105 animate-slow-zoom">
+  </div>
+  
+  <!-- Sophisticated gradient overlays -->
+  <div class="absolute inset-0 bg-gradient-to-br from-slate-950/95 via-brand-950/90 to-coral-950/80"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/45 to-transparent"></div>
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(249,115,22,0.25),transparent_42%)]"></div>
+  <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent"></div>
+  
+  <!-- Animated particles/dots -->
+  <div class="absolute inset-0 opacity-20">
+    <div class="absolute top-20 left-10 w-2 h-2 bg-brand-400 rounded-full animate-pulse"></div>
+    <div class="absolute top-40 right-20 w-3 h-3 bg-coral-400 rounded-full animate-pulse" style="animation-delay: 1s"></div>
+    <div class="absolute bottom-40 left-1/4 w-2 h-2 bg-rose-400 rounded-full animate-pulse" style="animation-delay: 2s"></div>
+    <div class="absolute bottom-20 right-1/3 w-3 h-3 bg-water-400 rounded-full animate-pulse" style="animation-delay: 1.5s"></div>
+  </div>
+  
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-16 sm:pb-24 w-full">
+    <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-8 lg:gap-14 items-center">
+      <!-- Left: Content -->
+      <div class="max-w-3xl text-center lg:text-left mx-auto lg:mx-0">
+        <span class="up d1 inline-flex items-center gap-2 bg-white/10 backdrop-blur-xl text-brand-100 text-[11px] sm:text-xs font-bold px-4 sm:px-5 py-2.5 rounded-full border border-white/20 shadow-lg shadow-brand-500/20">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+          </span>
+          Live in Kenya · Food rescue made simple
+        </span>
+        
+        <h1 class="up d2 mt-6 sm:mt-8 text-4xl min-[380px]:text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-[1.03] tracking-tight text-glow">
+          Rescue food.<br/>
+          Feed children.<br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 via-coral-300 to-rose-300 animate-gradient-x">Spark hope.</span>
+        </h1>
+        
+        <p class="up d3 mt-5 sm:mt-7 text-base sm:text-lg lg:text-xl text-slate-200 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium">
+          Turn extra meals into real impact. TimsyTouch links donors, volunteers, and verified children’s homes so good food reaches children quickly, safely, and transparently.
+        </p>
+        
+        <!-- CTA Buttons with enhanced styling -->
+        <div class="up d4 mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
+          <a href="<?= url('donate-food.php') ?>" class="group btn-press relative inline-flex items-center justify-center gap-3 bg-gradient-to-r from-brand-500 to-coral-500 hover:from-brand-600 hover:to-coral-600 text-white font-bold px-7 sm:px-9 py-4 sm:py-5 rounded-2xl shadow-2xl shadow-brand-500/40 transition-all duration-300 hover:shadow-brand-500/60 hover:scale-105 overflow-hidden">
+            <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
+            <i data-lucide="utensils" class="w-5 h-5 sm:w-6 sm:h-6 relative z-10"></i> 
+            <span class="relative z-10">Donate Food Now</span>
+          </a>
+          <a href="<?= url('register-home.php') ?>" class="group btn-press relative inline-flex items-center justify-center gap-3 bg-white/10 backdrop-blur-xl hover:bg-white/20 text-white font-bold px-7 sm:px-9 py-4 sm:py-5 rounded-2xl border border-white/25 hover:border-white/50 shadow-2xl transition-all duration-300 hover:scale-105">
+            <i data-lucide="home" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+            <span>Register a Home</span>
+          </a>
+        </div>
+
+        <div class="up d5 mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs sm:text-sm text-slate-300">
+          <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3 py-2 backdrop-blur-md"><i data-lucide="shield-check" class="w-4 h-4 text-brand-300"></i> Verified homes</span>
+          <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3 py-2 backdrop-blur-md"><i data-lucide="truck" class="w-4 h-4 text-coral-300"></i> Pickup support</span>
+          <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3 py-2 backdrop-blur-md"><i data-lucide="message-circle" class="w-4 h-4 text-water-300"></i> WhatsApp-ready</span>
+        </div>
+        
+        <!-- Trust badges -->
+        <div class="up d5 mt-8 sm:mt-10 grid grid-cols-3 gap-2 sm:gap-4 max-w-xl mx-auto lg:mx-0">
+          <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xl px-3 py-4 text-center">
+            <div class="text-2xl sm:text-3xl font-black text-brand-300"><?= $stats['food'] ?>+</div>
+            <div class="text-[11px] sm:text-xs text-slate-300 mt-1 font-medium">Donations</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xl px-3 py-4 text-center">
+            <div class="text-2xl sm:text-3xl font-black text-coral-300"><?= $stats['homes'] ?>+</div>
+            <div class="text-[11px] sm:text-xs text-slate-300 mt-1 font-medium">Homes</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xl px-3 py-4 text-center">
+            <div class="text-2xl sm:text-3xl font-black text-rose-300">10+</div>
+            <div class="text-[11px] sm:text-xs text-slate-300 mt-1 font-medium">Counties</div>
+          </div>
+        </div>
       </div>
-      <div class="up d5 mt-10 flex items-center gap-8 text-white/60 text-sm">
-        <div class="flex items-center gap-2">
-          <i data-lucide="check-circle" class="w-5 h-5 text-brand-400"></i>
-          <span>Verified homes</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <i data-lucide="shield-check" class="w-5 h-5 text-brand-400"></i>
-          <span>Transparent process</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <i data-lucide="truck" class="w-5 h-5 text-brand-400"></i>
-          <span>Free pickup</span>
+      
+      <!-- Right: Impact Cards -->
+      <div class="up d3 w-full max-w-xl mx-auto lg:max-w-none">
+        <div class="relative rounded-[2rem] sm:rounded-[2.5rem] bg-white/12 border border-white/20 backdrop-blur-2xl p-4 sm:p-5 shadow-2xl shadow-slate-950/30">
+          <div class="absolute -top-5 -right-3 sm:-right-5 rounded-2xl bg-gradient-to-r from-gold-400 to-coral-500 text-slate-950 text-xs font-black px-4 py-2 shadow-xl rotate-3">Fast impact</div>
+          <div class="overflow-hidden rounded-[1.5rem] sm:rounded-[2rem]">
+            <img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=1200&q=80"
+                 alt="Volunteers sharing food" class="h-56 sm:h-72 lg:h-80 w-full object-cover">
+          </div>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <div class="rounded-2xl bg-white p-4 shadow-lg">
+              <div class="flex items-center gap-3">
+                <span class="grid place-items-center w-11 h-11 rounded-xl bg-brand-100 text-brand-700"><i data-lucide="check-circle" class="w-5 h-5"></i></span>
+                <div>
+                  <h3 class="font-extrabold text-slate-900">Verified delivery</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Food goes to trusted homes.</p>
+                </div>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-slate-950 text-white p-4 shadow-lg">
+              <div class="flex items-center gap-3">
+                <span class="grid place-items-center w-11 h-11 rounded-xl bg-coral-500 text-white"><i data-lucide="timer" class="w-5 h-5"></i></span>
+                <div>
+                  <h3 class="font-extrabold">Quick matching</h3>
+                  <p class="text-xs text-slate-300 mt-0.5">Coordinate in minutes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
-  <a href="#how" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 animate-bounce-slow hidden sm:block hover:text-white transition-colors"><i data-lucide="chevron-down" class="w-8 h-8"></i></a>
+  
+  <!-- Scroll indicator -->
+  <a href="#stats" class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/40 hover:text-white/80 transition-colors group hidden sm:block">
+    <div class="flex flex-col items-center gap-2">
+      <span class="text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Discover more</span>
+      <i data-lucide="chevron-down" class="w-8 h-8 animate-bounce"></i>
+    </div>
+  </a>
 </section>
 
 <!-- HOW IT WORKS -->
-<section id="how" class="py-8 sm:py-12 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
+<section id="stats" class="py-12 sm:py-16 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
   <!-- Background decoration -->
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-20 left-10 w-72 h-72 bg-brand-100/30 rounded-full blur-3xl animate-float"></div>
@@ -121,7 +199,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- CAMPAIGNS -->
-<section id="campaigns" class="py-8 sm:py-12 relative overflow-hidden">
+<section id="campaigns" class="py-12 sm:py-16 relative overflow-hidden">
   <div class="absolute inset-0 bg-gradient-to-b from-white via-slate-50 to-white"></div>
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-20 right-20 w-96 h-96 bg-coral-100/20 rounded-full blur-3xl animate-float"></div>
@@ -163,7 +241,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- WHERE WE WORK -->
-<section class="py-6 sm:py-8">
+<section class="py-10 sm:py-12">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="reveal-zoom rounded-3xl bg-gradient-to-r from-coral-600 via-rose-600 to-water-600 animate-gradient-x text-white px-6 sm:px-8 py-8 sm:py-12 text-center shadow-xl shadow-coral-500/30 relative overflow-hidden">
       <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 30px 30px;"></div>
@@ -190,7 +268,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- TWO PATHS -->
-<section class="py-8 sm:py-12 relative overflow-hidden">
+<section class="py-12 sm:py-16 relative overflow-hidden">
   <div class="absolute inset-0 bg-gradient-to-b from-white via-slate-50 to-white"></div>
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-coral-100/20 rounded-full blur-3xl animate-float"></div>
@@ -233,7 +311,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- IMPACT / VERIFIED HOMES -->
-<section id="impact" class="py-8 sm:py-12 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
+<section id="impact" class="py-12 sm:py-16 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-40 right-20 w-80 h-80 bg-green-100/30 rounded-full blur-3xl animate-float"></div>
     <div class="absolute bottom-40 left-20 w-72 h-72 bg-brand-100/30 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
@@ -281,7 +359,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- CTA -->
-<section class="py-8 sm:py-12 relative overflow-hidden">
+<section class="py-12 sm:py-16 relative overflow-hidden">
   <div class="absolute inset-0 bg-gradient-to-b from-white via-slate-50 to-white"></div>
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-coral-100/20 rounded-full blur-3xl animate-float"></div>

@@ -18,8 +18,8 @@ try {
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="relative pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden">
-  <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=2000&q=80"
-       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=2000&q=80'"
+  <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=2000&q=80"
+       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=2000&q=80'"
        alt="African children" class="absolute inset-0 w-full h-full object-cover object-center">
   <div class="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/70 to-slate-900/50"></div>
   <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-slate-900/30"></div>
@@ -55,7 +55,7 @@ require __DIR__ . '/includes/header.php';
     <div class="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
       <!-- Borehole -->
       <div class="reveal-zoom group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl min-h-[28rem]" style="transition-delay:120ms">
-        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=900&q=80')"></div>
+        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('https://images.unsplash.com/photo-1541252260730-0412e8e2108e?auto=format&fit=crop&w=900&q=80')"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent"></div>
         <div class="relative p-6 sm:p-8 flex flex-col justify-end text-white h-full">
           <span class="grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-water-400 to-water-600 mb-4 sm:mb-6 group-hover:scale-110 transition shadow-xl"><i data-lucide="droplets" class="w-7 h-7 sm:w-8 sm:h-8"></i></span>
@@ -68,7 +68,7 @@ require __DIR__ . '/includes/header.php';
       </div>
       <!-- Sanitary Towels -->
       <div class="reveal-zoom group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl min-h-[28rem]" style="transition-delay:240ms">
-        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80')"></div>
+        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80')"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-rose-900/90 via-rose-900/40 to-transparent"></div>
         <div class="relative p-6 sm:p-8 flex flex-col justify-end text-white h-full">
           <span class="grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-rose-400 to-rose-600 mb-4 sm:mb-6 group-hover:scale-110 transition shadow-xl"><i data-lucide="heart" class="w-7 h-7 sm:w-8 sm:h-8"></i></span>
@@ -81,7 +81,7 @@ require __DIR__ . '/includes/header.php';
       </div>
       <!-- Food Distribution -->
       <div class="reveal-zoom group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl min-h-[28rem]" style="transition-delay:360ms">
-        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80')"></div>
+        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=900&q=80')"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-coral-900/90 via-coral-900/40 to-transparent"></div>
         <div class="relative p-6 sm:p-8 flex flex-col justify-end text-white h-full">
           <span class="grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-coral-400 to-coral-600 mb-4 sm:mb-6 group-hover:scale-110 transition shadow-xl"><i data-lucide="utensils" class="w-7 h-7 sm:w-8 sm:h-8"></i></span>
@@ -94,7 +94,7 @@ require __DIR__ . '/includes/header.php';
       </div>
       <!-- School Supplies -->
       <div class="reveal-zoom group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl min-h-[28rem]" style="transition-delay:480ms">
-        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80')"></div>
+        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=80')"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-brand-900/90 via-brand-900/40 to-transparent"></div>
         <div class="relative p-6 sm:p-8 flex flex-col justify-end text-white h-full">
           <span class="grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 mb-4 sm:mb-6 group-hover:scale-110 transition shadow-xl"><i data-lucide="book-open" class="w-7 h-7 sm:w-8 sm:h-8"></i></span>
@@ -107,7 +107,7 @@ require __DIR__ . '/includes/header.php';
       </div>
       <!-- Clothes -->
       <div class="reveal-zoom group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl min-h-[28rem]" style="transition-delay:600ms">
-        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=900&q=80')"></div>
+        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=900&q=80')"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent"></div>
         <div class="relative p-6 sm:p-8 flex flex-col justify-end text-white h-full">
           <span class="grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-slate-400 to-slate-600 mb-4 sm:mb-6 group-hover:scale-110 transition shadow-xl"><i data-lucide="shirt" class="w-7 h-7 sm:w-8 sm:h-8"></i></span>
@@ -120,7 +120,7 @@ require __DIR__ . '/includes/header.php';
       </div>
       <!-- Cash Support -->
       <div class="reveal-zoom group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl min-h-[28rem]" style="transition-delay:720ms">
-        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80')"></div>
+        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80')"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-gold-900/90 via-gold-900/40 to-transparent"></div>
         <div class="relative p-6 sm:p-8 flex flex-col justify-end text-white h-full">
           <span class="grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 mb-4 sm:mb-6 group-hover:scale-110 transition shadow-xl"><i data-lucide="banknote" class="w-7 h-7 sm:w-8 sm:h-8"></i></span>

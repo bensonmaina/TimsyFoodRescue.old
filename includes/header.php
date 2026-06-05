@@ -111,6 +111,7 @@ tailwind.config = {
   @keyframes pulseGlow{0%,100%{box-shadow:0 0 20px rgba(249,115,22,0.3)}50%{box-shadow:0 0 40px rgba(249,115,22,0.6)}}
   @keyframes gradientBorder{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
   @keyframes tickDraw{0%{stroke-dashoffset:24}100%{stroke-dashoffset:0}}
+  @keyframes slowZoom{0%{transform:scale(1.05)}100%{transform:scale(1.08)}}
   
   /* Glassmorphism */
   .glass {
@@ -196,6 +197,7 @@ tailwind.config = {
   .d1{animation-delay:.12s}.d2{animation-delay:.26s}.d3{animation-delay:.4s}.d4{animation-delay:.54s}.d5{animation-delay:.68s}
   .float{animation:floaty 6s ease-in-out infinite}
   .hero-zoom{animation:zoomBg 1.6s cubic-bezier(.22,1,.36,1) forwards}
+  .animate-slow-zoom{animation:slowZoom 20s ease-in-out infinite alternate}
   .text-glow{text-shadow:0 2px 18px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.5)}
   .card-lift{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
   .card-lift:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,0.1)}
@@ -252,55 +254,70 @@ tailwind.config = {
 </style>
 </head>
 <body class="font-sans bg-white text-slate-800 antialiased">
-<header x-data="{open:false, scrolled:false}" @scroll.window="scrolled = window.pageYOffset > 50"
-        class="fixed top-0 inset-x-0 z-50 transition-all duration-500"
-        :class="scrolled || open ? 'bg-white/90 backdrop-blur-xl shadow-sm' : 'bg-transparent'">
-  <nav class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-20">
-      <a href="<?= url('index.php') ?>" class="flex items-center gap-3 font-bold text-xl tracking-tight">
-        <div class="grid place-items-center w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 to-coral-500 text-white shadow-lg shadow-brand-500/20">
+<header x-data="{open:false, scrolled:false}" @scroll.window="scrolled = window.pageYOffset > 40"
+        class="fixed top-0 inset-x-0 z-50 px-3 sm:px-5 pt-3 transition-all duration-500">
+  <nav class="max-w-7xl mx-auto rounded-3xl transition-all duration-500"
+       :class="scrolled || open ? 'bg-white/95 backdrop-blur-2xl shadow-xl shadow-slate-900/10 border border-white/80' : 'bg-white/10 backdrop-blur-md border border-white/15'">
+    <div class="flex items-center justify-between h-16 sm:h-18 px-3 sm:px-5 lg:px-6">
+      <a href="<?= url('index.php') ?>" class="group flex items-center gap-2.5 sm:gap-3 font-bold tracking-tight min-w-0">
+        <div class="relative grid place-items-center w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-brand-500 via-coral-500 to-rose-500 text-white shadow-lg shadow-coral-500/25 group-hover:scale-105 transition-transform duration-300">
           <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+          <span class="absolute -right-1 -top-1 grid place-items-center w-4 h-4 rounded-full bg-gold-400 ring-2 ring-white"></span>
         </div>
-        <span :class="(scrolled||open)?'text-slate-900':'text-white'" class="transition-colors duration-500">
-          Timsy<span class="text-brand-500">Touch</span>
+        <span :class="(scrolled||open)?'text-slate-950':'text-white'" class="text-lg sm:text-xl transition-colors duration-500 truncate">
+          Timsy<span class="text-coral-400">Touch</span>
         </span>
       </a>
-      <div class="hidden md:flex items-center gap-8">
+      <div class="hidden lg:flex items-center gap-2 rounded-full px-2 py-2"
+           :class="scrolled ? 'bg-slate-100/80' : 'bg-white/10'">
         <?php
           $nav = [ 'campaigns.php'=>'Campaigns', 'donate-food.php'=>'Donate', 'register-home.php'=>'Rescue Homes', 'impact.php'=>'Impact' ];
-          $linkColor = "(scrolled||open)?'text-slate-600 hover:text-brand-600':'text-white/90 hover:text-white'";
+          $linkColor = "scrolled ? 'text-slate-700 hover:text-brand-700 hover:bg-white' : 'text-white/90 hover:text-white hover:bg-white/10'";
           foreach ($nav as $href=>$label): ?>
-          <a href="<?= url($href) ?>" :class="<?= $linkColor ?>" class="text-sm font-medium transition-all duration-300 hover:tracking-wide"><?= $label ?></a>
+          <a href="<?= url($href) ?>" :class="<?= $linkColor ?>" class="text-sm font-semibold px-4 py-2.5 rounded-full transition-all duration-300"><?= $label ?></a>
         <?php endforeach; ?>
-        <a href="<?= url('donate-cash.php') ?>" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-brand-500/25 transition-all duration-300 hover:shadow-brand-500/40 hover:-translate-y-0.5">
-          <i data-lucide="heart" class="w-4 h-4"></i> Give
+      </div>
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="<?= whatsapp_link(ORG_WHATSAPP, 'Hello Timsy Touch, I want to help.') ?>" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-full transition-all duration-300"
+           :class="scrolled ? 'text-brand-700 bg-brand-50 hover:bg-brand-100' : 'text-white bg-white/10 hover:bg-white/20'">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+        </a>
+        <a href="<?= url('donate-cash.php') ?>" class="inline-flex items-center gap-2 bg-gradient-to-r from-brand-500 to-coral-500 hover:from-brand-600 hover:to-coral-600 text-white text-sm font-bold px-5 py-3 rounded-full shadow-lg shadow-coral-500/25 transition-all duration-300 hover:shadow-coral-500/40 hover:-translate-y-0.5">
+          <i data-lucide="heart" class="w-4 h-4"></i> Give now
         </a>
       </div>
-      <button @click="open=!open" class="md:hidden grid place-items-center w-11 h-11 rounded-full transition-all duration-300 hover:bg-white/10"
-              :class="(scrolled||open)?'text-slate-900':'text-white'">
+      <button @click="open=!open" class="lg:hidden grid place-items-center w-11 h-11 rounded-2xl transition-all duration-300"
+              :class="(scrolled||open)?'text-slate-900 bg-slate-100':'text-white bg-white/10'">
         <i x-show="!open" data-lucide="menu" class="w-6 h-6"></i>
         <i x-show="open" x-cloak data-lucide="x" class="w-6 h-6"></i>
       </button>
     </div>
   </nav>
   <!-- Mobile menu -->
-  <div x-show="open" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-4"
-       class="md:hidden bg-white/95 backdrop-blur-xl border-t border-slate-100 px-5 py-6 space-y-1 shadow-2xl">
-    <a href="<?= url('campaigns.php') ?>" class="flex items-center gap-3 px-4 py-3.5 rounded-xl text-slate-700 font-medium hover:bg-slate-50 transition-all duration-300">
-      <i data-lucide="heart" class="w-5 h-5 text-brand-500"></i> Campaigns
-    </a>
-    <a href="<?= url('donate-food.php') ?>" class="flex items-center gap-3 px-4 py-3.5 rounded-xl text-slate-700 font-medium hover:bg-slate-50 transition-all duration-300">
-      <i data-lucide="gift" class="w-5 h-5 text-brand-500"></i> Donate
-    </a>
-    <a href="<?= url('register-home.php') ?>" class="flex items-center gap-3 px-4 py-3.5 rounded-xl text-slate-700 font-medium hover:bg-slate-50 transition-all duration-300">
-      <i data-lucide="home" class="w-5 h-5 text-brand-500"></i> Rescue Homes
-    </a>
-    <a href="<?= url('impact.php') ?>" class="flex items-center gap-3 px-4 py-3.5 rounded-xl text-slate-700 font-medium hover:bg-slate-50 transition-all duration-300">
-      <i data-lucide="bar-chart-3" class="w-5 h-5 text-brand-500"></i> Impact
-    </a>
-    <a href="<?= url('donate-cash.php') ?>" class="flex items-center justify-center gap-2.5 bg-brand-600 text-white font-semibold px-4 py-3.5 rounded-xl mt-4 shadow-lg shadow-brand-500/25 transition-all duration-300">
-      <i data-lucide="heart" class="w-5 h-5"></i> Give Cash
-    </a>
+  <div x-show="open" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 -translate-y-4 scale-95" x-transition:enter-end="opacity-100 translate-y-0 scale-100" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0 scale-100" x-transition:leave-end="opacity-0 -translate-y-4 scale-95"
+       class="lg:hidden max-w-7xl mx-auto mt-3 bg-white/95 backdrop-blur-2xl border border-white/80 rounded-3xl px-4 py-5 shadow-2xl shadow-slate-900/15">
+    <div class="grid gap-2">
+      <a href="<?= url('campaigns.php') ?>" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-slate-700 font-semibold bg-slate-50 hover:bg-brand-50 transition-all duration-300">
+        <i data-lucide="heart" class="w-5 h-5 text-brand-500"></i> Campaigns
+      </a>
+      <a href="<?= url('donate-food.php') ?>" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-slate-700 font-semibold bg-slate-50 hover:bg-coral-50 transition-all duration-300">
+        <i data-lucide="gift" class="w-5 h-5 text-coral-500"></i> Donate Food
+      </a>
+      <a href="<?= url('register-home.php') ?>" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-slate-700 font-semibold bg-slate-50 hover:bg-water-50 transition-all duration-300">
+        <i data-lucide="home" class="w-5 h-5 text-water-500"></i> Rescue Homes
+      </a>
+      <a href="<?= url('impact.php') ?>" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-slate-700 font-semibold bg-slate-50 hover:bg-rose-50 transition-all duration-300">
+        <i data-lucide="bar-chart-3" class="w-5 h-5 text-rose-500"></i> Impact
+      </a>
+    </div>
+    <div class="mt-4 grid sm:grid-cols-2 gap-3">
+      <a href="<?= url('donate-cash.php') ?>" class="flex items-center justify-center gap-2.5 bg-gradient-to-r from-brand-500 to-coral-500 text-white font-bold px-4 py-3.5 rounded-2xl shadow-lg shadow-coral-500/25 transition-all duration-300">
+        <i data-lucide="heart" class="w-5 h-5"></i> Give Cash
+      </a>
+      <a href="<?= whatsapp_link(ORG_WHATSAPP, 'Hello Timsy Touch, I want to help.') ?>" target="_blank" class="flex items-center justify-center gap-2.5 bg-slate-900 text-white font-bold px-4 py-3.5 rounded-2xl transition-all duration-300">
+        <i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp
+      </a>
+    </div>
   </div>
 </header>
 

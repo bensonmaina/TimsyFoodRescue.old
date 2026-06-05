@@ -1,49 +1,53 @@
-<footer class="bg-gradient-to-br from-brand-950 via-brand-900 to-slate-900 text-slate-300 mt-24 relative overflow-hidden">
+<footer class="bg-gradient-to-br from-brand-950 via-brand-900 to-slate-900 text-slate-300 mt-16 relative overflow-hidden">
   <!-- Background decoration -->
   <div class="absolute inset-0 overflow-hidden pointer-events-none">
-    <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand-500/8 rounded-full blur-3xl animate-float"></div>
-    <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-coral-500/6 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-water-500/5 rounded-full blur-3xl"></div>
+    <div class="absolute top-0 left-1/4 w-64 h-64 bg-brand-500/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-1/4 w-64 h-64 bg-coral-500/5 rounded-full blur-3xl"></div>
   </div>
-  <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid gap-12 md:grid-cols-4 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid gap-8 md:grid-cols-2 lg:grid-cols-5 relative text-sm">
     <div class="md:col-span-2">
-      <div class="flex items-center gap-2.5 font-extrabold text-xl text-white mb-4">
-        <span class="grid place-items-center w-10 h-10 rounded-xl bg-gradient-to-br from-coral-500 to-rose-500 shadow-lg shadow-coral-500/30"><i data-lucide="heart" class="w-5 h-5 fill-white"></i></span>
+      <div class="flex items-center gap-2 font-bold text-lg text-white mb-3">
+        <span class="grid place-items-center w-8 h-8 rounded-lg bg-gradient-to-br from-coral-500 to-rose-500 shadow-lg"><i data-lucide="heart" class="w-4 h-4 fill-white"></i></span>
         Timsy<span class="gradient-text">Touch</span>
       </div>
-      <p class="text-slate-400 max-w-sm leading-relaxed"><?= e(SITE_TAGLINE) ?> We connect surplus food to verified children's rescue homes across Kenya.</p>
-      <div class="flex gap-3 mt-6">
-        <a href="<?= whatsapp_link(ORG_WHATSAPP, 'Hello Timsy Touch!') ?>" target="_blank" class="grid place-items-center w-11 h-11 rounded-full bg-slate-800/80 hover:bg-brand-600 hover:shadow-lg hover:shadow-brand-500/30 transition-all duration-300 hover:scale-110"><i data-lucide="message-circle" class="w-5 h-5"></i></a>
-        <a href="mailto:<?= e(ORG_EMAIL) ?>" class="grid place-items-center w-11 h-11 rounded-full bg-slate-800/80 hover:bg-rose-600 hover:shadow-lg hover:shadow-rose-500/30 transition-all duration-300 hover:scale-110"><i data-lucide="mail" class="w-5 h-5"></i></a>
-        <a href="tel:<?= e(ORG_PHONE) ?>" class="grid place-items-center w-11 h-11 rounded-full bg-slate-800/80 hover:bg-water-600 hover:shadow-lg hover:shadow-water-500/30 transition-all duration-300 hover:scale-110"><i data-lucide="phone" class="w-5 h-5"></i></a>
-      </div>
-      <div class="mt-6 flex items-center gap-4 text-sm text-slate-500">
-        <span class="flex items-center gap-1"><i data-lucide="heart" class="w-3 h-3 fill-rose-500 text-rose-500"></i> Made with love</span>
-        <span class="flex items-center gap-1"><i data-lucide="users" class="w-3 h-3"></i> For Kenya's children</span>
+      <p class="text-slate-400 max-w-sm leading-relaxed text-sm"><?= e(SITE_TAGLINE) ?></p>
+      <p class="text-slate-500 max-w-md leading-relaxed text-sm mt-3">We connect generous donors, volunteers, and children’s homes to rescue surplus food, provide essential support, and bring timely care to vulnerable children.</p>
+      <div class="flex gap-2 mt-4">
+        <a href="<?= whatsapp_link(ORG_WHATSAPP, 'Hello Timsy Touch!') ?>" target="_blank" class="grid place-items-center w-9 h-9 rounded-full bg-slate-800/80 hover:bg-brand-600 transition-all duration-300 hover:scale-110"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+        <a href="mailto:<?= e(ORG_EMAIL) ?>" class="grid place-items-center w-9 h-9 rounded-full bg-slate-800/80 hover:bg-rose-600 transition-all duration-300 hover:scale-110"><i data-lucide="mail" class="w-4 h-4"></i></a>
+        <a href="tel:<?= e(ORG_PHONE) ?>" class="grid place-items-center w-9 h-9 rounded-full bg-slate-800/80 hover:bg-water-600 transition-all duration-300 hover:scale-110"><i data-lucide="phone" class="w-4 h-4"></i></a>
       </div>
     </div>
     <div>
-      <h4 class="text-white font-semibold mb-5 flex items-center gap-2"><i data-lucide="heart-handshake" class="w-4 h-4 text-coral-400"></i> Get involved</h4>
-      <ul class="space-y-3 text-sm">
-        <li><a href="<?= url('donate-food.php') ?>" class="hover:text-coral-400 transition-colors duration-300 flex items-center gap-2 group"><i data-lucide="utensils" class="w-4 h-4 group-hover:scale-110 transition-transform"></i> Donate food</a></li>
-        <li><a href="<?= url('donate-cash.php') ?>" class="hover:text-gold-400 transition-colors duration-300 flex items-center gap-2 group"><i data-lucide="heart-handshake" class="w-4 h-4 group-hover:scale-110 transition-transform"></i> Donate cash</a></li>
-        <li><a href="<?= url('register-home.php') ?>" class="hover:text-water-400 transition-colors duration-300 flex items-center gap-2 group"><i data-lucide="home" class="w-4 h-4 group-hover:scale-110 transition-transform"></i> Register a rescue home</a></li>
+      <h4 class="text-white font-semibold mb-3 text-sm">Get involved</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="<?= url('donate-food.php') ?>" class="hover:text-coral-400 transition-colors">Donate food</a></li>
+        <li><a href="<?= url('donate-cash.php') ?>" class="hover:text-gold-400 transition-colors">Donate cash</a></li>
+        <li><a href="<?= url('register-home.php') ?>" class="hover:text-water-400 transition-colors">Register home</a></li>
       </ul>
     </div>
     <div>
-      <h4 class="text-white font-semibold mb-5 flex items-center gap-2"><i data-lucide="contact" class="w-4 h-4 text-water-400"></i> Contact</h4>
-      <ul class="space-y-3 text-sm text-slate-400">
-        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-coral-400"></i> <?= e(ORG_PHONE) ?></li>
-        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-rose-400"></i> <?= e(ORG_EMAIL) ?></li>
-        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-brand-400"></i> Nairobi, Kenya</li>
+      <h4 class="text-white font-semibold mb-3 text-sm">What we do</h4>
+      <ul class="space-y-2 text-sm text-slate-400">
+        <li>Food rescue coordination</li>
+        <li>Children’s home support</li>
+        <li>Donation matching</li>
+        <li>Community outreach</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-semibold mb-3 text-sm">Contact</h4>
+      <ul class="space-y-2 text-sm text-slate-400">
+        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-water-400"></i><?= e(ORG_PHONE) ?></li>
+        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-rose-400"></i><?= e(ORG_EMAIL) ?></li>
+        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-coral-400"></i>Nairobi, Kenya</li>
       </ul>
     </div>
   </div>
   <div class="border-t border-slate-800/50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <p>&copy; <?= date('Y') ?> <?= e(SITE_NAME) ?>. All rights reserved.</p>
-      <a href="<?= url('admin/login.php') ?>" class="hover:text-brand-400 transition-colors duration-300 flex items-center gap-1 group"><i data-lucide="lock" class="w-4 h-4 group-hover:scale-110 transition-transform"></i> Admin login</a>
+      <p>Rescuing surplus. Sharing hope. Supporting children.</p>
     </div>
   </div>
 </footer>
