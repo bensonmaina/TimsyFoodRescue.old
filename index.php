@@ -73,7 +73,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- HOW IT WORKS -->
-<section id="how" class="py-16 sm:py-20 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
+<section id="how" class="py-8 sm:py-12 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
   <!-- Background decoration -->
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-20 left-10 w-72 h-72 bg-brand-100/30 rounded-full blur-3xl animate-float"></div>
@@ -121,7 +121,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- CAMPAIGNS -->
-<section id="campaigns" class="py-16 sm:py-20 relative overflow-hidden">
+<section id="campaigns" class="py-8 sm:py-12 relative overflow-hidden">
   <div class="absolute inset-0 bg-gradient-to-b from-white via-slate-50 to-white"></div>
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-20 right-20 w-96 h-96 bg-coral-100/20 rounded-full blur-3xl animate-float"></div>
@@ -163,7 +163,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- WHERE WE WORK -->
-<section class="py-8 sm:py-12">
+<section class="py-6 sm:py-8">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="reveal-zoom rounded-3xl bg-gradient-to-r from-coral-600 via-rose-600 to-water-600 animate-gradient-x text-white px-6 sm:px-8 py-8 sm:py-12 text-center shadow-xl shadow-coral-500/30 relative overflow-hidden">
       <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 30px 30px;"></div>
@@ -190,7 +190,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- TWO PATHS -->
-<section class="py-16 sm:py-20 relative overflow-hidden">
+<section class="py-8 sm:py-12 relative overflow-hidden">
   <div class="absolute inset-0 bg-gradient-to-b from-white via-slate-50 to-white"></div>
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-coral-100/20 rounded-full blur-3xl animate-float"></div>
@@ -233,7 +233,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- IMPACT / VERIFIED HOMES -->
-<section id="impact" class="py-16 sm:py-20 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
+<section id="impact" class="py-8 sm:py-12 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-40 right-20 w-80 h-80 bg-green-100/30 rounded-full blur-3xl animate-float"></div>
     <div class="absolute bottom-40 left-20 w-72 h-72 bg-brand-100/30 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
@@ -281,7 +281,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- CTA -->
-<section class="py-16 sm:py-20 relative overflow-hidden">
+<section class="py-8 sm:py-12 relative overflow-hidden">
   <div class="absolute inset-0 bg-gradient-to-b from-white via-slate-50 to-white"></div>
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-coral-100/20 rounded-full blur-3xl animate-float"></div>

@@ -39,7 +39,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- IMPACT GALLERY -->
-<section class="py-24 sm:py-32 bg-gradient-to-b from-white via-slate-50 to-white relative overflow-hidden">
+<section class="py-8 sm:py-12 bg-gradient-to-b from-white via-slate-50 to-white relative overflow-hidden">
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-20 left-20 w-80 h-80 bg-water-100/20 rounded-full blur-3xl animate-float"></div>
     <div class="absolute bottom-20 right-20 w-72 h-72 bg-rose-100/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
@@ -136,7 +136,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- VERIFIED HOMES -->
-<section class="py-24 sm:py-32 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
+<section class="py-8 sm:py-12 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-40 right-20 w-80 h-80 bg-green-100/30 rounded-full blur-3xl"></div>
     <div class="absolute bottom-40 left-20 w-72 h-72 bg-brand-100/30 rounded-full blur-3xl"></div>
@@ -169,7 +169,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- CTA -->
-<section class="py-24 sm:py-32 relative overflow-hidden">
+<section class="py-8 sm:py-12 relative overflow-hidden">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="reveal-zoom rounded-[2.5rem] bg-gradient-to-br from-brand-600 via-brand-700 to-coral-700 animate-gradient-xy text-white text-center px-8 py-20 shadow-2xl shadow-brand-500/30">
       <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Be part of the <span class="text-brand-200">impact</span></h2>

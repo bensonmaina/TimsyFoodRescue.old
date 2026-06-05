@@ -33,7 +33,7 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<section class="py-24 sm:py-32 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
+<section class="py-8 sm:py-12 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
     <div class="absolute top-20 right-20 w-72 h-72 bg-coral-100/30 rounded-full blur-3xl"></div>
     <div class="absolute bottom-20 left-20 w-64 h-64 bg-brand-100/30 rounded-full blur-3xl"></div>
@@ -57,7 +57,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- CTA -->
-<section class="py-24 sm:py-32 relative overflow-hidden">
+<section class="py-8 sm:py-12 relative overflow-hidden">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="reveal-zoom rounded-[2.5rem] bg-gradient-to-br from-coral-600 via-coral-700 to-brand-700 animate-gradient-xy text-white text-center px-8 py-20 shadow-2xl shadow-coral-500/30">
       <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Every donation <span class="text-coral-200">makes a difference</span></h2>
