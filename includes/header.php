@@ -271,7 +271,7 @@ tailwind.config = {
       <div class="hidden lg:flex items-center gap-2 rounded-full px-2 py-2"
            :class="scrolled ? 'bg-slate-100/80' : 'bg-white/10'">
         <?php
-          $nav = [ 'index.php'=>'Home', 'campaigns.php'=>'Campaigns', 'donate-food.php'=>'Donate', 'register-home.php'=>'Rescue Homes', 'impact.php'=>'Impact' ];
+          $nav = [ 'index.php'=>'Home', 'campaigns.php'=>'Campaigns', 'donate-food.php'=>'Donate', 'register-home.php'=>'Childrens Home', 'impact.php'=>'Impact' ];
           $linkColor = "scrolled ? 'text-slate-700 hover:text-brand-700 hover:bg-white' : 'text-white/90 hover:text-white hover:bg-white/10'";
           foreach ($nav as $href=>$label): ?>
           <a href="<?= url($href) ?>" :class="<?= $linkColor ?>" class="text-sm font-semibold px-4 py-2.5 rounded-full transition-all duration-300"><?= $label ?></a>
@@ -283,7 +283,7 @@ tailwind.config = {
           <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
         </a>
         <a href="<?= url('donate-cash.php') ?>" class="inline-flex items-center gap-2 bg-gradient-to-r from-brand-500 to-coral-500 hover:from-brand-600 hover:to-coral-600 text-white text-sm font-bold px-5 py-3 rounded-full shadow-lg shadow-coral-500/25 transition-all duration-300 hover:shadow-coral-500/40 hover:-translate-y-0.5">
-          <i data-lucide="heart" class="w-4 h-4"></i> Give now
+          <i data-lucide="heart" class="w-4 h-4"></i> Give Cash
         </a>
       </div>
       <button @click="open=!open" class="lg:hidden grid place-items-center w-11 h-11 rounded-2xl transition-all duration-300"
@@ -307,7 +307,7 @@ tailwind.config = {
         <i data-lucide="gift" class="w-5 h-5 text-coral-500"></i> Donate Food
       </a>
       <a href="<?= url('register-home.php') ?>" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-slate-700 font-semibold bg-slate-50 hover:bg-water-50 transition-all duration-300">
-        <i data-lucide="home" class="w-5 h-5 text-water-500"></i> Rescue Homes
+        <i data-lucide="home" class="w-5 h-5 text-water-500"></i> Childrens Home
       </a>
       <a href="<?= url('impact.php') ?>" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-slate-700 font-semibold bg-slate-50 hover:bg-rose-50 transition-all duration-300">
         <i data-lucide="bar-chart-3" class="w-5 h-5 text-rose-500"></i> Impact

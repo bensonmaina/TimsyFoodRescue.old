@@ -92,13 +92,16 @@ require __DIR__ . '/includes/header.php';
         <button id="mp_btn" type="button" class="w-full bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-brand-500/30 hover:shadow-xl hover:shadow-brand-500/40 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2">
           <i data-lucide="smartphone" class="w-5 h-5"></i> <span x-text="amount ? ('Pay KES ' + amount + ' via M-Pesa') : 'Pay via M-Pesa'"></span>
         </button>
-        <div id="mp_waiting" x-show="waiting" x-cloak class="mt-4 glass bg-brand-50/80 border border-brand-200 rounded-xl p-4 text-center">
-          <div x-show="checking" class="flex items-center justify-center gap-3">
-            <svg class="animate-spin h-5 w-5 text-brand-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <div id="mp_waiting" x-show="waiting" x-cloak class="mt-4 glass bg-brand-50/80 border border-brand-200 rounded-xl p-6 text-center">
+          <div x-show="checking" class="flex flex-col items-center gap-3">
+            <svg class="animate-spin h-8 w-8 text-brand-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
-            <span class="text-brand-700 font-medium">Checking payment status...</span>
+            <div>
+              <p class="text-brand-700 font-medium">Checking payment status...</p>
+              <p class="text-sm text-brand-600 mt-1">Check your phone and enter your M-Pesa PIN to complete the donation.</p>
+            </div>
           </div>
           <div x-show="success" x-transition:enter="transition ease-out duration-500" x-transition:enter-start="opacity-0 scale-75" x-transition:enter-end="opacity-100 scale-100" class="text-center">
             <div class="relative inline-block mb-4">
@@ -111,12 +114,12 @@ require __DIR__ . '/includes/header.php';
             </div>
             <p class="text-emerald-700 font-bold text-lg">Payment successful!</p>
             <p class="text-sm text-emerald-600 mt-1">Thank you for your donation.</p>
-            <p class="text-xs text-emerald-500 mt-2">Redirecting to homepage...</p>
+            <a href="<?= url('index.php') ?>" class="btn-press mt-4 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+              <i data-lucide="home" class="w-4 h-4"></i> Go back home
+            </a>
           </div>
-          <p x-show="checking" class="text-xs text-brand-600 mt-2">Check your phone and enter your M-Pesa PIN to complete the payment.</p>
         </div>
         <p id="mp_msg" class="text-sm text-center"></p>
-        <p class="text-xs text-slate-400 text-center">You'll receive an STK push prompt on your phone. Enter your M-Pesa PIN to complete.</p>
       </div>
 
       <!-- PAYPAL -->
@@ -167,6 +170,12 @@ document.getElementById('mp_btn').addEventListener('click', async function () {
   msg.textContent = '';
   if (!amount || parseFloat(amount) < 10) { msg.className='text-sm text-center text-rose-600'; msg.textContent='Please enter an amount (min KES 10).'; return; }
   if (!phone) { msg.className='text-sm text-center text-rose-600'; msg.textContent='Please enter your M-Pesa phone number.'; return; }
+
+  // Show waiting animation immediately
+  const alpineData = document.querySelector('[x-data]').__x.$data;
+  alpineData.waiting = true;
+  alpineData.checking = true;
+
   btn.disabled = true; const original = btn.innerHTML; btn.innerHTML = 'Sending prompt...';
   try {
     const res = await fetch(BASE + '/api/mpesa-stk.php', {
@@ -176,19 +185,16 @@ document.getElementById('mp_btn').addEventListener('click', async function () {
     const data = await res.json();
     if (data.success) {
       msg.className='text-sm text-center text-brand-700 font-medium'; msg.textContent = data.message;
-      // Show waiting animation and start polling
-      const alpineData = document.querySelector('[x-data]').__x.$data;
-      alpineData.waiting = true;
-      alpineData.checking = true;
       alpineData.checkoutId = data.checkoutRequestID;
       startPolling(data.checkoutRequestID);
     }
-    else { msg.className='text-sm text-center text-rose-600'; msg.textContent = data.message || 'Could not start payment.'; }
+    else {
+      alpineData.waiting = false;
+      alpineData.checking = false;
+      msg.className='text-sm text-center text-rose-600'; msg.textContent = data.message || 'Could not start payment.';
+    }
   } catch (err) {
     // On network error, still show waiting animation as callback may still work
-    const alpineData = document.querySelector('[x-data]').__x.$data;
-    alpineData.waiting = true;
-    alpineData.checking = true;
     msg.className='text-sm text-center text-amber-600'; msg.textContent = 'Network error checking status, but payment may still complete. Please check your phone.';
   } finally { btn.disabled = false; btn.innerHTML = original; lucide.createIcons(); }
 });
@@ -219,11 +225,6 @@ function startPolling(checkoutId) {
         // Show success animation using Alpine.js state
         alpineData.checking = false;
         alpineData.success = true;
-        
-        // Redirect after 2 seconds
-        setTimeout(() => {
-          window.location.href = BASE + '/index.php';
-        }, 2000);
       } else if (data.status === 'failed') {
         clearInterval(pollInterval);
         alpineData.waiting = false;

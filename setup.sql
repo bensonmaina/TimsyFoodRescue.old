@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Jun 04, 2026 at 05:18 AM
+-- Generation Time: Jun 06, 2026 at 08:26 AM
 -- Server version: 9.1.0
 -- PHP Version: 8.4.0
 
@@ -64,7 +64,7 @@ CREATE TABLE IF NOT EXISTS `cash_donations` (
   `status` enum('pending','completed','failed') DEFAULT 'pending',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `cash_donations`
@@ -87,7 +87,10 @@ INSERT INTO `cash_donations` (`id`, `donor_name`, `phone`, `email`, `amount`, `m
 (14, 'irene waweru', '254711747014', NULL, 10.00, 'mpesa', 'manual', 'ws_CO_04062026074318895711747014', 'failed', '2026-06-04 04:43:18'),
 (15, 'irene waweru', '254711747014', NULL, 10.00, 'mpesa', 'manual', 'ws_CO_04062026080322788711747014', 'failed', '2026-06-04 05:03:22'),
 (16, 'ben', '254711747014', NULL, 10.00, 'mpesa', 'manual', 'ws_CO_04062026080504995711747014', 'failed', '2026-06-04 05:05:03'),
-(17, 'irene waweru', '254711747014', NULL, 10.00, 'mpesa', 'manual', 'ws_CO_04062026080611174711747014', 'failed', '2026-06-04 05:06:11');
+(17, 'irene waweru', '254711747014', NULL, 10.00, 'mpesa', 'manual', 'ws_CO_04062026080611174711747014', 'failed', '2026-06-04 05:06:11'),
+(18, 'benson waweru', '254711747014', NULL, 10.00, 'mpesa', 'manual', 'ws_CO_04062026103231848711747014', 'pending', '2026-06-04 07:32:30'),
+(19, 'irene waweru', '254711747014', NULL, 20000.00, 'mpesa', 'manual', 'ws_CO_05062026095637408711747014', 'pending', '2026-06-05 06:56:36'),
+(20, 'irene waweru', '254711747014', NULL, 10.00, 'mpesa', 'manual', 'ws_CO_05062026204301594711747014', 'pending', '2026-06-05 17:43:00');
 
 -- --------------------------------------------------------
 
@@ -109,7 +112,7 @@ CREATE TABLE IF NOT EXISTS `food_donations` (
   `status` enum('new','contacted','collected','cancelled') DEFAULT 'new',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `food_donations`
@@ -120,7 +123,8 @@ INSERT INTO `food_donations` (`id`, `donor_name`, `phone`, `food_type`, `quantit
 (2, 'Hilton Hotel', '+254733111222', 'Bread & pastries', '60 loaves', 'Daily surplus bakery items', 'Nairobi', 'Upper Hill', 'Every morning', 'contacted', '2026-06-03 15:10:48'),
 (3, 'Green Grocers Ltd', '+254700998877', 'Fresh vegetables', '25 kg', 'Slightly imperfect but fresh produce', 'Kiambu', 'Thika Road, Ruiru', 'Weekends', 'collected', '2026-06-03 15:10:48'),
 (4, 'Amina Yusuf', '+254722334455', 'Maize flour & cooking oil', '10 packets', 'Donation drive contribution', 'Mombasa', 'Nyali', 'Flexible', 'new', '2026-06-03 15:10:48'),
-(5, 'amanda faison', '254728491719', 'rice', '5kg', 'stew 5 plates', 'Machakos', 'nmachokos county hospital', '7pm', 'collected', '2026-06-03 15:47:20');
+(5, 'amanda faison', '254728491719', 'rice', '5kg', 'stew 5 plates', 'Machakos', 'nmachokos county hospital', '7pm', 'collected', '2026-06-03 15:47:20'),
+(6, 'amanda faison', '254728491719', 'clothes: uniform', '10', '', 'Tharaka Nithi', '00200', NULL, 'collected', '2026-06-05 06:55:03');
 
 -- --------------------------------------------------------
 
@@ -144,7 +148,7 @@ CREATE TABLE IF NOT EXISTS `rescue_homes` (
   `status` enum('pending','verified','rejected') DEFAULT 'pending',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `rescue_homes`
@@ -152,8 +156,9 @@ CREATE TABLE IF NOT EXISTS `rescue_homes` (
 
 INSERT INTO `rescue_homes` (`id`, `home_name`, `contact_person`, `phone`, `whatsapp`, `email`, `county`, `location`, `children_count`, `registration_no`, `description`, `status`, `created_at`) VALUES
 (1, 'Hope Children Home', 'Pastor John Kamau', '+254711222333', '254711222333', 'hope@example.org', 'Nairobi', 'Kasarani', 48, 'OP.218/051/2014', 'Home for orphaned and vulnerable children since 2014.', 'verified', '2026-06-03 15:10:48'),
-(2, 'Mama Care Rescue Centre', 'Grace Achieng', '+254722445566', '254722445566', 'mamacare@example.org', 'Kisumu', 'Kondele', 32, 'REG/2018/0042', 'Rescue centre for street-connected children.', 'pending', '2026-06-03 15:10:48'),
-(3, 'Sunrise Childrens Shelter', 'Daniel Mutua', '+254700334455', '254700334455', 'sunrise@example.org', 'Machakos', 'Athi River', 25, NULL, 'Newly established shelter awaiting documentation.', 'pending', '2026-06-03 15:10:48');
+(2, 'Mama Care Rescue Centre', 'Grace Achieng', '+254722445566', '254722445566', 'mamacare@example.org', 'Kisumu', 'Kondele', 32, 'REG/2018/0042', 'Rescue centre for street-connected children.', 'verified', '2026-06-03 15:10:48'),
+(3, 'Sunrise Childrens Shelter', 'Daniel Mutua', '+254700334455', '254700334455', 'sunrise@example.org', 'Machakos', 'Athi River', 25, NULL, 'Newly established shelter awaiting documentation.', 'verified', '2026-06-03 15:10:48'),
+(4, 'Zawadi Childrens Home', 'Benson waweru', '254728491719', '254728491719', NULL, 'Nairobi', 'Zimmerman Nairobi', 20, '', 'we need books, clothes , food', 'verified', '2026-06-05 16:15:51');
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

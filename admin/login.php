@@ -51,7 +51,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </div>
       <div>
         <label class="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
-        <input name="password" type="password" required class="w-full rounded-lg border border-gray-300 px-4 py-2.5 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition bg-white" placeholder="••••••••">
+        <div class="relative">
+          <input id="admin_pass" name="password" type="password" required class="w-full rounded-lg border border-gray-300 px-4 py-2.5 pr-10 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition bg-white" placeholder="••••••••">
+          <button type="button" onclick="togglePass()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition p-1">
+            <i id="eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+          </button>
+        </div>
       </div>
       <button class="w-full bg-orange-500 hover:bg-orange-600 text-white font-medium py-2.5 rounded-lg transition flex items-center justify-center gap-2">
         <i data-lucide="log-in" class="w-4 h-4"></i> 
@@ -63,6 +68,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <span>Back to site</span>
     </a>
   </div>
-  <script>lucide.createIcons();</script>
+  <script>
+    function togglePass() {
+      const input = document.getElementById('admin_pass');
+      const icon = document.getElementById('eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.setAttribute('data-lucide', 'eye-off');
+      } else {
+        input.type = 'password';
+        icon.setAttribute('data-lucide', 'eye');
+      }
+      lucide.createIcons();
+    }
+    lucide.createIcons();
+  </script>
 </body>
 </html>

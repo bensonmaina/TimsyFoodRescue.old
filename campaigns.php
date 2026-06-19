@@ -7,6 +7,7 @@ $pageTitle = 'Our Campaigns';
 $campaigns = [
     ['Rescue Food','We collect surplus food, cereals and grains to deliver hot meals to children\'s homes. Every meal matters.','utensils','https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=70','from-coral-600/90 to-coral-800/95'],
     ['Pads for Girls','Sanitary towels (Kotex, Always, Softcare) so no girl misses school during her period. Dignity for every girl.','heart','https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=70','from-rose-600/90 to-rose-800/95'],
+    ['School Materials','Books, pencils, crayons, and backpacks so every child has the tools to learn and grow. Education is hope.','book-open','https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=70','from-gold-600/90 to-amber-800/95'],
     ['Clean Water','Safe drinking water delivered by tanker for homes and schools in dry areas. Water is life.','droplets','https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=900&q=70','from-water-600/90 to-water-800/95'],
 ];
 
@@ -39,7 +40,7 @@ require __DIR__ . '/includes/header.php';
     <div class="absolute bottom-20 left-20 w-64 h-64 bg-brand-100/30 rounded-full blur-3xl"></div>
   </div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       <?php foreach ($campaigns as $i => $c): ?>
       <div class="reveal-zoom group card-lift relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl min-h-[26rem] flex" style="transition-delay:<?= $i*110 ?>ms">
         <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('<?= e($c[3]) ?>')"></div>

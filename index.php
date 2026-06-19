@@ -17,13 +17,14 @@ try {
 
 // Campaigns: [title, short text, icon, image, gradient]
 $campaigns = [
-    ['Rescue Food','We collect surplus food and deliver hot meals to children\'s homes. Every meal matters.','utensils','https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=70','from-coral-600/90 to-coral-800/95'],
+    ['Donate Food','We collect surplus food &cereals and deliver hot meals to children\'s homes. Every meal matters.','utensils','https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=70','from-coral-600/90 to-coral-800/95'],
     ['Pads for Girls','Sanitary towels (Kotex, Always) so no girl misses school during her period. Dignity for every girl.','heart','https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=70','from-rose-600/90 to-rose-800/95'],
+    ['School Materials','Books, pencils, crayons, and backpacks so every child has the tools to learn and grow. Education is hope.','book-open','https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=70','from-gold-600/90 to-amber-800/95'],
     ['Clean Water','Safe drinking water delivered by tanker for homes and schools in dry areas. Water is life.','droplets','https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=900&q=70','from-water-600/90 to-water-800/95'],
 ];
 
 // Towns we serve
-$places = ['Nairobi','Mombasa','Kisumu','Nakuru','Eldoret','Thika','Machakos','Nyeri','Kakamega','Garissa'];
+$places = ['Nairobi','Mombasa','Kisumu','Eldoret','Machakos','Nyeri','Garissa'];
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -88,9 +89,9 @@ require __DIR__ . '/includes/header.php';
             <i data-lucide="gift" class="w-5 h-5 sm:w-6 sm:h-6 relative z-10"></i>
             <span class="relative z-10">Donate Items</span>
           </a>
-          <a href="<?= url('register-home.php') ?>" class="group btn-press relative inline-flex items-center justify-center gap-3 bg-white/8 backdrop-blur-xl hover:bg-white/15 text-white font-bold px-8 sm:px-10 py-4 sm:py-5 rounded-2xl border border-white/20 hover:border-white/40 shadow-2xl transition-all duration-300 hover:scale-105">
+          <a href="<?= url('donate-cash.php') ?>" class="group btn-press relative inline-flex items-center justify-center gap-3 bg-white/8 backdrop-blur-xl hover:bg-white/15 text-white font-bold px-8 sm:px-10 py-4 sm:py-5 rounded-2xl border border-white/20 hover:border-white/40 shadow-2xl transition-all duration-300 hover:scale-105">
             <i data-lucide="home" class="w-5 h-5 sm:w-6 sm:h-6"></i>
-            <span>Register a Home</span>
+            <span>Donate Cash</span>
           </a>
         </div>
 
@@ -115,7 +116,7 @@ require __DIR__ . '/includes/header.php';
           <div class="relative rounded-[2rem] sm:rounded-[2.5rem] bg-white/10 border border-white/15 backdrop-blur-2xl p-3.5 sm:p-4 shadow-2xl shadow-black/40">
             <div class="overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] relative">
               <img src="https://images.unsplash.com/photo-1593113630400-ea4288922497?auto=format&fit=crop&w=1200&q=80"
-                   alt="Volunteers packing food donations" class="h-56 sm:h-72 lg:h-80 w-full object-cover hover:scale-105 transition-transform duration-700">
+                   alt="Volunteers packing food donations" class="h-72 sm:h-96 lg:h-[28rem] w-full object-cover hover:scale-105 transition-transform duration-700">
               <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
               <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5 flex items-center gap-2 bg-white/90 backdrop-blur-sm text-slate-900 text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
                 <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-500 fill-rose-500"></i>
@@ -131,28 +132,6 @@ require __DIR__ . '/includes/header.php';
             <!-- Floating cereal image -->
             <div class="absolute -bottom-4 -left-3 sm:-left-8 w-24 h-24 sm:w-32 sm:h-32 rounded-2xl border-4 border-slate-950 shadow-2xl overflow-hidden z-10 hidden sm:block">
               <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=80" alt="Fresh food produce" class="w-full h-full object-cover">
-            </div>
-
-            <!-- Stats bar inside card -->
-            <div class="mt-4 grid grid-cols-2 gap-3">
-              <div class="rounded-2xl bg-white p-4 shadow-lg flex items-center gap-3">
-                <span class="grid place-items-center w-11 h-11 rounded-xl bg-gradient-to-br from-brand-100 to-brand-200 text-brand-700 shrink-0">
-                  <i data-lucide="check-circle" class="w-5 h-5"></i>
-                </span>
-                <div>
-                  <h3 class="font-extrabold text-slate-900 text-sm">Verified delivery</h3>
-                  <p class="text-[11px] text-slate-500 mt-0.5">Every home checked</p>
-                </div>
-              </div>
-              <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white p-4 shadow-lg flex items-center gap-3">
-                <span class="grid place-items-center w-11 h-11 rounded-xl bg-gradient-to-br from-coral-500 to-rose-500 text-white shrink-0">
-                  <i data-lucide="timer" class="w-5 h-5"></i>
-                </span>
-                <div>
-                  <h3 class="font-extrabold text-sm">Quick match</h3>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Minutes, not days</p>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -254,7 +233,7 @@ require __DIR__ . '/includes/header.php';
       <h2 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">More than <span class="gradient-text">food</span></h2>
       <p class="mt-3 text-base sm:text-lg text-slate-600">Pick a cause close to your heart. Every gift goes straight to children in Kenya.</p>
     </div>
-    <div class="mt-6 sm:mt-8 grid gap-6 sm:gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-6 sm:mt-8 grid gap-6 sm:gap-8 sm:grid-cols-2 lg:grid-cols-4">
       <?php foreach ($campaigns as $i => $c): ?>
       <div class="reveal-zoom group card-lift relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl min-h-[24rem] sm:min-h-[28rem] flex" style="transition-delay:<?= $i*110 ?>ms">
         <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition duration-700 ease-out" style="background-image:url('<?= e($c[3]) ?>')"></div>
